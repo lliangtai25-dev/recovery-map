@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><defs><clipPath id="r"><rect width="180" height="180" rx="40"/></clipPath></defs><g clip-path="url(#r)"><rect width="180" height="180" fill="#0b1433"/>
+<g stroke="#16225a" stroke-width="1"><line x1="0" y1="45" x2="180" y2="45"/><line x1="0" y1="90" x2="180" y2="90"/><line x1="0" y1="135" x2="180" y2="135"/></g>
+<path d="M0 118 C32 118 42 148 64 146 C90 144 106 64 180 26 V180 H0 Z" fill="#14205e"/>
+<path d="M0 118 C32 118 42 148 64 146 C90 144 106 64 166 32" fill="none" stroke="#9db0ff" stroke-width="6" stroke-linecap="round"/>
+<circle cx="166" cy="32" r="7" fill="#9db0ff"/><g stroke="#0b1433" stroke-width="2.6">
+<circle cx="90" cy="30" r="13" fill="#2a3a85"/>
+<rect x="48" y="62" width="13" height="46" rx="6.5" fill="#4fc1c6"/>
+<rect x="119" y="62" width="13" height="46" rx="6.5" fill="#4fc1c6"/>
+<ellipse cx="63" cy="56" rx="13" ry="11" fill="#ff9a4d"/>
+<ellipse cx="117" cy="56" rx="13" ry="11" fill="#ff9a4d"/>
+<rect x="71" y="46" width="19" height="21" rx="6.5" fill="#f7e463"/>
+<rect x="90" y="46" width="19" height="21" rx="6.5" fill="#f7e463"/>
+<rect x="75" y="69" width="15" height="10.5" rx="3" fill="#4fc1c6"/>
+<rect x="90" y="69" width="15" height="10.5" rx="3" fill="#4fc1c6"/>
+<rect x="75" y="81.5" width="15" height="10.5" rx="3" fill="#4fc1c6"/>
+<rect x="90" y="81.5" width="15" height="10.5" rx="3" fill="#4fc1c6"/>
+<rect x="72" y="95" width="17" height="42" rx="8" fill="#ff9a4d"/>
+<rect x="91" y="95" width="17" height="42" rx="8" fill="#f7e463"/>
+<rect x="74" y="139" width="13" height="32" rx="6.5" fill="#4fc1c6"/>
+<rect x="93" y="139" width="13" height="32" rx="6.5" fill="#4fc1c6"/>
+</g></g></svg>
