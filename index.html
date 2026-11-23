@@ -81,10 +81,10 @@ p{margin:0}
 @media(prefers-reduced-motion:reduce){.mz{transition:none}}
 .scale{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:12px;color:var(--muted);margin-top:10px}
 .scale i{height:8px;border-radius:4px;background:linear-gradient(90deg,#263375,#4a3a9c 20%,#93409a 40%,#d9535f 60%,#f58f45 80%,#fbd85a)}
-.scrub{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;margin-top:12px}
-.scrub label{font-size:13px;color:var(--muted)}
-.scrub output{grid-row:1 / span 2;grid-column:2;font:700 15px/1.2 var(--fd);text-align:right;min-width:7.5em}
-.scrub input{width:100%;height:36px;accent-color:var(--go)}
+.scrub{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-top:12px}
+.scrub output{font:700 15px/1.2 var(--fd);text-align:right}
+.scrub .chips{grid-column:1 / -1;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:2px}
+.scrub .chip{min-height:36px;padding:0 11px;font-size:13px}
 .detail{margin-top:12px;background:var(--panel);border-radius:12px;padding:12px 14px;min-height:64px}
 .detail .hd{display:flex;align-items:baseline;gap:10px}
 .detail .hd b{font-size:17px}
@@ -120,7 +120,7 @@ p{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:14px;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--go);border-color:var(--go);color:#05292b;font-weight:700}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;margin-top:16px}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;margin-top:16px}
 .seg button{height:44px;border:0;border-radius:9px;background:none;color:var(--muted);font-weight:700}
 .seg button[aria-selected=true]{background:var(--panel2);color:var(--ink)}
 .field{display:grid;gap:6px;margin-top:16px}
@@ -288,6 +288,115 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:40px
 .lane.nil{padding:8px 12px;opacity:.75}
 @media(min-width:900px){.sess .s-total{flex:1 0 60%}.sess [data-sess-end]{order:1;margin-left:auto}.sess .s-rest,.sess .s-tgt{order:2}}
 
+.seg button{font-size:14px;padding:0 2px}
+.foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:6px}
+.food{display:flex;align-items:center;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);overflow:hidden}
+.food .add{flex:1;min-height:42px;border:0;background:none;text-align:left;padding:0 10px;font-size:13px;line-height:1.25}
+.food .add small{display:block;color:var(--muted);font-size:11px}
+.food .n{font:700 15px/1 var(--fd);padding:0 6px;color:#05292b;background:var(--go);border-radius:999px;min-width:24px;text-align:center}
+.food .sub{width:34px;min-height:42px;border:0;border-left:1px solid var(--line);background:none;font-size:18px}
+.food.on{border-color:var(--go)}
+.mealsum{margin-top:14px}
+.mealsum .mrow{cursor:default;grid-template-columns:6.5em minmax(0,1fr) auto}
+.mealsum ul{margin:8px 0 0;padding-left:1.2em}
+.mealsum li{margin-top:4px;font-size:14px}
+.contnote{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mgrp{flex-basis:100%;margin:4px 0 -2px}
+.mealsum .tg{font-size:12px;color:var(--muted);font-weight:400}
+.eqchips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.eqchips::-webkit-scrollbar{display:none}
+.eqchips .chip{flex-shrink:0}
+
+.filt{display:grid;grid-template-columns:3.4em minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:8px;background:var(--panel2)}
+.flab{display:flex;align-items:center;justify-content:center;background:var(--panel);font-size:12px;font-weight:700;color:var(--muted);border-right:1px solid var(--line)}
+.fopts{display:flex;overflow-x:auto;scrollbar-width:none}
+.fopts::-webkit-scrollbar{display:none}
+.fo{flex-shrink:0;min-height:40px;padding:0 13px;border:0;border-right:1px solid var(--line);background:none;font-size:13px;color:var(--ink)}
+.fo:last-child{border-right:0}
+.fo[aria-pressed=true]{background:var(--go);color:#05292b;font-weight:700}
+#catChips .filt{margin:10px 0 6px}
+.lane header .lhint{font-size:12px;color:var(--muted);font-weight:400;margin-left:4px}
+.sug{display:grid;gap:8px;margin-top:12px}
+.sug h3{margin:4px 0 0;font-size:15px}
+.scard{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.scard .at{font-size:11px;color:var(--muted);display:block}
+.scard b{font-size:14px}
+.scard .pc{font:700 13px/1.2 var(--fd);color:var(--go);white-space:nowrap}
+.scard .how{grid-column:1 / -1;font-size:12px;color:var(--muted);line-height:1.5}
+.scard .btn.sm{min-height:34px;padding:0 12px;font-size:13px;margin:0}
+.scard ul{grid-column:1 / -1;margin:2px 0 0;padding-left:1.1em;font-size:12px;color:var(--ink);line-height:1.6}
+.sugtabs{display:flex;gap:6px;margin-top:8px}
+.sugmore{background:none;border:0;color:var(--go);font-size:13px;padding:6px 0;text-align:left}
+
+sup.fn{font-size:10px;color:var(--muted);margin-left:2px;font-weight:400}
+.fnote{margin-top:6px;font-size:11px;color:var(--muted);line-height:1.6}
+.nrow{display:grid;grid-template-columns:5.2em minmax(0,1fr) 7.6em;gap:8px;align-items:center;padding:5px 0;font-size:13px}
+.nrow .meter{height:8px}
+.nrow .v{text-align:right;font:600 13px/1.2 var(--fd);white-space:nowrap}
+.nrow .v small{color:var(--muted);font-weight:400;font-size:11px}
+.nsec{margin-top:10px;font-size:12px;color:var(--muted);font-weight:700}
+.mscore{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.mscore .num{font-size:26px;font-weight:800}
+.msel{display:grid;grid-template-columns:minmax(0,1fr) auto 34px 1.8em 34px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.msel .at{display:block;font-size:11px;color:var(--muted)}
+.msel .small{white-space:nowrap}
+.msel button{min-height:34px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-size:18px}
+.msel b{text-align:center;font-family:var(--fd)}
+#mealList .chip{min-height:38px;font-size:13px}
+#mealList .chip.on{border-color:var(--go)}
+.ccard{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.ccard .cfig svg{width:76px;height:57px;display:block}
+.ccard .at{font-size:11px;color:var(--muted);display:block}
+.ccard b{font-size:14px;display:block}
+.ccard .pc{font:700 13px/1.2 var(--fd);color:var(--go)}
+.ccard .btn.sm{min-height:34px;padding:0 12px;font-size:13px;margin:0}
+.ccard details{grid-column:1 / -1;font-size:13px;line-height:1.6}
+.ccard summary{cursor:pointer;color:var(--go);font-size:13px}
+.ccard details p{margin:6px 0 0}
+.ccard .yt{display:inline-block;margin-top:6px;color:var(--go);font-size:13px}
+.figs{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.figs figure{margin:0;text-align:center;font-size:11px;color:var(--muted)}
+.figs svg{width:100%;height:auto;max-width:120px;background:var(--panel2);border-radius:8px}
+.week h2{margin:0 0 6px;font-size:16px}
+.wstats{display:flex;gap:18px;flex-wrap:wrap;margin:4px 0 10px}
+.wstats span{font-size:12px;color:var(--muted)}
+.wstats b{display:block;font:800 22px/1.1 var(--fd);color:var(--ink)}
+.wrow{display:grid;grid-template-columns:4.6em minmax(0,1fr) 2.6em minmax(0,9em);gap:8px;align-items:center;padding:5px 0;font-size:13px}
+.wbar{position:relative;height:10px;background:var(--panel2);border-radius:5px}
+.wbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--go)}
+.wbar .band{position:absolute;top:-3px;bottom:-3px;border-left:1px dashed var(--muted);border-right:1px dashed var(--muted)}
+.wrow .last{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wdays{margin-top:10px;border-top:1px solid var(--line)}
+.wday{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.wday .small{display:block}
+@media(max-width:520px){.wrow{grid-template-columns:4.2em minmax(0,1fr) 2.4em}.wrow .last{grid-column:2 / -1;margin-top:-4px}}
+.tagw{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px solid #ff9a4d;color:#ff9a4d;font-size:11px}
+.gymbtn{min-height:40px;padding:0 13px;border:1px dashed var(--line);border-radius:10px;background:none;color:var(--go);font-size:13px;margin-top:6px}
+.fg-l path,.fg-l{fill:none;stroke:#c9d3ff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.fg-h path{fill:none;stroke:#f58f45;stroke-width:6;stroke-linecap:round}
+.fg-head{fill:#c9d3ff}
+.fg-floor{stroke:#3a4a8c;stroke-width:2}
+.fg-wall{stroke:#6a7bc0;stroke-width:3}
+.fg-tub{fill:#1d2a66;stroke:#6a7bc0;stroke-width:3}
+.fg-water{fill:none;stroke:#4fc1c6;stroke-width:2.5}
+.fg-snow path{stroke:#9fe3ff;stroke-width:2.5;stroke-linecap:round}
+.fg-steam path{fill:none;stroke:#ff9a4d;stroke-width:2.5;stroke-linecap:round}
+.fg-hand circle{fill:#f7e463}.fg-hand path{stroke:#f7e463;stroke-width:4;stroke-linecap:round}
+.fg-prop{fill:#4fc1c6}
+.fg-prop2{fill:none;stroke:#6a7bc0;stroke-width:3}
+.fg-stripe{stroke:#4fc1c6;stroke-width:2}
+.fg-z{fill:#9db0ff;font:700 13px var(--fd)}
+
+.txcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--panel)}
+.txcard .txh{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.txcard .txh b{font-size:14px}
+.txcard .chips{margin-top:8px;gap:6px}
+.txcard .chip{min-height:36px;font-size:13px;padding:0 11px}
+.txcard .chip.on{border-color:var(--go);background:rgba(79,193,198,.15)}
+.txcard .btnrow{margin-top:8px}
+.txcard .btn.sm{min-height:36px;padding:0 14px;font-size:13px;margin:0}
+.txfile{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px dashed var(--go);border-radius:12px;color:var(--go);font-weight:700;margin-top:10px;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -340,29 +449,23 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:40px
             <figure><div id="mapBack"></div><figcaption>後ろ</figcaption></figure>
           </div>
           <div class="legend maplegend" id="mapLegend"></div>
+          <div class="fnote" id="lvNote"></div>
           <div class="scrub">
-            <label for="scrub">時間を進めて回復を確認</label>
-            <output id="scrubOut" for="scrub">いま</output>
-            <input type="range" id="scrub" min="0" max="72" step="3" value="0">
+            <span class="small">この先の回復</span>
+            <div class="chips" id="scrubChips" role="group" aria-label="何時間後の回復状態を見るか"></div>
           </div>
           <div class="detail" id="muscleDetail" aria-live="polite"></div>
         </div>
       </div>
       <div>
         <div class="sys" id="sysRow"></div>
-        <div class="listhead">
-          <h2>今日の種目判定</h2>
-          <div class="chips" role="group" aria-label="表示する種目">
-            <button class="chip" data-list="mine" aria-pressed="true">記録した種目</button>
-            <button class="chip" data-list="all" aria-pressed="false">すべて</button>
-          </div>
-        </div>
+        <h2>今日の種目判定</h2>
         <div class="exsearch">
           <label for="exQ" class="vh">種目名で判定</label>
           <input type="search" id="exQ" placeholder="🔍 種目名で今日いけるか判定" autocomplete="off" enterkeyhint="search">
           <div id="exRes" aria-live="polite"></div>
         </div>
-        <div class="chips catchips" id="catChips" role="group" aria-label="部位の分類で絞り込む"></div>
+        <div id="catChips"></div>
         <div class="sumbar" id="sumBar" aria-hidden="true"></div>
         <div class="legend sumlegend" id="sumLegend"></div>
         <h3 class="grphd" id="mainHd">バーベル種目</h3>
@@ -382,7 +485,9 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:40px
       <p class="sub" id="editNote" hidden></p>
       <div class="seg" role="tablist" aria-label="記録の種類">
         <button role="tab" data-kind="lift" aria-selected="true">筋トレ</button>
-        <button role="tab" data-kind="act" aria-selected="false">日常活動</button>
+        <button role="tab" data-kind="act" aria-selected="false">活動</button>
+        <button role="tab" data-kind="meal" aria-selected="false">食事</button>
+        <button role="tab" data-kind="care" aria-selected="false">ケア</button>
         <button role="tab" data-kind="cond" aria-selected="false">体調</button>
       </div>
       <label class="field"><span>日時</span><input type="datetime-local" id="logTime"></label>
@@ -391,9 +496,10 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:40px
       </div>
 
       <div id="p-lift">
+        <div id="gymRow" class="field"></div>
         <div class="field"><span>種目</span>
-          <div class="chips" id="exRecent" role="group" aria-label="最近の種目"></div>
-          <div class="chips eqchips" id="eqChips" role="group" aria-label="器具で絞り込む"></div>
+          <div id="partChips"></div>
+          <div id="eqChips"></div>
           <input type="search" id="exSearch" placeholder="種目名で検索" aria-label="種目名で検索" autocomplete="off">
           <div class="chips" id="exMatches" role="group" aria-label="検索結果"></div>
           <select id="exSelect" aria-label="種目を選ぶ"></select>
@@ -411,6 +517,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:40px
               <button class="chip" data-feel="1" aria-pressed="false">軽い</button>
             </div>
           </div>
+          <label class="field"><span>器具・マシン（メーカーなど）</span><input type="text" id="brand" list="brandList" maxlength="40" placeholder="例：PRECOR、Hammer Strength"><datalist id="brandList"></datalist></label>
           <label class="field"><span>メモ</span><textarea id="liftNote"></textarea></label>
         </div>
       </div>
@@ -422,11 +529,33 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:40px
         <div class="field"><span>強さ</span><div class="chips" id="intChips"></div></div>
       </div>
 
+      <div id="p-meal" hidden>
+        <div id="txRow"></div>
+        <div class="card mealsum" id="mealSum"></div>
+        <div id="mealSug"></div>
+        <div class="field"><span>食べたもの</span>
+          <div id="mealSel"></div>
+          <div id="mealKind"></div><div id="mealShop"></div>
+          <input type="search" id="mealQ" placeholder="メニュー・食品名で検索" aria-label="メニュー・食品名で検索" autocomplete="off" style="margin-top:8px">
+          <div class="chips" id="mealList" style="margin-top:8px"></div>
+        </div>
+        <div class="grid2">
+          <label class="field"><span>ほかのたんぱく質（g）</span><input type="number" id="pExtra" inputmode="numeric" min="0" max="300" step="1"></label>
+          <label class="field"><span>メモ</span><input type="text" id="mealNote" maxlength="200"></label>
+        </div>
+      </div>
+
+      <div id="p-care" hidden>
+        <div id="careSug"></div>
+        <div class="field"><span>やったこと</span><div class="chips" id="careChips"></div></div>
+        <p class="small" id="careEff"></p>
+      </div>
+
       <div id="p-cond" hidden>
         <label class="field"><span>睡眠（時間）</span><input type="number" id="condSleep" inputmode="decimal" min="0" max="16" step="0.5"></label>
         <div class="chips" style="margin-top:8px" id="sleepChips"></div>
         <div class="field"><span>コンディション</span><div class="chips" id="energyChips"></div></div>
-        <div class="field"><span>筋肉痛・張り（部位をタップ）</span>
+        <div class="field"><span>筋肉痛・張り（その日いちばん強いとき）</span>
           <div class="soremaps"><div id="soreFront"></div><div id="soreBack"></div></div>
           <div class="legend" id="soreLegend"></div>
         </div>
@@ -446,6 +575,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:40px
   <section id="v-history" class="view" hidden aria-labelledby="histTitle">
     <h1 id="histTitle">履歴</h1>
     <p class="sub" id="histSub"></p>
+    <section class="card week" id="weekCard" aria-label="直近7日のトレーニング"></section>
     <div id="histList"></div>
     <div class="btnrow"><button class="btn" id="histMore" type="button" hidden>さらに前を表示</button></div>
   </section>
@@ -568,6 +698,8 @@ const Engine = (() => {
     ['skull_crusher', 'ライイングトライセプスエクステンション', '腕', 'bb', 'kg', .35, { triceps: 1, forearms: .1, lower_back: 0.1 }],
     ['ez_french_press', 'EZバーフレンチプレス', '腕', 'bb', 'kg', .35, { triceps: 1, delt_front: .15, forearms: .15, lower_back: .1 }],
     ['wrist_curl', 'リストカール', '腕', 'bb', 'kg', .1, { forearms: 1, lower_back: 0.1 }],
+    ['hand_gripper', 'ハンドグリッパー', '腕', 'ot', 'kg', .05, { forearms: 1 }],
+    ['wrist_roller', 'リストローラー', '腕', 'ot', 'kg', .1, { forearms: 1, delt_front: .2 }],
     ['curl', 'ダンベルカール', '腕', 'db', 'kg', .3, { biceps: 1, forearms: .5 }],
     ['hammer_curl', 'ハンマーカール', '腕', 'db', 'kg', .3, { forearms: .9, biceps: .8 }],
     ['incline_curl', 'インクラインダンベルカール', '腕', 'db', 'kg', .3, { biceps: 1, forearms: .4 }],
@@ -655,6 +787,147 @@ const Engine = (() => {
   const SORE_LEVELS = [
     { name: 'なし', target: 10 }, { name: '軽い', target: 35 }, { name: '中くらい', target: 60 }, { name: '強い', target: 85 },
   ];
+  // 食品・メニュー：[ID, 種類, 店・場所, 名前, kcal, たんぱく質, 脂質, 炭水化物, '主食 副菜 主菜 乳製品 果物'（食事バランスガイドのSV）, 作り方]
+  // 種類 food 食品 / out 外食 / conv コンビニ / home 自炊。外食は公表値・栄養データベースの値を丸めた目安、食品と自炊は食品成分表をもとにした目安
+  const FOOD_ROWS = [
+    ['protein', 'food', '食品', 'プロテイン1杯', 115, 20, 1.5, 3, '0 0 0 0 0'],
+    ['chicken', 'food', '食品', '鶏むね・ささみ100g', 105, 23, 2, 0, '0 0 3 0 0'],
+    ['salad_chicken', 'food', '食品', 'サラダチキン1個', 116, 25, 1.5, 0, '0 0 3 0 0'],
+    ['meat', 'food', '食品', '肉100g（豚・牛）', 250, 18, 19, 0, '0 0 3 0 0'],
+    ['fish', 'food', '食品', '魚1切れ', 110, 18, 3.5, 0, '0 0 2 0 0'],
+    ['tuna', 'food', '食品', 'ツナ缶', 90, 13, 4, 0, '0 0 1 0 0'],
+    ['egg', 'food', '食品', '卵1個', 75, 6, 5, 0, '0 0 1 0 0'],
+    ['natto', 'food', '食品', '納豆1パック', 90, 7, 4.5, 5, '0 0 1 0 0'],
+    ['tofu', 'food', '食品', '豆腐半丁', 110, 10, 7, 2, '0 0 1 0 0'],
+    ['milk', 'food', '食品', '牛乳1杯', 130, 7, 7.5, 10, '0 0 0 2 0'],
+    ['yogurt', 'food', '食品', 'ヨーグルト1個', 60, 4, 3, 5, '0 0 0 1 0'],
+    ['cheese', 'food', '食品', 'チーズ1枚', 60, 4, 5, 0, '0 0 0 1 0'],
+    ['rice', 'food', '食品', 'ご飯1杯', 235, 4, 0.5, 55, '1.5 0 0 0 0'],
+    ['onigiri', 'food', '食品', 'おにぎり1個', 180, 3, 0.5, 40, '1 0 0 0 0'],
+    ['bread', 'food', '食品', '食パン1枚', 150, 5, 2.5, 27, '1 0 0 0 0'],
+    ['noodle', 'food', '食品', '麺類1人前', 350, 10, 2, 65, '2 0 0 0 0'],
+    ['veg', 'food', '食品', '野菜・サラダ1皿', 30, 1, 0, 5, '0 1 0 0 0'],
+    ['veg2', 'food', '食品', '野菜の炒め物・煮物', 120, 3, 7, 10, '0 2 0 0 0'],
+    ['miso', 'food', '食品', '具だくさん味噌汁', 60, 4, 2, 6, '0 1 0 0 0'],
+    ['fruit', 'food', '食品', 'バナナ・果物', 90, 1, 0, 23, '0 0 0 0 1'],
+    ['sweets', 'food', '食品', 'お菓子・甘いもの', 200, 2, 9, 28, '0 0 0 0 0'],
+    ['alcohol', 'food', '食品', 'お酒1杯', 140, 1, 0, 11, '0 0 0 0 0'],
+    // 外食（公表値・栄養データベースの値。* は一部の値が見つからず推定）
+    ['m_yoshinoya', 'out', '吉野家', '牛丼 並盛', 633, 19.6, 23.6, 88.2, '2 0 2 0 0'],
+    ['m_yoshinoya_l', 'out', '吉野家', '牛丼 大盛', 823, 24.8, 29, 119.5, '3 0 2.5 0 0'],
+    ['m_yoshinoya_xl', 'out', '吉野家', '牛丼 特盛', 1006, 33.5, 44.2, 122.3, '3 0 3.5 0 0'],
+    ['m_yoshinoya_buta', 'out', '吉野家', '豚丼 並盛', 576, 14.4, 18.6, 88.1, '2 0 1.5 0 0'],
+    ['m_yoshinoya_karubi', 'out', '吉野家', '牛カルビ丼 並盛', 696, 21.3, 26.2, 96.4, '2 0 2 0 0'],
+    ['m_yoshinoya_sara', 'out', '吉野家', '牛皿 並盛', 281, 13.5, 22.9, 5.2, '0 0 1.5 0 0'],
+    ['m_yoshinoya_ham', 'out', '吉野家', 'ハムエッグ納豆定食', 581, 24.1, 13, 94.2, '2 0.5 2.5 0 0'],
+    ['m_yoshinoya_kara', 'out', '吉野家', 'から揚げ定食（4個）', 1139, 41.7, 53.7, 118.6, '2 0.5 4 0 0'],
+    ['m_sukiya_shake', 'out', 'すき家', '焼鮭・納豆定食 並盛', 742, 37.7, 21, 103.5, '2 0.5 3 0 0'],
+    ['m_sukiya_salmon', 'out', 'すき家', '鮭定食 並盛', 622, 24.5, 13.5, 101.8, '2 0.5 2 0 0'],
+    ['m_sukiya_natto', 'out', 'すき家', '納豆定食 並盛', 665, 26.2, 13.9, 108.5, '2 0.5 2 0 0'],
+    ['m_sukiya_mini', 'out', 'すき家', '牛丼 ミニ', 496, 15.7, 17.2, 69.8, '1.5 0 1.5 0 0'],
+    ['m_sukiya_maguro', 'out', 'すき家', 'まぐろたたき丼 並盛*', 608, 29.2, 8, 100, '2 0 2 0 0'],
+    ['m_sukiya_gyuzara', 'out', 'すき家', '牛皿定食 並盛', 869, 33, 32.4, 111.3, '2 0.5 3 0 0'],
+    ['m_matsuya_kogyumeshi', 'out', '松屋', '牛めし 小盛', 527, 13.5, 22.8, 63.8, '1.5 0 1.5 0 0'],
+    ['m_matsuya_yakiniku', 'out', '松屋', '牛焼肉定食', 783, 25, 30.1, 99.9, '2 1 3 0 0'],
+    ['m_nakau_tamago', 'out', 'なか卯', 'こだわり卵朝食 並盛', 546, 17.7, 9.1, 93.9, '2 0.5 1.5 0 0'],
+    ['m_nakau_aigake', 'out', 'なか卯', '牛あいがけ親子丼 並盛', 833, 36.5, 28.2, 109.8, '2 0 4 0 0'],
+    ['m_nakau_cheese', 'out', 'なか卯', 'チーズ親子丼', 934, 41.7, 27.8, 128.1, '2.5 0 4 0.5 0'],
+    ['m_marugame_gyusuki', 'out', '丸亀製麺', '牛すき釜玉うどん', 880, 33.1, 45.9, 77.8, '2 0.5 2 0 0'],
+    ['m_marugame_kamatama', 'out', '丸亀製麺', '釜玉うどん 大', 528, 19.9, 7, 94.6, '3 0 1 0 0'],
+    ['m_marugame_ebiben', 'out', '丸亀製麺', 'えび天うどん弁当', 710, 20.4, 26.2, 98.4, '2 0.5 1.5 0 0'],
+    ['m_marugame_kake', 'out', '丸亀製麺', 'かけうどん 並*', 300, 9, 1, 60, '2 0 0 0 0'],
+    ['m_mac_bigmac', 'out', 'マクドナルド', 'ビッグマック', 525, 26.1, 28, 42.1, '1 0.5 2 0 0'],
+    ['m_mac_bigmac2', 'out', 'マクドナルド', '倍ビッグマック', 723, 41.3, 43.1, 42.1, '1 0.5 4 0 0'],
+    ['m_mac_dbl', 'out', 'マクドナルド', 'ダブルチーズバーガー', 459, 26.4, 25.1, 31.8, '1 0 2 0.5 0'],
+    ['m_mac_nugget', 'out', 'マクドナルド', 'チキンマックナゲット 5ピース', 270, 15.8, 17.2, 13.1, '0 0 1.5 0 0'],
+    ['m_mac_shaka', 'out', 'マクドナルド', 'シャカチキ', 243, 14.8, 12.8, 17.2, '0 0 1.5 0 0'],
+    ['m_kfc_1p', 'out', 'ケンタッキー', 'オリジナルチキン 1ピース', 218, 16.5, 12.8, 9.1, '0 0 1.5 0 0'],
+    ['m_kfc_2p', 'out', 'ケンタッキー', 'オリジナルチキン 2ピース', 436, 33, 25.6, 18.2, '0 0 3 0 0'],
+    ['m_kfc_nugget', 'out', 'ケンタッキー', 'ナゲット 5ピース', 222, 13.3, 13.4, 11.8, '0 0 1.5 0 0'],
+    ['m_mos_teriyaki', 'out', 'モスバーガー', 'テリヤキバーガー', 374, 14.7, 16.7, 41.2, '1 0.5 1.5 0 0'],
+    ['m_mos_fish', 'out', 'モスバーガー', 'フィッシュバーガー', 381, 16.2, 18.8, 37, '1 0 1.5 0 0'],
+    ['m_mos_natsumi', 'out', 'モスバーガー', 'モスの菜摘チキン', 244, 9.9, 16.3, 14.6, '0 0.5 1 0 0'],
+    ['m_saizeriya_diavola', 'out', 'サイゼリヤ', '若鶏のディアボラ風', 683, 26.2, 35.3, 21.1, '0 0.5 3 0 0'],
+    ['m_saizeriya_doria', 'out', 'サイゼリヤ', 'ミラノ風ドリア', 550, 10, 20, 50, '1.5 0 0.5 0.5 0'],
+    ['m_coco_pork', 'out', 'CoCo壱番屋', 'ポークカレー（ライス300g）', 701, 11, 18.3, 126.9, '3 0.5 0.5 0 0'],
+    ['m_yayoi_kinniku', 'out', 'やよい軒', '筋肉定食（ご飯→キャベツ）*', 415, 45.1, 15, 20, '0 2 4 0 0'],
+    ['m_ootoya_hokke', 'out', '大戸屋', 'しまほっけの炭火焼き定食*', 660, 35, 20, 80, '2 0.5 3 0 0'],
+    ['m_ootoya_kaasan', 'out', '大戸屋', 'チキンかあさん煮定食*', 870, 40, 30, 105, '2 1 3 0 0'],
+    // コンビニ
+    ['m_c_chicken', 'conv', 'セブン-イレブン', 'サラダチキン プレーン', 116, 24.1, 1.5, 0, '0 0 3 0 0'],
+    ['m_c_bar20', 'conv', 'セブン-イレブン', 'たんぱく質20gのチキンバー*', 110, 20.2, 2, 2, '0 0 2 0 0'],
+    ['m_c_karaage', 'conv', 'セブン-イレブン', '若鶏むね唐揚げ*', 260, 26.9, 10, 12, '0 0 3 0 0'],
+    ['m_c_yakitori', 'conv', 'セブン-イレブン', '焼鳥ももたれ*', 280, 26.4, 14, 10, '0 0 3 0 0'],
+    ['m_c_bce', 'conv', 'セブン-イレブン', 'ブロッコリーチキンエッグ*', 190, 20.6, 7, 6, '0 1 2.5 0 0'],
+    ['m_c_sand', 'conv', 'セブン-イレブン', 'たんぱく質が摂れるチキン&エッグサンド', 245, 20.5, 8.4, 23.1, '1 0 2 0 0'],
+    ['m_c_banbanji', 'conv', 'セブン-イレブン', 'たんぱく質が摂れるバンバンジーサラダ', 175, 16.9, 9.1, 7.4, '0 1 2 0 0'],
+    ['m_c_famima_momo', 'conv', 'ファミリーマート', '鶏ももステーキ ペッパー&ガーリック*', 200, 16.6, 12, 2, '0 0 2 0 0'],
+    ['m_c_bar', 'conv', 'コンビニ', 'サラダチキンバー', 65, 13, 1, 0, '0 0 1.5 0 0'],
+    ['m_c_egg', 'conv', 'コンビニ', 'ゆで卵', 75, 6, 5, 0, '0 0 1 0 0'],
+    ['m_c_greek', 'conv', 'コンビニ', 'ギリシャヨーグルト', 90, 10, 0, 11, '0 0 0 1 0'],
+    ['m_c_drink', 'conv', 'コンビニ', 'プロテイン飲料', 100, 15, 0, 10, '0 0 0 1 0'],
+    ['m_c_onigiri', 'conv', 'コンビニ', '鮭おにぎり', 180, 5, 1, 38, '1 0 0.5 0 0'],
+    ['m_c_bento', 'conv', 'コンビニ', '鮭弁当*', 600, 22, 15, 90, '2 0.5 2 0 0'],
+    ['m_c_salad', 'conv', 'コンビニ', 'サラダ（パック）', 60, 3, 2, 8, '0 1 0 0 0'],
+    ['m_teriyaki_don', 'home', '自炊', '鶏むね照り焼き丼', 530, 40, 4, 86, '2 0 3 0 0', '鶏むね150gをそぎ切り→片栗粉→焼いて醤油・みりんで絡め、ご飯200gに'],
+    ['m_shogayaki', 'home', '自炊', '豚の生姜焼き＋ご飯', 680, 28, 24, 84, '2 1 3 0 0', '豚ロース120gを焼き、醤油・みりん・おろし生姜で絡める。千切りキャベツを添えて'],
+    ['m_salmon_teishoku', 'home', '自炊', '鮭の塩焼き＋ご飯＋味噌汁', 465, 26, 6, 80, '2 1 2 0 0', '鮭1切れをグリルで8分。具だくさんの味噌汁で野菜も'],
+    ['m_oyakodon', 'home', '自炊', '親子丼', 700, 34, 24, 86, '2 0.5 3 0 0', '鶏もも100gと玉ねぎを麺つゆで煮て、卵2個でとじる'],
+    ['m_tuna_pasta', 'home', '自炊', 'ツナと卵のパスタ', 555, 34, 14, 73, '2 0 2 0.5 0', 'パスタ100gにツナ缶・卵・粉チーズを絡める（カルボナーラ風）'],
+    ['m_nabe', 'home', '自炊', '鶏と豆腐の鍋', 360, 46, 10, 15, '0 2 4 0 0', '鶏むね150g・豆腐半丁・白菜・きのこを鍋つゆで煮る。〆にうどんで炭水化物も'],
+    ['m_natto_tkg', 'home', '自炊', '納豆卵かけご飯', 480, 18, 10, 80, '2 0 2 0 0', 'ご飯200gに納豆1パックと卵1個。5分でできる'],
+    ['m_steak', 'home', '自炊', '牛赤身ステーキ＋ご飯', 590, 37, 15, 74, '2 0 3 0 0', '牛もも150gを強火で両面焼き、アルミホイルで5分休ませる'],
+    ['m_oats', 'home', '自炊', 'オートミール＋プロテイン＋バナナ', 485, 33, 11, 62, '1 0 0 2 1', 'オートミール40gを牛乳で温め、プロテインとバナナを混ぜる'],
+  ];
+  const SV_KEYS = ['shu', 'fuku', 'main', 'milk', 'fruit'];
+  const SV_NAME = { shu: '主食', fuku: '副菜', main: '主菜', milk: '乳製品', fruit: '果物' };
+  const ALL_FOODS = FOOD_ROWS.map(([id, k, at, name, kcal, p, f, c, sv, how]) => {
+    const v = sv.split(' ').map(Number);
+    return { id, k, at, name, kcal, p, f, c, sv: Object.fromEntries(SV_KEYS.map((key, i) => [key, v[i] || 0])), how, g: id === 'alcohol' ? 'a' : k === 'food' ? 'f' : 'm' };
+  });
+  const FOODS = ALL_FOODS.filter(x => x.k === 'food');
+  const MENUS = ALL_FOODS.filter(x => x.k !== 'food');
+  const FOOD = Object.fromEntries(ALL_FOODS.map(f => [f.id, f]));
+  // マイメニュー（自分で登録した食品）。主食・主菜はたんぱく質・炭水化物からおおまかに見積もる
+  const autoSV = (p, c) => ({ shu: Math.min(4, Math.max(0, Math.round((c - 8) / 40 * 2) / 2)), fuku: 0, main: Math.min(6, Math.max(0, Math.round(p / 9 * 2) / 2)), milk: 0, fruit: 0 });
+  let MY = [];
+  function setCustomFoods(list) {
+    for (const x of MY) delete FOOD[x.id];
+    MY = (list || []).filter(x => x && x.id && x.name).map(x => ({ id: x.id, k: 'my', at: 'マイメニュー', name: x.name, kcal: +x.kcal || 0, p: +x.p || 0, f: +x.f || 0, c: +x.c || 0, sv: x.sv || autoSV(+x.p || 0, +x.c || 0), g: 'm' }));
+    for (const x of MY) FOOD[x.id] = x;
+  }
+  const allFoods = () => ALL_FOODS.concat(MY);
+  // 以前の記録の食品IDの読み替え
+  for (const [old, now] of [['m_salad_chicken', 'm_c_chicken'], ['m_chicken_bar', 'm_c_bar'], ['m_greek', 'm_c_greek'], ['m_protein_drink', 'm_c_drink'], ['m_conv_bento', 'm_c_bento']]) FOOD[old] = FOOD[now];
+  // 回復ケア：m = 部位の残存疲労を減らす割合、s = 全身疲労を減らす割合（研究でも効果は小〜中程度のため控えめ）
+  // part: true は疲れている部位を対象にする（対象部位に m、対象がなければ全身に m の半分）
+  const CARES = [
+    { id: 'massage', name: 'マッサージ', m: .08, s: .05, part: true, ev: '中', how: '疲れている部位を10〜20分。筋肉痛と疲労感を和らげる根拠がいちばん多い方法' },
+    { id: 'cold', name: '水風呂・アイシング', m: .05, s: .02, ev: '小〜中', how: '10〜15℃で10分ほど。筋肉痛が少し軽くなる。筋肥大が目的ならトレーニング直後は避ける' },
+    { id: 'foam', name: 'フォームローラー', m: .05, s: .01, part: true, ev: '小', how: '疲れている部位を1か所60〜90秒ゆっくり転がす' },
+    { id: 'bath', name: '入浴', m: .03, s: .05, ev: '小', how: '40℃前後の湯船に10〜15分。血流が増えてだるさが和らぐ' },
+    { id: 'active', name: '軽い運動', m: .03, s: .02, ev: '小', how: 'ウォーキングや軽い自転車を20分。息が上がらない強さで' },
+    { id: 'compress', name: '着圧ウェア', m: .03, s: 0, ev: '小', how: '疲れている部位に着圧タイツ・スリーブを数時間' },
+    { id: 'sauna', name: 'サウナ', m: .02, s: .03, ev: '小', how: '1回8〜12分を2〜3セット。水分をしっかりとる' },
+    { id: 'nap', name: '昼寝', m: 0, s: .06, ev: '小', how: '15〜20分。長く寝すぎると夜の睡眠に響く' },
+    { id: 'stretch', name: 'ストレッチ', m: .02, s: .02, part: true, ev: 'ごく小', how: '1部位30秒×2。筋肉痛を減らす効果はほぼないが、張り感と可動域の維持に' },
+  ];
+  const CARE = Object.fromEntries(CARES.map(c => [c.id, c]));
+  // ケアの効果：部位ごとの減少割合 m{部位: 割合} と全身の減少割合 s（それぞれ最大30%）
+  function careEffect(items, parts, params) {
+    const g = params ? params.careGain : 1, tgt = (parts || []).filter(m => MUSCLE[m]);
+    const m = {}; let s = 0;
+    for (const x of MUSCLES) m[x.id] = 0;
+    for (const id of items || []) {
+      const c = CARE[id]; if (!c) continue;
+      s += c.s;
+      if (c.part && tgt.length) for (const x of tgt) m[x] += c.m;
+      else for (const x of MUSCLES) m[x.id] += c.part ? c.m / 2 : c.m;
+    }
+    for (const k in m) m[k] = Math.min(.3, m[k]) * g;
+    return { m, s: Math.min(.3, s) * g };
+  }
+  const SORE_ANCHOR_H = 7; // 筋肉痛は「その日のいちばん強いとき」をその日の朝7時の観測として扱う
   const ENERGY_LEVELS = [
     { v: 1, name: 'とても悪い', target: 70 }, { v: 2, name: '悪い', target: 50 }, { v: 3, name: 'ふつう', target: 30 },
     { v: 4, name: '良い', target: 15 }, { v: 5, name: 'とても良い', target: 5 },
@@ -672,6 +945,14 @@ const Engine = (() => {
     bodyWeight: 70,
     sleepTarget: 7, sleepPenalty: 8,
     soreGain: .7, energyGain: .5,
+    soreLagH: 36,      // トレーニング後この時間までは、筋肉痛が「軽い」ことによる下方修正を弱める（遅発性のため）
+    proteinPerKg: 1.6, // 1日のたんぱく質の目標（g/体重kg）
+    proteinGain: .2,   // たんぱく質がゼロのとき、その日の残存疲労を何割増やすか（不足分に比例）
+    kcalPerKg: 35,     // 1日のエネルギーの目標（kcal/体重kg、トレーニングしない日は0.9倍）
+    mealBonus: .05,    // 食事スコア100点の日に、その日の終わりに残存疲労を減らす割合（70点から比例）
+    gyms: [],          // 店舗 {id, name, lat, lng}
+    customFoods: [],   // マイメニュー {id, name, kcal, p, f, c}
+    alcoholGain: 1, careGain: 1,
     refDays: 42,      // 実績比の基準期間
     hlMult: {},       // 部位ID → 半減期倍率
     coefOverride: {}, // 種目ID → {部位ID: 係数, sys?: 全身係数}
@@ -693,7 +974,11 @@ const Engine = (() => {
     const out = JSON.parse(JSON.stringify(DEFAULT_PARAMS));
     if (!p || typeof p !== 'object') return out;
     for (const k of Object.keys(DEFAULT_PARAMS)) {
-      if (k === 'hlMult' || k === 'coefOverride') {
+      if (k === 'customFoods') {
+        if (Array.isArray(p[k])) out[k] = p[k].filter(x => x && x.id && x.name).map(x => ({ id: String(x.id), name: String(x.name).slice(0, 40), kcal: num(+x.kcal, 0), p: num(+x.p, 0), f: num(+x.f, 0), c: num(+x.c, 0) }));
+      } else if (k === 'gyms') {
+        if (Array.isArray(p[k])) out[k] = p[k].filter(g => g && g.id && g.name).map(g => ({ id: String(g.id), name: String(g.name).slice(0, 40), ...(isFinite(+g.lat) && isFinite(+g.lng) && g.lat !== null && g.lng !== null ? { lat: +g.lat, lng: +g.lng } : {}) }));
+      } else if (k === 'hlMult' || k === 'coefOverride') {
         if (p[k] && typeof p[k] === 'object') out[k] = JSON.parse(JSON.stringify(p[k]));
       } else if (k === 'customExercises') {
         if (Array.isArray(p[k])) out[k] = p[k].filter(e => e && e.id && e.name && e.c).map(e => JSON.parse(JSON.stringify(e)));
@@ -716,12 +1001,72 @@ const Engine = (() => {
   const exerciseMap = params => Object.fromEntries(exercises(params).map(e => [e.id, e]));
   const halfLife = (m, params) => MUSCLE[m].hl * num((params.hlMult || {})[m], 1);
 
+  const dayStartOf = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const nextDay = t => { const d = new Date(dayStartOf(t)); d.setDate(d.getDate() + 1); return d.getTime(); };
+  function mealTotals(e) {
+    const t = { kcal: 0, p: 0, f: 0, c: 0, drinks: 0, sv: Object.fromEntries(SV_KEYS.map(k => [k, 0])) };
+    for (const [id, n] of Object.entries((e && e.items) || {})) {
+      const x = FOOD[id], k = Math.max(0, +n || 0); if (!x || !k) continue;
+      t.kcal += x.kcal * k; t.p += x.p * k; t.f += x.f * k; t.c += x.c * k;
+      for (const key of SV_KEYS) t.sv[key] += x.sv[key] * k;
+      if (x.g === 'a') t.drinks += k;
+    }
+    const px = Math.max(0, +(e && e.pExtra) || 0); t.p += px; t.kcal += px * 4;
+    return t;
+  }
+  const addTotals = (a, b) => ({ kcal: a.kcal + b.kcal, p: a.p + b.p, f: a.f + b.f, c: a.c + b.c, drinks: a.drinks + b.drinks, sv: Object.fromEntries(SV_KEYS.map(k => [k, a.sv[k] + b.sv[k]])) });
+  const emptyTotals = () => mealTotals({});
+  // 1日の目標：エネルギー＝体重×kcalPerKg（休養日は0.9倍）、たんぱく質＝体重×proteinPerKg、脂質＝エネルギーの25%、炭水化物＝残り
+  // 食事バランスガイド（活動量の多い成人男性）の目安：主食7・副菜6・主菜5・乳製品2・果物2（SV）
+  function nutritionTargets(params, trained) {
+    const kcal = Math.round(params.bodyWeight * params.kcalPerKg * (trained ? 1 : .9) / 10) * 10;
+    const p = params.bodyWeight * params.proteinPerKg, f = kcal * .25 / 9;
+    return { kcal, p, f, c: Math.max(0, (kcal - p * 4 - f * 9) / 4), sv: { shu: 7, fuku: 6, main: 5, milk: 2, fruit: 2 } };
+  }
+  // 食事スコア（0〜100）：たんぱく質35点・エネルギー25点（±30%で0点）・バランス40点
+  function mealScore(tot, tg) {
+    const sp = 35 * Math.min(1, tot.p / tg.p);
+    const sk = 25 * Math.max(0, 1 - Math.abs(tot.kcal - tg.kcal) / tg.kcal / .3);
+    const sb = 40 * SV_KEYS.reduce((s, k) => s + Math.min(1, tot.sv[k] / tg.sv[k]), 0) / SV_KEYS.length;
+    return Math.round(sp + sk + sb);
+  }
+  const proteinTarget = params => params.bodyWeight * params.proteinPerKg;
+  // 1日ぶんの筋肉痛（部位ごとの最大）と食事（たんぱく質の合計）を、合成イベントにまとめる
+  function events(entries, params, now) {
+    const list = entries.filter(e => e && typeof e.t === 'number');
+    const out = [], sore = {}, meal = {};
+    for (const e of list) {
+      if (e.type === 'cond' && e.sore && Object.keys(e.sore).length) { (sore[dayStartOf(e.t)] = sore[dayStartOf(e.t)] || []).push(e); out.push({ ...e, sore: null }); }
+      else { out.push(e); if (e.type === 'meal') (meal[dayStartOf(e.t)] = meal[dayStartOf(e.t)] || []).push(e); }
+    }
+    const latest = arr => arr.reduce((a, b) => (b.t >= a.t ? b : a));
+    for (const [k, arr] of Object.entries(sore)) {
+      const m = {};
+      for (const e of arr) for (const [id, lv] of Object.entries(e.sore)) if (m[id] == null || lv > m[id]) m[id] = lv;
+      out.push({ type: '_sore', id: latest(arr).id, t: Math.min(Math.min(...arr.map(e => e.t)), +k + SORE_ANCHOR_H * H), sore: m });
+    }
+    for (const [k, arr] of Object.entries(meal)) {
+      const end = nextDay(+k) - 1;
+      if (end > now || arr.length < 2) continue; // その日が終わってから、2回以上記録した日だけ評価
+      const tot = arr.reduce((a, e) => addTotals(a, mealTotals(e)), emptyTotals());
+      const trained = list.some(e => e.type === 'lift' && dayStartOf(e.t) === +k);
+      out.push({ type: '_meal', id: latest(arr).id, t: end, p: tot.p, score: mealScore(tot, nutritionTargets(params, trained)) });
+    }
+    const rank = { lift: 0, act: 0, meal: 1, care: 2, cond: 3, _sore: 3, _meal: 4 };
+    return out.sort((a, b) => a.t - b.t || (rank[a.type] || 0) - (rank[b.type] || 0));
+  }
+  // 部位mへの最後の負荷から何時間たったか（観測より前）
+  function hoursSinceLoad(imp, m, T) {
+    for (let i = imp.length - 1; i >= 0; i--) { const p = imp[i]; if (p.t > T || p.m !== m || p.kind || p.v < 1) continue; return (T - p.t) / H; }
+    return Infinity;
+  }
+
   function effort(rpe) { return clamp(.2 + .15 * (rpe - 4), .2, 1.15); }
 
   // 記録 → 負荷インパルス列 {t, m, v, src}（m = 部位ID または 'sys'）
-  function buildImpulses(entries, params) {
+  function buildImpulses(entries, params, now) {
     const exm = exerciseMap(params);
-    const list = entries.filter(e => e && typeof e.t === 'number').slice().sort((a, b) => a.t - b.t || (a.type === 'cond') - (b.type === 'cond')); // 同時刻なら観測（体調）を最後に
+    const list = events(entries, params, now == null ? Date.now() : now); // 同時刻なら負荷 → 食事・ケア → 観測の順
     const imp = [];
     for (const e of list) {
       if (e.type === 'lift') {
@@ -746,23 +1091,40 @@ const Engine = (() => {
       } else if (e.type === 'cond') {
         if (typeof e.sleep === 'number' && e.sleep < params.sleepTarget)
           imp.push({ t: e.t, m: 'sys', v: (params.sleepTarget - e.sleep) * params.sleepPenalty, src: e.id, kind: 'sleep' });
-        const needObs = (e.sore && Object.keys(e.sore).length) || e.energy;
-        if (!needObs) continue;
+        const E = ENERGY_LEVELS.find(x => x.v === e.energy);
+        if (!E) continue;
         const st = stateAt(imp, e.t, params);
-        for (const [m, lv] of Object.entries(e.sore || {})) {
+        let d = params.energyGain * (E.target - st.sysPct);
+        if (E.v >= 4 && d > 0) d = 0;
+        if (Math.abs(d) >= 1) imp.push({ t: e.t, m: 'sys', v: d / 100 * params.sysCap, src: e.id, kind: 'obs' });
+      } else if (e.type === '_sore') {
+        const st = stateAt(imp, e.t, params);
+        for (const [m, lv] of Object.entries(e.sore)) {
           const L = SORE_LEVELS[lv];
           if (!L || !MUSCLE[m]) continue;
-          const pred = st.pct[m];
-          let d = params.soreGain * (L.target - pred);
+          let d = params.soreGain * (L.target - st.pct[m]);
           if (lv === 0 && d > 0) d = 0; // 「なし」は下方向のみ補正
+          if (d < 0) d *= clamp(hoursSinceLoad(imp, m, e.t) / Math.max(1, params.soreLagH), .3, 1); // 直後はまだ痛みが出ていないだけかもしれない
           if (Math.abs(d) >= 1) imp.push({ t: e.t, m, v: d / 100 * params.cap, src: e.id, kind: 'obs' });
         }
-        const E = ENERGY_LEVELS.find(x => x.v === e.energy);
-        if (E) {
-          let d = params.energyGain * (E.target - st.sysPct);
-          if (E.v >= 4 && d > 0) d = 0;
-          if (Math.abs(d) >= 1) imp.push({ t: e.t, m: 'sys', v: d / 100 * params.sysCap, src: e.id, kind: 'obs' });
-        }
+      } else if (e.type === 'meal') {
+        const n = Math.min(8, mealTotals(e).drinks) * params.alcoholGain;
+        if (n <= 0) continue;
+        const st = stateAt(imp, e.t, params);
+        imp.push({ t: e.t, m: 'sys', v: 3 * n, src: e.id, kind: 'meal' });
+        for (const m in st.raw) if (st.raw[m] > .5) imp.push({ t: e.t, m, v: st.raw[m] * .02 * n, src: e.id, kind: 'meal' });
+      } else if (e.type === '_meal') {
+        const def = 1 - Math.min(1, e.p / Math.max(1, proteinTarget(params)));
+        const bonus = e.score > 70 ? params.mealBonus * (e.score - 70) / 30 : 0; // よい食事は回復を少し早める
+        const k = (def >= .02 ? params.proteinGain * def : 0) - bonus;
+        if (Math.abs(k) < .002) continue;
+        const st = stateAt(imp, e.t, params);
+        for (const m in st.raw) if (st.raw[m] > .5) imp.push({ t: e.t, m, v: st.raw[m] * k, src: e.id, kind: 'meal' });
+      } else if (e.type === 'care') {
+        const ef = careEffect(e.items, e.parts, params);
+        const st = stateAt(imp, e.t, params);
+        if (ef.s > 0 && st.sysRaw > .1) imp.push({ t: e.t, m: 'sys', v: -st.sysRaw * ef.s, src: e.id, kind: 'care' });
+        for (const m in st.raw) if (ef.m[m] > 0 && st.raw[m] > .5) imp.push({ t: e.t, m, v: -st.raw[m] * ef.m[m], src: e.id, kind: 'care' });
       }
     }
     imp.sort((a, b) => a.t - b.t);
@@ -932,6 +1294,7 @@ const Engine = (() => {
 
   return {
     H, MUSCLES, MUSCLE, EXERCISES, EQUIP, EQ_NAME, CATS, ACTIVITIES, ACTIVITY, INTENSITY, SORE_LEVELS, ENERGY_LEVELS, DEFAULT_PARAMS,
+    FOODS, FOOD, MENUS, ALL_FOODS, allFoods, setCustomFoods, SV_KEYS, SV_NAME, CARES, CARE, careEffect, mealTotals, addTotals, emptyTotals, nutritionTargets, mealScore, proteinTarget, dayStartOf,
     mergeParams, exercises, exerciseMap, halfLife, effort, buildImpulses, stateAt, decay, readiness, etaHours,
     muscleEta, levelOf, e1rm, bestSet, progress, setsToFill, contributions, sessionMetric, calibration, pearson, clamp,
   };
@@ -991,6 +1354,51 @@ const Body = (() => {
   return { svg, views };
 })();
 
+/* ===== Figs: ストレッチ・ケアの簡単な図（棒人間） ===== */
+const Figs = (() => {
+  // l = 体の線 [x1,y1,x2,y2]、h = 伸ばす・効かせる部位（強調）、hd = 頭 [x,y]、x = 小物（SVG）
+  const F = 'M5 84H115';
+  const floor = `<path d="${F}" class="fg-floor"/>`;
+  const P = {
+    quads: { hd: [60, 13], l: [[60, 20, 60, 46], [60, 46, 57, 64], [57, 64, 57, 82], [60, 25, 50, 36], [50, 36, 46, 44], [60, 25, 68, 38], [68, 38, 72, 50], [62, 64, 74, 52]], h: [[60, 46, 62, 64]], x: floor },
+    hamstrings: { hd: [70, 52], l: [[40, 78, 64, 58], [64, 58, 78, 66], [78, 66, 92, 74]], h: [[40, 78, 66, 78]], x: floor + '<path d="M66 78H96" class="fg-l"/>' },
+    glutes: { hd: [16, 72], l: [[24, 74, 54, 74], [30, 74, 46, 62], [46, 62, 60, 56], [54, 74, 64, 54], [64, 54, 78, 60], [62, 64, 66, 56]], h: [[54, 74, 66, 66]], x: floor },
+    adductors: { hd: [60, 38], l: [[60, 45, 60, 72], [60, 52, 50, 62], [50, 62, 52, 72], [60, 52, 70, 62], [70, 62, 68, 72], [42, 68, 58, 78], [78, 68, 62, 78]], h: [[60, 72, 42, 68], [60, 72, 78, 68]], x: floor },
+    calves: { hd: [83, 30], l: [[58, 56, 78, 36], [78, 36, 90, 40], [90, 40, 99, 40], [58, 56, 49, 69], [58, 56, 70, 68], [70, 68, 74, 82]], h: [[49, 69, 40, 82]], x: floor + '<path d="M100 10V84" class="fg-wall"/>' },
+    tibialis: { hd: [60, 34], l: [[60, 41, 60, 66], [60, 46, 66, 58], [66, 58, 74, 68], [60, 66, 80, 78]], h: [[80, 78, 56, 82]], x: floor },
+    hip_flexors: { hd: [60, 28], l: [[60, 35, 60, 60], [60, 40, 66, 50], [66, 50, 60, 58], [60, 60, 78, 64], [78, 64, 80, 82], [48, 80, 34, 82]], h: [[60, 60, 48, 80]], x: floor },
+    lower_back: { hd: [16, 76], l: [[38, 64, 46, 58], [46, 58, 48, 58], [52, 76, 44, 56], [44, 56, 58, 50], [24, 76, 38, 64]], h: [[24, 77, 52, 77]], x: floor },
+    abs: { hd: [26, 50], l: [[34, 60, 34, 76], [34, 76, 20, 78], [60, 76, 100, 79]], h: [[34, 58, 60, 76]], x: floor },
+    obliques: { hd: [47, 20], l: [[52, 28, 46, 14], [46, 14, 38, 10], [56, 30, 64, 40], [64, 40, 62, 50], [60, 54, 54, 82], [60, 54, 66, 82]], h: [[60, 54, 52, 28]], x: floor },
+    chest: { hd: [62, 20], l: [[62, 27, 62, 52], [62, 52, 58, 82], [62, 52, 66, 82], [62, 30, 74, 38], [74, 38, 74, 48]], h: [[62, 30, 46, 30], [46, 30, 34, 20]], x: floor + '<path d="M32 8V84" class="fg-wall"/>' },
+    delt_front: { hd: [62, 17], l: [[62, 24, 62, 52], [62, 52, 58, 82], [62, 52, 66, 82], [52, 40, 46, 50]], h: [[62, 28, 52, 40]], x: floor },
+    delt_side: { hd: [60, 16], l: [[60, 23, 60, 52], [60, 52, 54, 82], [60, 52, 66, 82], [52, 28, 58, 38], [58, 38, 64, 32]], h: [[68, 28, 44, 32]], x: floor + '<path d="M52 28H68" class="fg-l"/>' },
+    delt_rear: { hd: [60, 16], l: [[60, 23, 60, 52], [60, 52, 54, 82], [60, 52, 66, 82], [52, 28, 58, 38], [58, 38, 64, 32]], h: [[68, 28, 44, 32]], x: floor + '<path d="M52 28H68" class="fg-l"/>' },
+    rotator: { hd: [60, 16], l: [[60, 23, 60, 52], [60, 52, 54, 82], [60, 52, 66, 82], [52, 28, 48, 42], [48, 42, 56, 36], [56, 36, 62, 14]], h: [[68, 28, 70, 10], [70, 10, 62, 14]], x: floor + '<path d="M52 28H68" class="fg-l"/>' },
+    traps_upper: { hd: [53, 15], l: [[60, 26, 60, 52], [60, 52, 54, 82], [60, 52, 66, 82], [52, 28, 44, 18], [44, 18, 50, 10], [68, 28, 70, 44]], h: [[57, 22, 68, 28]], x: floor + '<path d="M52 28H68" class="fg-l"/>' },
+    upper_back: { hd: [70, 26], l: [[58, 54, 56, 82], [58, 54, 64, 82], [64, 32, 78, 36], [78, 36, 90, 34]], h: [[58, 54, 56, 42], [56, 42, 64, 32]], x: floor },
+    lats: { hd: [82, 40], l: [[50, 56, 52, 82], [50, 56, 46, 82], [74, 44, 86, 40], [86, 40, 96, 38]], h: [[50, 56, 74, 44]], x: floor + '<path d="M98 8V84" class="fg-wall"/>' },
+    biceps: { hd: [64, 17], l: [[64, 24, 64, 52], [64, 52, 60, 82], [64, 52, 68, 82], [64, 30, 72, 42], [46, 28, 34, 28]], h: [[64, 28, 46, 28]], x: floor + '<path d="M32 8V84" class="fg-wall"/>' },
+    triceps: { hd: [60, 18], l: [[60, 25, 60, 52], [60, 52, 54, 82], [60, 52, 66, 82], [52, 28, 54, 14], [54, 14, 64, 8], [66, 8, 58, 20]], h: [[68, 28, 66, 8]], x: floor + '<path d="M52 28H68" class="fg-l"/>' },
+    forearms: { hd: [52, 18], l: [[52, 25, 52, 52], [52, 52, 48, 82], [52, 52, 56, 82], [52, 30, 66, 30], [52, 34, 66, 40], [66, 40, 84, 38]], h: [[66, 30, 84, 30]], x: floor + '<path d="M84 30L88 40" class="fg-h"/>' },
+    // ケア
+    massage: { hd: [18, 70], l: [[26, 72, 60, 74], [60, 74, 100, 76], [30, 70, 22, 80]], h: [[66, 74, 92, 76]], x: floor + '<g class="fg-hand"><circle cx="72" cy="60" r="5"/><circle cx="86" cy="61" r="5"/><path d="M72 55V44M86 56V44"/></g>' },
+    foam: { hd: [24, 52], l: [[30, 58, 50, 70], [30, 58, 30, 76], [50, 70, 98, 76], [50, 70, 76, 66], [76, 66, 98, 70]], h: [[56, 71, 80, 74]], x: floor + '<rect x="60" y="76" width="20" height="8" rx="4" class="fg-prop"/>' },
+    cold: { hd: [60, 40], l: [[60, 47, 60, 60]], h: [], x: '<path d="M24 54H96V80Q96 84 92 84H28Q24 84 24 80Z" class="fg-tub"/><path d="M28 58Q36 55 44 58T60 58T76 58T92 58" class="fg-water"/><g class="fg-snow"><path d="M92 14V34M82 24H102M85 17L99 31M99 17L85 31"/></g>' },
+    bath: { hd: [60, 40], l: [[60, 47, 60, 60]], h: [], x: '<path d="M24 54H96V80Q96 84 92 84H28Q24 84 24 80Z" class="fg-tub"/><path d="M28 58Q36 55 44 58T60 58T76 58T92 58" class="fg-water"/><g class="fg-steam"><path d="M40 44Q36 38 40 32T40 20M80 44Q76 38 80 32T80 20"/></g>' },
+    active: { hd: [60, 14], l: [[60, 21, 58, 48], [58, 48, 50, 64], [50, 64, 46, 82], [58, 48, 66, 64], [66, 64, 74, 80], [59, 26, 50, 38], [59, 26, 68, 38]], h: [], x: floor },
+    compress: { hd: [60, 13], l: [[60, 20, 60, 46], [60, 25, 52, 44], [60, 25, 68, 44]], h: [[57, 46, 55, 82], [63, 46, 65, 82]], x: floor + '<path d="M52 56H60M52 64H60M52 72H59M60 56H68M60 64H68M61 72H68" class="fg-stripe"/>' },
+    sauna: { hd: [56, 30], l: [[56, 37, 56, 58], [56, 58, 74, 58], [74, 58, 74, 76], [56, 42, 66, 52]], h: [], x: '<path d="M30 60H96M34 60V84M92 60V84" class="fg-prop2"/>' + floor + '<g class="fg-steam"><path d="M92 40Q88 34 92 28T92 16M104 40Q100 34 104 28T104 16"/></g>' },
+    nap: { hd: [24, 68], l: [[32, 72, 96, 76]], h: [], x: '<path d="M14 76H104" class="fg-prop2"/>' + floor + '<text x="40" y="44" class="fg-z">z</text><text x="50" y="34" class="fg-z">Z</text>' },
+  };
+  function svg(id, label) {
+    const p = P[id]; if (!p) return '';
+    const line = ([a, b, c, d]) => `<path d="M${a} ${b}L${c} ${d}"/>`;
+    return `<svg viewBox="0 0 120 90" role="img" aria-label="${label || ''}"><g class="fg-x">${p.x || ''}</g><g class="fg-l">${p.l.map(line).join('')}</g><g class="fg-h">${(p.h || []).map(line).join('')}</g>${p.hd ? `<circle cx="${p.hd[0]}" cy="${p.hd[1]}" r="6" class="fg-head"/>` : ''}</svg>`;
+  }
+  return { svg, has: id => !!P[id] };
+})();
+
 /* ===== App: 画面・保存・入出力 ===== */
 {
   const E = Engine, H = E.H;
@@ -1030,22 +1438,23 @@ const Body = (() => {
   }
   // 4段階の判定（色だけに頼らず、記号と言葉を必ず添える）
   const LV = {
-    top: { sym: '◎', short: '最高', name: '最高のパフォーマンスを狙える', desc: '重量更新や自己ベストに挑戦できます', color: '#4fc1c6' },
-    ok: { sym: '○', short: '実施OK', name: '少し落ちるが問題なく実施できる', desc: 'いつもの重量でOK。限界までの追い込みは控えめに', color: '#f7e463' },
-    low: { sym: '△', short: '低下', name: 'パフォーマンスが落ちる', desc: 'やるなら重量かセット数を減らして。フォーム練習向き', color: '#ff9a4d' },
-    ng: { sym: '×', short: 'NG', name: '今日はNG', desc: '回復を優先。ほかの部位の種目を選びましょう', color: '#ff5a5a' },
+    top: { sym: '◎', short: 'Excellent', hint: '記録更新を狙える', name: 'Excellent', desc: '重量更新や自己ベストに挑戦できます', color: '#4fc1c6' },
+    ok: { sym: '○', short: 'Good', hint: 'いつもの重量でOK', name: 'Good', desc: 'いつもの重量でOK。限界までの追い込みは控えめに', color: '#f7e463' },
+    low: { sym: '△', short: 'Fair', hint: '重量かセットを減らす', name: 'Fair', desc: 'やるなら重量かセット数を減らして。フォーム練習向き', color: '#ff9a4d' },
+    ng: { sym: '×', short: 'Poor', hint: '今日は休ませる', name: 'Poor', desc: '回復を優先。ほかの部位の種目を選びましょう', color: '#ff5a5a' },
   };
   const LVS = ['top', 'ok', 'low', 'ng'];
   const sc = x => Math.floor(x + 1e-9);
   const lvCol = p => LV[E.levelOf(100 - E.clamp(p || 0, 0, 100), S.params)].color;
   const lvTag = l => `<span class="lvtag" style="--c:${LV[l].color}"><i>${LV[l].sym}</i>${LV[l].short}</span>`;
+  const filtRow = (label, attr, cur, opts) => `<div class="filt"><span class="flab">${label}</span><div class="fopts" role="group" aria-label="${label}">${opts.map(([v, n]) => `<button type="button" class="fo" data-${attr}="${esc(v)}" aria-pressed="${cur === v}">${esc(n)}</button>`).join('')}</div></div>`;
   const mName = m => m === 'sys' ? '全身疲労' : (E.MUSCLE[m] ? E.MUSCLE[m].name : m);
   const soreColor = l => l == null ? '#24306b' : l === 0 ? '#4fc1c6' : heat(E.SORE_LEVELS[l].target);
-  const BOUNDS = { cap: [10, 200], setBase: [1, 50], sysSetBase: [0, 20], sysCap: [10, 300], sysHL: [4, 96], sysWeight: [0, 1.5], spill: [0, 1], thrTop: [12, 99], thrOk: [6, 98], thrLow: [1, 97], defaultRpe: [5, 10], bodyWeight: [30, 250], sleepTarget: [4, 10], sleepPenalty: [0, 30], soreGain: [0, 1], energyGain: [0, 1], refDays: [7, 180] };
+  const BOUNDS = { cap: [10, 200], setBase: [1, 50], sysSetBase: [0, 20], sysCap: [10, 300], sysHL: [4, 96], sysWeight: [0, 1.5], spill: [0, 1], thrTop: [12, 99], thrOk: [6, 98], thrLow: [1, 97], defaultRpe: [5, 10], bodyWeight: [30, 250], sleepTarget: [4, 10], sleepPenalty: [0, 30], soreGain: [0, 1], energyGain: [0, 1], refDays: [7, 180], soreLagH: [0, 96], proteinPerKg: [1, 3], proteinGain: [0, .5], alcoholGain: [0, 3], careGain: [0, 3], kcalPerKg: [20, 60], mealBonus: [0, .2] };
 
   /* ---------- 状態 ---------- */
-  const newLog = (kind = 'lift') => ({ kind, ex: '', sets: [], feel: null, note: '', act: 'walk', min: 30, int: 'mid', rest: '', dur: '', sleep: '', energy: null, sore: {}, editing: null, time: null });
-  const S = { days: {}, params: E.mergeParams({}), mode: 'loading', loaded: false, view: 'today', offsetH: 0, sel: null, listAll: null, cat: '', hl: null, hlName: '', q: '', open: {}, pick: { eq: '', q: '' }, coefEq: '', planRpe: 8, planAll: false, histDays: 21, log: newLog() };
+  const newLog = (kind = 'lift') => ({ kind, ex: '', sets: [], feel: null, note: '', act: 'walk', min: 30, int: 'mid', rest: '', dur: '', sleep: '', energy: null, sore: {}, items: {}, pExtra: '', mnote: '', care: [], parts: [], gym: '', brand: '', editing: null, cont: false, live: false, time: null });
+  const S = { days: {}, params: E.mergeParams({}), mode: 'loading', loaded: false, view: 'today', offsetH: 0, sel: null, listAll: null, cat: '', hl: null, hlName: '', q: '', open: {}, pick: { eq: '', q: '', cat: '' }, mpick: { k: 'food', at: '', q: '' }, coefEq: '', planRpe: 8, planAll: false, histDays: 21, log: newLog() };
   let ver = 0, cache = null;
   const changed = () => { ver++; render(); };
 
@@ -1074,15 +1483,17 @@ const Body = (() => {
   }
 
   function D() {
-    if (cache && cache.ver === ver) return cache;
+    const day = dayKey(Date.now());
+    if (cache && cache.ver === ver && cache.day === day) return cache;
     const real = Object.values(S.days).flatMap(d => d.entries || []);
     const sample = S.loaded && real.length === 0;
     const entries = sample ? sampleEntries() : real;
-    const imp = E.buildImpulses(entries, S.params);
+    E.setCustomFoods(S.params.customFoods);
+    const imp = E.buildImpulses(entries, S.params, Date.now());
     const exList = E.exercises(S.params);
     const exm = Object.fromEntries(exList.map(e => [e.id, e]));
     const byId = Object.fromEntries(entries.map(e => [e.id, e]));
-    return (cache = { ver, real, sample, entries, imp, exList, exm, byId });
+    return (cache = { ver, day, real, sample, entries, imp, exList, exm, byId });
   }
 
   /* ---------- 表示用テキスト ---------- */
@@ -1092,10 +1503,15 @@ const Body = (() => {
     if (u === 'bw') return `${w ? `+${w}kg` : '自重'}×${r}${rp}`;
     return `${w}kg×${r}${rp}`;
   }
-  const entryTitle = (e, exm) => e.type === 'lift' ? (exm[e.ex] ? exm[e.ex].name : '（削除された種目）') : e.type === 'act' ? (E.ACTIVITY[e.act] ? E.ACTIVITY[e.act].name : '活動') : '体調';
+  const TYPE_NAME = { lift: '筋トレ', act: '日常活動', meal: '食事', care: 'ケア', cond: '体調' };
+  const mealSlot = t => { const h = new Date(t).getHours(); return h < 4 ? '夜食' : h < 10 ? '朝食' : h < 15 ? '昼食' : h < 17 ? '間食' : h < 22 ? '夕食' : '夜食'; };
+  const entryTitle = (e, exm) => e.type === 'lift' ? (exm[e.ex] ? exm[e.ex].name : '（削除された種目）') : e.type === 'act' ? (E.ACTIVITY[e.act] ? E.ACTIVITY[e.act].name : '活動')
+    : e.type === 'meal' ? mealSlot(e.t) : e.type === 'care' ? ((e.items || []).map(id => E.CARE[id] ? E.CARE[id].name : '').filter(Boolean).join('・') || 'ケア') : e.type === 'cond' ? '睡眠・筋肉痛など' : '記録';
   function entryDetail(e, exm) {
-    if (e.type === 'lift') { const u = exm[e.ex] && exm[e.ex].unit; const inner = (e.sets || []).slice(0, -1).map(s => s.rest).filter(Boolean); const tm = [inner.length ? `休憩 ${inner.map(mmss).join('・')}` : '', e.dur ? `所要 ${Math.max(1, Math.round(e.dur / 60))}分` : ''].filter(Boolean).join('・'); return (e.sets || []).map(s => setText(s, u)).join('、') + (tm ? ` ／ ${tm}` : '') + (e.note ? ` ／ ${e.note}` : ''); }
+    if (e.type === 'lift') { const u = exm[e.ex] && exm[e.ex].unit; const pl = [gymName(e.gym), e.brand].filter(Boolean).join('・'); const inner = (e.sets || []).slice(0, -1).map(s => s.rest).filter(Boolean); const tm = [inner.length ? `休憩 ${inner.map(mmss).join('・')}` : '', e.dur ? `所要 ${Math.max(1, Math.round(e.dur / 60))}分` : ''].filter(Boolean).join('・'); return (pl ? `［${pl}］` : '') + (e.sets || []).map(s => setText(s, u)).join('、') + (tm ? ` ／ ${tm}` : '') + (e.note ? ` ／ ${e.note}` : ''); }
     if (e.type === 'act') return `${e.min}分・${(E.INTENSITY[e.int] || E.INTENSITY.mid).name}`;
+    if (e.type === 'meal') { const tt = E.mealTotals(e); return [Object.entries(e.items || {}).filter(([id, n]) => E.FOOD[id] && n > 0).map(([id, n]) => `${E.FOOD[id].name}${n > 1 ? `×${n}` : ''}`).join('、'), `たんぱく質 ${Math.round(tt.p)}g・炭水化物 ${Math.round(tt.c)}g`, e.note || ''].filter(Boolean).join(' ／ '); }
+    if (e.type === 'care') return e.parts && e.parts.length ? `対象 ${e.parts.map(mName).join('・')}` : '';
     const p = [];
     if (typeof e.sleep === 'number') p.push(`睡眠 ${e.sleep}時間`);
     const en = E.ENERGY_LEVELS.find(x => x.v === e.energy);
@@ -1206,8 +1622,11 @@ const Body = (() => {
   }
   let sheetReturn = null;
   function openSheet(html, mount) {
-    sheetReturn = document.activeElement;
-    $('#sheetBody').innerHTML = html; $('#sheet').hidden = false;
+    if (!$('#sheet').hidden && sheetReturn) { /* 開き直し：フォーカスの戻り先はそのまま */ } else sheetReturn = document.activeElement;
+    const old = $('#sheetBody'), nb = old.cloneNode(false); old.replaceWith(nb); // 前回のイベントを残さない
+    const reopen = !$('#sheet').hidden, top = old.scrollTop;
+    nb.innerHTML = html; $('#sheet').hidden = false;
+    if (reopen) nb.scrollTop = top; // 開き直しでも見ていた位置のまま
     if (mount) mount($('#sheetBody'));
     const f = $('#sheetBody .x'); if (f) f.focus();
   }
@@ -1233,6 +1652,8 @@ const Body = (() => {
   const sessOn = () => !!TM.start && !TM.end;
   const restSec = () => TM.rest ? (Date.now() - TM.rest.at) / 1000 : 0;
   const nearNow = t => Math.abs(t - Date.now()) < 2 * 36e5;
+  // タイマーを使える入力か（新規・さっきの記録の続き・直近の記録の編集）
+  const liveLog = () => !S.log.editing || S.log.cont || S.log.live;
   function beep() {
     try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) { /* noop */ }
     try {
@@ -1242,7 +1663,7 @@ const Body = (() => {
       setTimeout(() => ctx.close && ctx.close(), 600);
     } catch (e) { /* noop */ }
   }
-  function sessStart() { const now = Date.now(); TM = { ...TM, start: now, end: null, block: now, last: now }; tSave(); renderSess(); }
+  function sessStart() { const now = Date.now(); TM = { ...TM, start: now, end: null, block: now, last: now, gym: S.log.gym || '' }; tSave(); renderSess(); if (!S.log.gym) detectGym(true); }
   function sessEnd() {
     if (!sessOn()) return;
     const now = Date.now(); TM.end = now; TM.rest = null; TM.askOff = now + 36e5; tSave();
@@ -1250,7 +1671,7 @@ const Body = (() => {
   }
   // 種目を選んだときに、まだ開始していなければ聞く（3時間に1回まで）
   function maybeAsk() {
-    if (sessOn() || S.log.kind !== 'lift' || S.log.editing || !nearNow(logTime()) || Date.now() < (TM.askOff || 0)) return;
+    if (sessOn() || S.log.kind !== 'lift' || !liveLog() || !nearNow(logTime()) || Date.now() < (TM.askOff || 0)) return;
     TM.askOff = Date.now() + 3 * 36e5; tSave();
     openSheet(`<div class="hd"><h2 id="sheetTitle">トレーニングを開始しますか？</h2><button class="x" data-close aria-label="閉じる">×</button></div>
       <div class="btnrow"><button class="btn primary" type="button" data-sess="yes">開始する</button><button class="btn" type="button" data-close>あとで</button></div>`);
@@ -1272,7 +1693,7 @@ const Body = (() => {
       if (R.entry) {
         const e = D().byId[R.entry];
         if (e && e.sets && e.sets[R.i]) { const ne = clone(e); ne.sets[R.i].rest = sec; putEntry(ne).catch(() => {}); toast(`休憩 ${mmss(sec)} を記録しました`); }
-      } else if (S.log.ex === R.ex && !S.log.editing && S.log.sets[R.i]) S.log.sets[R.i].rest = sec;
+      } else if (S.log.ex === R.ex && liveLog() && S.log.sets[R.i]) S.log.sets[R.i].rest = sec;
     }
     renderSets(); renderSess();
   }
@@ -1290,7 +1711,7 @@ const Body = (() => {
     const html = sessHtml();
     el.hidden = !html; el.innerHTML = html;
     $('#v-log').classList.toggle('has-sess', !!html);
-    $('#sessStart').hidden = sessOn() || S.log.editing;
+    $('#sessStart').hidden = sessOn() || !liveLog() || S.log.kind !== 'lift';
     tick();
   }
   let tmIv = null;
@@ -1337,7 +1758,7 @@ const Body = (() => {
     $('#todayTitle').textContent = S.offsetH ? `${S.offsetH}時間後の回復状態` : 'いまの回復状態';
     $('#todaySub').textContent = S.loaded ? `${fmtDay(T)} ${fmtTime(T)} 時点の推定${S.offsetH ? '（この先の記録はないものとして計算）' : ''}` : '記録を読み込んでいます…';
     $('#sampleNote').hidden = !d.sample;
-    $('#scrubOut').textContent = S.offsetH ? `+${S.offsetH}時間` : 'いま';
+    $('#scrubChips').innerHTML = [0, 6, 12, 24, 36, 48, 72].map(h => `<button class="chip" type="button" data-off="${h}" aria-pressed="${S.offsetH === h}">${h ? `+${h}h` : 'いま'}</button>`).join('');
     const col = m => lvCol(st.pct[m]);
     $('#mapFront').innerHTML = Body.svg('front', col, S.hl || S.sel, '前面の疲労マップ');
     $('#mapBack').innerHTML = Body.svg('back', col, S.hl || S.sel, '背面の疲労マップ');
@@ -1347,20 +1768,17 @@ const Body = (() => {
     S.sysSrc = E.contributions(d.imp, T, 'sys', P).filter(o => o.pct > 0).slice(0, 2).map(o => { const en = d.byId[o.src]; return en ? `${fmtMD(en.t)} ${entryTitle(en, d.exm)}` : ''; }).filter(Boolean);
     $('#sysRow').innerHTML = `<b>全身の疲労</b><div class="meter"><i style="width:${st.sysPct}%;background:${lvCol(st.sysPct)}"></i></div><span class="num">${Math.round(st.sysPct)}%</span>`;
 
-    const used = new Set(d.entries.filter(e => e.type === 'lift').map(e => e.ex));
-    const all = !used.size || (S.listAll == null ? d.sample : S.listAll);
-    $$('[data-list]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.list === 'all') === all)));
-    const pool0 = all ? d.exList : d.exList.filter(e => used.has(e.id));
+    const pool0 = d.exList;
     const cats = E.CATS.filter(c => pool0.some(e => e.cat === c));
     if (S.cat && !cats.includes(S.cat)) S.cat = '';
-    $('#catChips').innerHTML = ['', ...cats].map(c => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${S.cat === c}">${c ? esc(c) : 'すべての部位'}</button>`).join('');
+    $('#catChips').innerHTML = filtRow('部位', 'cat', S.cat, [['', 'すべて'], ...cats.map(c => [c, c])]);
     const pool = pool0.filter(e => !S.cat || e.cat === S.cat);
     const rowsOf = list => list.map(ex => ({ ex, r: E.readiness(ex, st, P) }))
       .sort((x, y) => y.r.score - x.r.score || x.ex.name.localeCompare(y.ex.name, 'ja'));
     const lanesHtml = rows => {
       const by = Object.fromEntries(LVS.map(l => [l, rows.filter(o => o.r.level === l)]));
       return LVS.map(l => `<section class="lane${by[l].length ? '' : ' nil'}" style="--c:${LV[l].color}" aria-label="${LV[l].name}">
-        <header><span class="sym">${LV[l].sym}</span><b>${LV[l].name}</b><span class="cnt num">${by[l].length}</span></header>
+        <header><span class="sym">${LV[l].sym}</span><b>${LV[l].short}</b><span class="cnt num">${by[l].length}</span></header>
         ${by[l].length ? `<div class="cards">${by[l].map(o => cardHtml(o, st, T)).join('')}</div>` : ''}</section>`).join('');
     };
     const cnt = rows => LVS.map(l => ({ l, n: rows.filter(o => o.r.level === l).length }));
@@ -1376,10 +1794,9 @@ const Body = (() => {
       const sm = cnt(rows).map(o => `<span style="color:${LV[o.l].color}">${LV[o.l].sym}<b class="num">${o.n}</b></span>`).join('');
       return `<details class="eqgrp" data-k="${k}"${S.open[k] ? ' open' : ''}><summary><b>${esc(n)}種目</b><span class="gsum">${sm}</span></summary>${S.open[k] ? `<div class="board">${lanesHtml(rows)}</div>` : ''}</details>`;
     }).join('');
-    $('#mapLegend').innerHTML = LVS.map((l, i) => {
-      const lim = [P.thrTop, P.thrOk, P.thrLow][i];
-      return `<span>${lvTag(l)}<span class="small">${i < 3 ? `〜${round(100 - lim, 0)}%` : `${round(100 - P.thrLow, 0)}%〜`}</span></span>`;
-    }).join('');
+    $('#mapLegend').innerHTML = LVS.map(l => `<span>${lvTag(l)}</span>`).join('');
+    const lim = [P.thrTop, P.thrOk, P.thrLow];
+    $('#lvNote').innerHTML = LVS.map((l, i) => `${LV[l].short}：${LV[l].hint}（疲労 ${i < 3 ? `${i ? round(100 - lim[i - 1], 0) : 0}〜${round(100 - lim[i], 0)}%` : `${round(100 - P.thrLow, 0)}%〜`}）`).join('<br>');
     renderSearch(st, T);
 
     const ms = E.MUSCLES.map(m => ({ m: m.id, p: st.pct[m.id] })).filter(o => o.p >= 5).sort((a, b) => b.p - a.p);
@@ -1479,14 +1896,130 @@ const Body = (() => {
     $('#soreLegend').innerHTML = E.SORE_LEVELS.map((L, i) => `<span><i class="dot" style="background:${soreColor(i)}"></i>${L.name}</span>`).join('') + `<span><i class="dot" style="background:${soreColor(null)};outline:1px solid var(--line)"></i>未入力</span>`;
   }
   function enterLog() {
-    if (!S.log.editing) $('#logTime').value = toInput(Date.now());
+    $('#logTime').value = S.log.time || toInput(Date.now());
+    condLoad();
     renderLogStatic();
+  }
+  /* ---------- 店舗（ジム） ---------- */
+  const gymName = id => { const g = (S.params.gyms || []).find(x => x.id === id); return g ? g.name : ''; };
+  function renderGymRow() {
+    const L = S.log, gs = S.params.gyms || [];
+    $('#gymRow').innerHTML = (gs.length ? filtRow('店舗', 'gym', L.gym, [['', 'なし'], ...gs.map(g => [g.id, g.name])]) : '')
+      + `<button class="gymbtn" type="button" data-gym-add>＋ 店舗を登録</button>${gs.some(g => g.lat != null) ? '<button class="gymbtn" type="button" data-gym-detect style="margin-left:6px">📍 現在地で判定</button>' : ''}`;
+  }
+  const getPos = () => new Promise((res, rej) => { if (!navigator.geolocation) return rej(new Error('nogeo')); navigator.geolocation.getCurrentPosition(p => res({ lat: p.coords.latitude, lng: p.coords.longitude }), rej, { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 }); });
+  const distM = (a, b) => { const t = x => x * Math.PI / 180, dLat = t(b.lat - a.lat), dLng = t(b.lng - a.lng); const q = Math.sin(dLat / 2) ** 2 + Math.cos(t(a.lat)) * Math.cos(t(b.lat)) * Math.sin(dLng / 2) ** 2; return 2 * 6371e3 * Math.asin(Math.sqrt(q)); };
+  function setGym(id) { S.log.gym = id; if (sessOn()) { TM.gym = id; tSave(); } renderGymRow(); queueDraft(); }
+  async function detectGym(quiet) {
+    const gs = (S.params.gyms || []).filter(g => g.lat != null); if (!gs.length) return;
+    try {
+      const pos = await getPos(), best = gs.map(g => ({ g, d: distM(pos, g) })).sort((a, b) => a.d - b.d)[0];
+      if (best.d <= 500) { TM.gym = best.g.id; tSave(); if (S.log.kind === 'lift' && liveLog()) S.log.gym = best.g.id; renderGymRow(); toast(`${best.g.name}で記録します`); }
+      else if (!quiet) toast('近くに登録した店舗がありません');
+    } catch (e) { if (!quiet) toast('現在地を取得できませんでした'); }
+  }
+  // 店舗名がメモに書いてある日の筋トレに、店舗を設定する（これまでの記録用）
+  async function gymFromNotes(g) {
+    const core = g.name.replace(/エニタイム(フィットネス)?|anytime|fitness|店|[\s＠@]/gi, '');
+    if (core.length < 2) return 0;
+    const lifts = D().real.filter(e => e.type === 'lift');
+    const days = new Set(lifts.filter(e => (e.note || '').includes(core)).map(e => dayKey(e.t)));
+    const tgt = lifts.filter(e => !e.gym && days.has(dayKey(e.t)));
+    for (const e of tgt) await putEntry({ ...clone(e), gym: g.id }).catch(() => {});
+    return tgt.length;
+  }
+  function openGymSheet() {
+    const gs = S.params.gyms || [];
+    openSheet(`<div class="hd"><h2 id="sheetTitle">店舗</h2><button class="x" data-close aria-label="閉じる">×</button></div>
+      <label class="field"><span>店舗名</span><input type="text" id="gymName" maxlength="40" placeholder="例：前橋吉岡"></label>
+      <div class="btnrow"><button class="btn primary" type="button" id="gymSaveLoc">現在地で登録</button><button class="btn" type="button" id="gymSave">位置なしで登録</button></div>
+      <p class="small">ジムにいるときに「現在地で登録」すると、トレーニング開始時に自動で店舗が選ばれます</p>
+      ${gs.length ? `<h3>登録済み</h3>${gs.map(g => `<div class="lastrow" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(g.name)}<span class="small">　${g.lat != null ? '位置あり' : '位置なし'}</span></span><button class="chip" type="button" data-gym-del="${g.id}">削除</button></div>`).join('')}` : ''}`, body => {
+      const add = async withLoc => {
+        const name = $('#gymName', body).value.trim(); if (!name) return toast('店舗名を入力してください');
+        let pos = {};
+        if (withLoc) { try { pos = await getPos(); } catch (e) { return toast('現在地を取得できませんでした。位置なしで登録できます'); } }
+        const g = { id: 'g' + uid(), name, ...pos };
+        S.params.gyms = (S.params.gyms || []).concat(g); saveParams();
+        setGym(g.id); closeSheet();
+        const n = await gymFromNotes(g);
+        toast(n ? `${name}を登録し、メモに店舗名がある日の記録${n}件に設定しました` : `${name}を登録しました`);
+      };
+      $('#gymSaveLoc', body).onclick = () => add(true);
+      $('#gymSave', body).onclick = () => add(false);
+      body.addEventListener('click', e => { const b = e.target.closest('[data-gym-del]'); if (!b) return; S.params.gyms = S.params.gyms.filter(g => g.id !== b.dataset.gymDel); if (S.log.gym === b.dataset.gymDel) S.log.gym = ''; saveParams(); closeSheet(); renderGymRow(); toast('削除しました'); });
+    });
+  }
+  /* 入力途中の内容を端末に残す（アプリが閉じられても消えない） */
+  const DKEY = 'recovery-draft-v1';
+  function logHasData(L) {
+    if (L.kind === 'lift') return !!L.ex;
+    if (L.kind === 'meal') return Object.values(L.items).some(n => n > 0) || !!L.pExtra || !!L.mnote;
+    if (L.kind === 'care') return L.care.length > 0;
+    if (L.kind === 'cond') return L.sleep !== '' || !!L.energy || Object.keys(L.sore).length > 0;
+    return false;
+  }
+  function draftSave() { try { if (logHasData(S.log)) localStorage.setItem(DKEY, JSON.stringify({ at: Date.now(), log: S.log })); else localStorage.removeItem(DKEY); } catch (e) { /* noop */ } }
+  let draftTimer = null;
+  const queueDraft = () => { clearTimeout(draftTimer); draftTimer = setTimeout(draftSave, 250); };
+  function draftLoad() {
+    try {
+      const o = JSON.parse(localStorage.getItem(DKEY) || 'null');
+      if (!o || !o.log || Date.now() - o.at > 24 * 36e5) return false;
+      S.log = { ...newLog(o.log.kind), ...o.log };
+      return logHasData(S.log);
+    } catch (e) { return false; }
+  }
+  /* 同じ種目を続けて記録するときは、さっきの記録に追加する */
+  const CONT_H = 3;
+  function contCandidate(id) {
+    const L = S.log, now = Date.now();
+    if (L.editing || (L.time && !nearNow(new Date(L.time).getTime()))) return null;
+    return D().real.filter(e => e.type === 'lift' && e.ex === id && now - e.t < CONT_H * 36e5 && e.t <= now + 6e4 && dayKey(e.t) === dayKey(now)).sort((a, b) => b.t - a.t)[0] || null;
+  }
+  function continueEntry(e) {
+    const L = newLog('lift');
+    Object.assign(L, { editing: e.id, cont: true, ex: e.ex, feel: e.feel ?? null, note: e.note || '', dur: e.dur || '', time: toInput(e.t), gym: e.gym || '', brand: e.brand || '' });
+    L.sets = (e.sets || []).map(s => ({ w: s.w, r: s.r, rpe: s.rpe ?? '', rest: s.rest ?? '' }));
+    const R = TM.rest;
+    if (R && R.entry === e.id) { R.entry = null; R.ex = e.ex; tSave(); } // 走っている休憩をこの入力に戻す
+    const last = L.sets[L.sets.length - 1];
+    if (last) L.sets.push({ w: last.w, r: '', rpe: last.rpe, rest: '', ph: last.r });
+    S.log = L; $('#logTime').value = L.time;
+  }
+  // 続きの入力をやめるとき、走っている休憩は保存済みの記録に戻す
+  function detachCont() {
+    const L = S.log, saved = L.cont && L.kind === 'lift' && D().byId[L.editing], R = TM.rest;
+    if (saved && R && !R.entry && R.ex === L.ex) { R.entry = saved.id; R.i = Math.min(R.i, saved.sets.length - 1); tSave(); }
+  }
+  function splitCont() {
+    const L = S.log;
+    detachCont();
+    S.log = newLog('lift'); S.log.ex = L.ex; S.log.time = toInput(Date.now()); S.log.sets = [{ w: '', r: '', rpe: '', rest: '' }];
+    $('#logTime').value = S.log.time; renderLogStatic();
+  }
+  /* 体調はその日の記録を1つにまとめる（あとから更新する） */
+  function condLoad() {
+    const L = S.log;
+    if (L.kind !== 'cond' || (L.editing && !L.cont) || !S.loaded) return;
+    const day = dayKey(logTime());
+    const e = D().real.filter(x => x.type === 'cond' && dayKey(x.t) === day).sort((a, b) => b.t - a.t)[0];
+    if (e && L.editing === e.id) return;
+    if (!e) { if (L.cont) S.log = { ...newLog('cond'), time: L.time }; return; }
+    const N = { ...newLog('cond'), editing: e.id, cont: true, time: L.time };
+    N.sleep = typeof e.sleep === 'number' ? e.sleep : ''; N.energy = e.energy || null; N.sore = { ...(e.sore || {}) };
+    if (!L.cont) { // 先に入力していた分は上乗せ（筋肉痛は強いほう）
+      if (L.sleep !== '' && L.sleep != null) N.sleep = L.sleep;
+      if (L.energy) N.energy = L.energy;
+      for (const [m, v] of Object.entries(L.sore)) N.sore[m] = Math.max(N.sore[m] ?? -1, v);
+    }
+    S.log = N;
   }
   const exLabel = e => { const n = E.EQ_NAME[e.eq] || 'その他器具'; return e.name.includes(n) ? e.name : `${e.name}・${n}`; };
   function renderExSelect() {
     const d = D(), f = S.pick, q = f.q.trim().toLowerCase();
-    const list = d.exList.filter(e => (!f.eq || e.eq === f.eq) && (!q || e.name.toLowerCase().includes(q) || (E.EQ_NAME[e.eq] || '').includes(q)));
-    const key = list.map(e => e.id + e.name).join('|') + '#' + S.log.ex + '#' + f.eq;
+    const list = d.exList.filter(e => (!f.eq || e.eq === f.eq) && (!f.cat || e.cat === f.cat) && (!q || e.name.toLowerCase().includes(q) || (E.EQ_NAME[e.eq] || '').includes(q)));
+    const key = list.map(e => e.id + e.name).join('|') + '#' + S.log.ex + '#' + f.eq + '#' + f.cat;
     if (key !== exKey) {
       exKey = key;
       const groups = E.CATS.map(c => [c, list.filter(e => e.cat === c && !e.custom)]);
@@ -1498,12 +2031,14 @@ const Body = (() => {
       $('#exSelect').innerHTML = `<option value="">${list.length ? '種目を選んでください' : '該当する種目がありません'}</option>${extra}` + groups.filter(g => g[1].length).map(([c, l]) => `<optgroup label="${esc(c)}">${l.map(e => `<option value="${esc(e.id)}">${label(e)}</option>`).join('')}</optgroup>`).join('');
     }
     $('#exSelect').value = S.log.ex || '';
-    $('#eqChips').innerHTML = [['', 'すべての器具'], ...E.EQUIP].map(([k, n]) => `<button class="chip" type="button" data-eqf="${k}" aria-pressed="${f.eq === k}">${n}</button>`).join('');
-    $('#exMatches').innerHTML = q ? list.slice(0, 12).map(e => `<button class="chip" type="button" data-pick="${esc(e.id)}" aria-pressed="${e.id === S.log.ex}">${esc(exLabel(e))}</button>`).join('') + (list.length > 12 ? `<span class="small" style="align-self:center">ほか${list.length - 12}件は下のリストから</span>` : '') : '';
-    const recent = [];
-    for (const e of d.real.filter(x => x.type === 'lift').sort((a, b) => b.t - a.t)) { if (!recent.includes(e.ex) && d.exm[e.ex]) recent.push(e.ex); if (recent.length >= 6) break; }
-    $('#exRecent').innerHTML = recent.length ? '<span class="small" style="align-self:center">最近:</span>' + recent.map(id => `<button class="chip" type="button" data-pick="${esc(id)}" aria-pressed="${id === S.log.ex}">${esc(d.exm[id].name)}</button>`).join('') : '';
-    $('#exRecent').hidden = !recent.length;
+    $('#partChips').innerHTML = filtRow('部位', 'partf', f.cat, [['', 'すべて'], ...E.CATS.map(c => [c, c])]);
+    $('#eqChips').innerHTML = filtRow('器具', 'eqf', f.eq, [['', 'すべて'], ...E.EQUIP]);
+    // 部位で絞ったときは、主に効く筋肉の順（同じなら器具の順）に並べて全部出す
+    const MI = Object.fromEntries(E.MUSCLES.map((m, i) => [m.id, i])), EQO = Object.fromEntries(E.EQUIP.map(([k], i) => [k, i]));
+    const prim = e => Object.entries(e.c).sort((a, b) => b[1] - a[1])[0][0];
+    const shown = q ? list.slice(0, 12) : f.cat ? list.slice().sort((a, b) => MI[prim(a)] - MI[prim(b)] || EQO[a.eq] - EQO[b.eq] || a.name.localeCompare(b.name, 'ja')) : [];
+    const cap = q ? 12 : 60;
+    $('#exMatches').innerHTML = shown.slice(0, cap).map((e, i, arr) => `${f.cat && !q && (i === 0 || prim(arr[i - 1]) !== prim(e)) ? `<span class="small mgrp">${esc(mName(prim(e)))}</span>` : ''}<button class="chip" type="button" data-pick="${esc(e.id)}" aria-pressed="${e.id === S.log.ex}">${esc(f.eq ? e.name : exLabel(e))}</button>`).join('') + (q && list.length > 12 ? `<span class="small" style="align-self:center">ほか${list.length - 12}件は下のリストから</span>` : '');
   }
   function renderExInfo() {
     const d = D(), P = S.params, el = $('#exInfo'), ex = d.exm[S.log.ex];
@@ -1512,7 +2047,7 @@ const Body = (() => {
     const r = E.readiness(ex, E.stateAt(d.imp, logTime(), P, true), P), why = reasonOf(r);
     const last = d.real.filter(e => e.type === 'lift' && e.ex === ex.id && e.id !== S.log.editing).sort((a, b) => b.t - a.t)[0];
     el.innerHTML = `<div class="top2"><span>準備度</span><span class="num" style="font-size:26px;font-weight:800">${sc(r.score)}</span>${lvTag(r.level)}${why && r.level !== 'top' ? `<span class="small">${esc(why.text)}</span>` : ''}</div>
-      ${last ? `<div class="lastrow"><span class="small">前回 ${fmtMD(last.t)}：${esc((last.sets || []).map(s => setText(s, ex.unit)).join('、'))}</span><button class="chip" id="copyLast" type="button" data-copy="${esc(last.id)}">コピー</button></div>` : ''}`
+      ${last ? `<div class="lastrow"><span class="small">前回 ${fmtMD(last.t)}${(() => { const pl = [gymName(last.gym), last.brand].filter(Boolean).join('・'); return pl ? `（${esc(pl)}）` : ''; })()}：${esc((last.sets || []).map(s => setText(s, ex.unit)).join('、'))}${S.log.gym && last.gym && S.log.gym !== last.gym ? '<span class="tagw">前回と別の店舗</span>' : ''}${S.log.brand && last.brand && S.log.brand !== last.brand ? '<span class="tagw">器具が違う</span>' : ''}</span><button class="chip" id="copyLast" type="button" data-copy="${esc(last.id)}">コピー</button></div>` : ''}`
   }
   function renderSets() {
     const ex = D().exm[S.log.ex], u = ex ? ex.unit : 'kg';
@@ -1530,10 +2065,10 @@ const Body = (() => {
   }
   function restSlot(s, i) {
     const R = TM.rest, L = S.log;
-    if (R && !R.entry && R.ex === L.ex && R.i === i && !L.editing) return `<button class="rbtn run${restSec() >= TM.target ? ' ready' : ''}" type="button" data-rest-stop aria-label="休憩を確定"><span class="num" data-restrun>${mmss(restSec())}</span><span aria-hidden="true">■</span></button>`;
+    if (R && !R.entry && R.ex === L.ex && R.i === i && liveLog()) return `<button class="rbtn run${restSec() >= TM.target ? ' ready' : ''}" type="button" data-rest-stop aria-label="休憩を確定"><span class="num" data-restrun>${mmss(restSec())}</span><span aria-hidden="true">■</span></button>`;
     if (S.restEdit === i) return `<input class="rin" type="number" inputmode="numeric" min="0" max="3600" step="5" data-f="rest" value="${esc(s.rest || '')}" aria-label="${i + 1}セット目の後の休憩（秒）"><span class="small">秒</span>`;
     if (+s.rest > 0) return `<button class="rbtn done" type="button" data-rest-edit="${i}" aria-label="休憩 ${mmss(+s.rest)}（タップで修正）">${mmss(+s.rest)}</button>`;
-    if (L.editing) return `<button class="rbtn done" type="button" data-rest-edit="${i}" aria-label="休憩を入力">—</button>`;
+    if (!liveLog()) return `<button class="rbtn done" type="button" data-rest-edit="${i}" aria-label="休憩を入力">—</button>`;
     return `<button class="rbtn" type="button" data-rest-start="${i}">▶ START</button>`;
   }
   function renderSore() {
@@ -1545,13 +2080,18 @@ const Body = (() => {
   function renderLogStatic() {
     const L = S.log;
     $$('.seg button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.kind === L.kind)));
-    for (const k of ['lift', 'act', 'cond']) $('#p-' + k).hidden = k !== L.kind;
-    $('#editNote').hidden = !L.editing; $('#editNote').textContent = L.editing ? '編集中' : '';
-    $('#editBtns').hidden = !L.editing;
-    $('#saveBtn').textContent = L.editing ? '変更を保存する' : '保存する';
+    for (const k of ['lift', 'act', 'meal', 'care', 'cond']) $('#p-' + k).hidden = k !== L.kind;
+    const note = !L.editing ? '' : L.cont ? (L.kind === 'cond' ? '今日の体調を更新します' : 'さっきの記録の続き') : '編集中';
+    $('#editNote').hidden = !note; $('#editNote').textContent = note;
+    $('#editBtns').hidden = !L.editing || (L.cont && L.kind !== 'lift');
+    $('#cancelEdit').textContent = L.cont ? '別の記録にする' : '編集をやめる';
+    $('#saveBtn').textContent = L.editing && !L.cont ? '変更を保存する' : '保存する';
     renderExSelect(); renderExInfo(); renderSets();
     press('#feelChips .chip', 'feel', L.feel);
     $('#liftNote').value = L.note;
+    renderGymRow();
+    $('#brand').value = L.brand;
+    $('#brandList').innerHTML = [...new Set(D().real.filter(e => e.brand).map(e => e.brand))].map(b => `<option value="${esc(b)}">`).join('');
     renderSess(); renderProg();
     press('#actChips .chip', 'act', L.act);
     $('#actMin').value = L.min; press('#minChips .chip', 'min', L.min);
@@ -1559,18 +2099,260 @@ const Body = (() => {
     $('#condSleep').value = L.sleep; press('#sleepChips .chip', 'sleep', L.sleep);
     press('#energyChips .chip', 'energy', L.energy);
     renderSore();
+    renderMeal(); renderCare();
   }
-  function renderLogLive() { renderExSelect(); renderExInfo(); renderProg(); }
-  function pickExercise(id) {
+  /* ---------- 食事 ---------- */
+  function dayMeals(day) { return D().real.filter(e => e.type === 'meal' && dayKey(e.t) === day && e.id !== S.log.editing); }
+  const KIND = { food: '食品', out: '外食', conv: 'コンビニ', home: '自炊', my: 'マイメニュー' };
+  const fLabel = x => x.k === 'food' ? x.name : `${x.at === KIND[x.k] ? '' : x.at + ' '}${x.name}`;
+  function renderMeal() {
+    const L = S.log, f = S.mpick;
+    if (L.kind !== 'meal') return;
+    const sel = Object.entries(L.items).filter(([id, n]) => E.FOOD[id] && n > 0);
+    $('#mealSel').innerHTML = sel.map(([id, n]) => { const x = E.FOOD[id]; return `<div class="msel"><span><span class="at">${esc(KIND[x.k])}${x.k === 'food' || x.at === KIND[x.k] ? '' : '・' + esc(x.at)}</span>${esc(x.name)}</span><span class="small">P${round(x.p * n, 0)} ${round(x.kcal * n, 0)}kcal</span><button type="button" data-food-sub="${id}" aria-label="${esc(x.name)}を減らす">−</button><b>${n}</b><button type="button" data-food="${id}" aria-label="${esc(x.name)}を増やす">＋</button></div>`; }).join('');
+    $('#mealKind').innerHTML = filtRow('種類', 'mk', f.k, [['', 'すべて'], ...Object.entries(KIND)]);
+    E.setCustomFoods(S.params.customFoods);
+    const shopKind = f.k === 'out' || f.k === 'conv';
+    const shops = [...new Set(E.MENUS.filter(x => x.k === f.k).map(x => x.at))];
+    $('#mealShop').innerHTML = shopKind ? filtRow('お店', 'ms', f.at, [['', 'すべて'], ...shops.map(x => [x, x])]) : '';
+    const q = normQ(f.q);
+    const list = E.allFoods().filter(x => (!f.k || x.k === f.k) && (!shopKind || !f.at || x.at === f.at) && (!q || normQ(x.name + x.at).includes(q)));
+    $('#mealList').innerHTML = ((f.k || q) ? list.map(x => { const n = L.items[x.id] || 0; return `<button class="chip${n ? ' on' : ''}" type="button" data-food="${x.id}">${esc(shopKind && f.at ? x.name : fLabel(x))}${n ? ` ×${n}` : ''}</button>`; }).join('') || '<span class="small">該当なし</span>' : '<span class="small">種類を選ぶか検索してください</span>')
+      + `<button class="gymbtn" type="button" data-my-add style="flex-basis:100%">＋ マイメニューを登録（パッケージや公式サイトの栄養成分から）</button>`;
+    $('#pExtra').value = L.pExtra; $('#mealNote').value = L.mnote;
+    renderMealSum(); renderTxRow();
+  }
+  /* ---------- PayPay・カードの履歴から食事を記録 ---------- */
+  const TXKEY = 'recovery-tx-v1';
+  const CHAINS = [
+    ['吉野家', ['吉野家', 'yoshinoya']], ['すき家', ['すき家', 'sukiya']], ['松屋', ['松屋フーズ', '松屋', 'matsuya']], ['なか卯', ['なか卯', 'nakau']],
+    ['丸亀製麺', ['丸亀', 'marugame']], ['マクドナルド', ['マクドナルド', 'mcdonald']], ['ケンタッキー', ['ケンタッキー', 'kfc']], ['モスバーガー', ['モスバーガー', 'mosburger', 'mos burger']],
+    ['サイゼリヤ', ['サイゼリヤ', 'saizeriya']], ['CoCo壱番屋', ['壱番屋', 'coco壱', 'ココイチ', 'cocoichi']], ['やよい軒', ['やよい軒', 'yayoiken']], ['大戸屋', ['大戸屋', 'ootoya']],
+    ['セブン-イレブン', ['セブン-イレブン', 'セブンイレブン', 'seven-eleven', 'seveneleven', '7-eleven']], ['ファミリーマート', ['ファミリーマート', 'familymart', 'ファミマ']], ['ローソン', ['ローソン', 'lawson']],
+  ];
+  const CONV = ['セブン-イレブン', 'ファミリーマート', 'ローソン'];
+  const nk = x => String(x || '').normalize('NFKC').toLowerCase().replace(/[\s　]/g, '');
+  const chainOf = shop => { const n = nk(shop); const c = CHAINS.find(([, kws]) => kws.some(k => n.includes(nk(k)))); return c ? c[0] : ''; };
+  const txLoad = () => { try { const o = JSON.parse(localStorage.getItem(TXKEY) || 'null'); return o && Array.isArray(o.list) ? o : { list: [], done: [] }; } catch (e) { return { list: [], done: [] }; } };
+  const txSave = o => { try { localStorage.setItem(TXKEY, JSON.stringify(o)); } catch (e) { /* noop */ } };
+  function parseCSV(text) {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+      else if (c !== '\r') f += c;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows.map(r => r.map(x => x.replace(/^﻿/, '').trim()));
+  }
+  // 列名から「日時・金額・店名・取引内容」を見つける（PayPay：取引日・出金金額（円）・取引先・取引内容、カード：利用日・利用店名・利用金額 など）
+  function parseTx(text) {
+    const rows = parseCSV(text);
+    const hi = rows.findIndex(r => r.some(x => /取引日|利用日|日時|日付/.test(x)) && r.some(x => /取引先|利用店|店名|加盟店|利用先|内容|摘要/.test(x)));
+    if (hi < 0) return null;
+    const hd = rows[hi], col = re => hd.findIndex(x => re.test(x));
+    const cDate = col(/取引日|利用日|日時|日付/);
+    let cAmt = col(/出金/); if (cAmt < 0) cAmt = hd.findIndex(x => /金額/.test(x) && !/入金|海外|レート/.test(x));
+    let cShop = col(/取引先|利用店|店名|加盟店|利用先/); if (cShop < 0) cShop = col(/摘要|内容/);
+    const cKind = col(/取引内容/);
+    if (cAmt < 0 || cShop < 0) return null;
+    const out = [];
+    for (const r of rows.slice(hi + 1)) {
+      if (!r[cDate]) continue;
+      const m = r[cDate].match(/(\d{4})\D(\d{1,2})\D(\d{1,2})\D*?(?:\s+(\d{1,2}):(\d{2}))?/);
+      if (!m) continue;
+      const amt = Math.abs(parseFloat(String(r[cAmt] || '').replace(/[^\d.-]/g, '')) || 0);
+      const shop = r[cShop] || '';
+      if (!amt || !shop) continue;
+      if (cKind >= 0 && r[cKind] && !/支払/.test(r[cKind])) continue; // チャージ・送金・ポイントなどは除く
+      const noTime = m[4] == null;
+      const t = new Date(+m[1], +m[2] - 1, +m[3], noTime ? 12 : +m[4], noTime ? 0 : +m[5]).getTime();
+      out.push({ key: `${t}|${nk(shop)}|${amt}`, t, shop, amt, noTime, chain: chainOf(shop) });
+    }
+    return out;
+  }
+  function txCandidates(chain) {
+    const d = D(), cnt = {};
+    for (const e of d.real) if (e.type === 'meal') for (const [id, n] of Object.entries(e.items || {})) cnt[id] = (cnt[id] || 0) + n;
+    const list = E.allFoods().filter(x => x.at === chain || (CONV.includes(chain) && x.k === 'conv' && x.at === 'コンビニ') || (x.k === 'my' && nk(x.name).includes(nk(chain))));
+    return list.sort((a, b) => (cnt[b.id] || 0) - (cnt[a.id] || 0));
+  }
+  const TXSEL = {};
+  function renderTxRow() {
+    const o = txLoad(), n = o.list.filter(x => x.chain).length;
+    $('#txRow').innerHTML = `<button class="gymbtn" type="button" data-tx-open style="width:100%;margin-top:12px">💳 PayPay・カードの履歴から記録${n ? `（未記録 ${n}件）` : ''}</button>`;
+  }
+  function openTxSheet(showAll) {
+    const o = txLoad();
+    const list = o.list.filter(x => showAll || x.chain).sort((a, b) => b.t - a.t).slice(0, 60);
+    const others = o.list.filter(x => !x.chain).length;
+    const card = x => {
+      const sel = TXSEL[x.key] || {}, cands = x.chain ? txCandidates(x.chain) : [];
+      return `<div class="txcard" data-tx="${esc(x.key)}"><div class="txh"><span><b>${esc(x.chain || x.shop)}</b><span class="small" style="display:block">${fmtDay(x.t)} ${x.noTime ? '時刻不明' : fmtTime(x.t)}・${esc(x.shop)}</span></span><span class="num">¥${x.amt.toLocaleString()}</span></div>
+        ${cands.length ? `<div class="chips">${cands.map(c => `<button class="chip${sel[c.id] ? ' on' : ''}" type="button" data-txfood="${c.id}">${esc(c.name)}${sel[c.id] ? ` ×${sel[c.id]}` : ''}</button>`).join('')}</div>` : ''}
+        <div class="btnrow">${cands.length ? `<button class="btn sm primary" type="button" data-txsave${Object.keys(sel).length ? '' : ' disabled'}>記録する</button>` : ''}<button class="btn sm" type="button" data-txform>食事タブで選ぶ</button><button class="btn sm ghost" type="button" data-txskip>食事ではない</button></div></div>`;
+    };
+    openSheet(`<div class="hd"><h2 id="sheetTitle">支払い履歴から記録</h2><button class="x" data-close aria-label="閉じる">×</button></div>
+      <label class="txfile">CSVファイルを読み込む<input type="file" id="txFile" accept=".csv,text/csv,text/plain" hidden></label>
+      <p class="small">PayPay：取引履歴 → 右上のダウンロード。カード会社の利用明細CSVも読めます。何を食べたかは履歴に入っていないので、お店のメニューから選んでください</p>
+      ${list.length ? list.map(card).join('') : '<p class="small" style="margin-top:12px">未記録の飲食店・コンビニの支払いはありません</p>'}
+      ${others && !showAll ? `<button class="sugmore" type="button" data-txall>ほかの支払いも表示（${others}件）</button>` : ''}`, body => {
+      $('#txFile', body).onchange = async ev => {
+        const file = ev.target.files && ev.target.files[0]; if (!file) return;
+        const buf = await file.arrayBuffer();
+        let text = new TextDecoder('utf-8').decode(buf);
+        if (text.includes('\uFFFD')) { try { text = new TextDecoder('shift_jis').decode(buf); } catch (e) { /* utf-8 のまま */ } }
+        const got = parseTx(text);
+        if (!got) return toast('取引日・店名・金額の列が見つかりませんでした');
+        const cur = txLoad(), seen = new Set(cur.list.map(x => x.key).concat(cur.done));
+        const recorded = new Set(D().real.filter(e => e.tx).map(e => e.tx));
+        const add = got.filter(x => !seen.has(x.key) && !recorded.has(x.key));
+        cur.list = cur.list.concat(add); txSave(cur);
+        toast(`${got.length}件を読み込み、飲食店・コンビニの支払い${add.filter(x => x.chain).length}件が見つかりました`);
+        openTxSheet(showAll); renderTxRow();
+      };
+      body.addEventListener('click', e => {
+        if (e.target.closest('[data-txall]')) return openTxSheet(true);
+        const c = e.target.closest('[data-tx]'); if (!c) return;
+        const key = c.dataset.tx, cur = txLoad(), x = cur.list.find(y => y.key === key); if (!x) return;
+        const drop = () => { cur.list = cur.list.filter(y => y.key !== key); cur.done = cur.done.concat(key).slice(-2000); txSave(cur); delete TXSEL[key]; renderTxRow(); };
+        const fb = e.target.closest('[data-txfood]');
+        if (fb) { const sel = TXSEL[key] = TXSEL[key] || {}; const id = fb.dataset.txfood; sel[id] = (sel[id] || 0) + 1; if (sel[id] > 3) delete sel[id]; openTxSheet(showAll); return; }
+        if (e.target.closest('[data-txskip]')) { drop(); openTxSheet(showAll); return; }
+        if (e.target.closest('[data-txsave]')) {
+          const items = TXSEL[key] || {}; if (!Object.keys(items).length) return;
+          putEntry({ id: uid(), type: 'meal', t: x.t, items, note: `${x.shop} ¥${x.amt}`, tx: key }).catch(() => {});
+          drop(); toast('記録しました'); openTxSheet(showAll); renderMealSum(); return;
+        }
+        if (e.target.closest('[data-txform]')) {
+          drop(); closeSheet();
+          S.log = newLog('meal'); S.log.time = toInput(x.t); S.log.mnote = `${x.shop} ¥${x.amt}`;
+          if (x.chain) { S.mpick.k = CONV.includes(x.chain) ? 'conv' : 'out'; S.mpick.at = E.MENUS.some(m => m.at === x.chain) ? x.chain : ''; }
+          $('#logTime').value = S.log.time; renderLogStatic();
+        }
+      });
+    });
+  }
+  // その日の食事の合計（編集中の記録は入力中の内容で置き換え）
+  function dayNutrition(day, withForm) {
+    const L = S.log, d = D();
+    const saved = d.real.filter(e => e.type === 'meal' && dayKey(e.t) === day && e.id !== L.editing);
+    let tot = saved.reduce((a, e) => E.addTotals(a, E.mealTotals(e)), E.emptyTotals());
+    if (withForm && L.kind === 'meal') tot = E.addTotals(tot, E.mealTotals({ items: L.items, pExtra: L.pExtra }));
+    const lifts = d.real.filter(e => e.type === 'lift' && dayKey(e.t) === day);
+    const tg = E.nutritionTargets(S.params, lifts.length > 0);
+    return { saved, tot, tg, lifts, score: E.mealScore(tot, tg) };
+  }
+  function renderMealSum() {
+    if (S.log.kind !== 'meal') return;
+    const L = S.log, t = logTime(), day = dayKey(t);
+    const { saved, tot, tg, lifts, score } = dayNutrition(day, true);
+    const row = (n, v, g, u, warnOver) => { const r = v / Math.max(1e-9, g), over = warnOver && r > 1.15; return `<div class="nrow"><span>${n}</span><span class="meter"><i style="width:${Math.min(100, r * 100)}%;background:${over ? '#ff9a4d' : 'var(--go)'}"></i></span><span class="v">${round(v, u === 'SV' ? 1 : 0)}<small> / ${round(g, 0)}${u}</small></span></div>`; };
+    const tips = [];
+    if (lifts.length) {
+      const end = Math.max(...lifts.map(e => e.t + (e.dur || 0) * 1000));
+      const after = saved.filter(e => e.t >= end).reduce((s2, e) => s2 + E.mealTotals(e).p, 0) + (t >= end ? E.mealTotals({ items: L.items, pExtra: L.pExtra }).p : 0);
+      if (after < 20) tips.push('トレーニング後の食事でたんぱく質20〜40gを');
+    }
+    if (tot.drinks > 0) tips.push(`お酒${tot.drinks}杯：回復が少し遅れる計算です`);
+    const cnt = saved.length + (logHasData(L) ? 1 : 0);
+    $('#mealSum').innerHTML = `<div class="mscore"><b>${day === dayKey(Date.now()) ? '今日' : fmtDay(t)}の食事</b><span><span class="num">${score}</span> 点</span></div>
+      ${row('エネルギー', tot.kcal, tg.kcal, 'kcal', true)}${row('たんぱく質', tot.p, tg.p, 'g')}${row('脂質', tot.f, tg.f, 'g', true)}${row('炭水化物', tot.c, tg.c, 'g')}
+      <div class="nsec">バランス（食事バランスガイドの目安）</div>
+      ${E.SV_KEYS.map(k => row(E.SV_NAME[k], tot.sv[k], tg.sv[k], 'SV')).join('')}
+      ${tips.length ? `<ul>${tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      <p class="small">${cnt < 2 ? '1日2回以上記録すると、回復の計算に入ります（70点を超えると回復が早まる）' : '70点を超えると回復が早まる計算です'}。副菜はビタミン・ミネラル・食物繊維、乳製品はカルシウム、果物はビタミンCの目安です</p>`;
+    renderMealSug(tot, tg);
+  }
+  // 足りない分（たんぱく質を重視、次に副菜などのバランス）に合うメニューを、外食・コンビニ・自炊から選ぶ
+  function renderMealSug(tot, tg) {
+    const el = $('#mealSug');
+    const rp = Math.max(0, tg.p - tot.p), rk = Math.max(0, tg.kcal - tot.kcal);
+    const need = Object.fromEntries(E.SV_KEYS.map(k => [k, Math.max(0, tg.sv[k] - tot.sv[k])]));
+    if (rp <= 5 && rk <= 150) { el.innerHTML = ''; return; }
+    const score = m => (rp > 0 ? .55 * Math.min(m.p, rp) / rp : 0) + (rk > 0 ? .2 * Math.min(m.kcal, rk) / rk : 0)
+      + .25 * E.SV_KEYS.reduce((a, k) => a + (need[k] > 0 ? Math.min(m.sv[k], need[k]) / need[k] : 0), 0) / E.SV_KEYS.length
+      - Math.max(0, m.kcal - rk - 150) / 1500;
+    const ranked = E.MENUS.map(m => ({ m, s: score(m) })).sort((a, b) => b.s - a.s).map(o => o.m);
+    const top = ['out', 'conv', 'home'].map(k => ranked.find(m => m.k === k)).filter(Boolean);
+    const list = S.mealMore ? ranked.slice(0, 15) : top;
+    const card = m => `<div class="scard"><span><span class="at">${esc(KIND[m.k])}${m.at === KIND[m.k] ? '' : '・' + esc(m.at)}</span><b>${esc(m.name)}</b></span><span class="pc">P${m.p}・${m.kcal}kcal</span><button class="btn sm" type="button" data-eat="${m.id}">食べた</button>${m.how ? `<div class="how">${esc(m.how)}</div>` : ''}</div>`;
+    el.innerHTML = `<div class="sug"><h3>おすすめ（あと たんぱく質${Math.round(rp)}g・${Math.round(rk)}kcal）</h3>${list.map(card).join('')}<button class="sugmore" type="button" data-sugmore>${S.mealMore ? '3つに戻す' : 'ほかの候補を見る'}</button><p class="small">栄養値は公表値・食品成分表をもとにした目安です</p></div>`;
+  }
+  const STRETCH = {
+    quads: '立って足首を持ち、かかとをお尻へ引き寄せる', hamstrings: '脚を伸ばして座り、背すじを伸ばしたまま前へ倒す', glutes: '仰向けで片足首を反対の膝にのせ、太ももを胸へ引く（4の字）',
+    adductors: '足裏を合わせて座り、膝を床へ近づける', calves: '壁に手をつき、後ろ脚のかかとを床につけたまま前へ体重をかける', tibialis: '正座して足の甲を伸ばす',
+    hip_flexors: '片膝立ちで、骨盤を前へ押し出す', lower_back: '仰向けで両膝を抱えて丸くなる', abs: 'うつ伏せで肘をつき、上体をそらす', obliques: '立って片腕を上げ、体を横へ倒す',
+    chest: '壁に肘から先をつけ、体を反対側へひねる', delt_front: '背中の後ろで手を組み、胸を開いて腕を上げる', delt_side: '腕を胸の前に伸ばし、反対の手で引き寄せる', delt_rear: '腕を胸の前に伸ばし、反対の手で引き寄せる',
+    rotator: 'タオルを背中で上下に持ち、ゆっくり引き合う', traps_upper: '頭を横へ倒し、手で軽く引く', upper_back: '両手を前で組み、背中を丸めて前へ押し出す', lats: '柱をつかみ、お尻を後ろへ引いて脇を伸ばす',
+    biceps: '壁に手のひらをつけ、体を反対側へ開く', triceps: '腕を頭の後ろで曲げ、反対の手で肘を押す', forearms: '腕を前に伸ばし、手のひらを返して指を手前に引く',
+  };
+  const tiredNow = () => { const st = E.stateAt(D().imp, Date.now(), S.params); return { st, ms: E.MUSCLES.map(m => ({ m: m.id, p: st.pct[m.id] })).filter(o => o.p >= 25).sort((a, b) => b.p - a.p).slice(0, 3) }; };
+  // ケアで、回復（疲労20%まで）が何時間早まるか
+  function careGainH(ef, ms) {
+    let best = 0;
+    for (const { m, p } of ms) { const f = ef.m[m] || 0, hl = E.halfLife(m, S.params); if (p <= 20 || f <= 0) continue; const after = p * (1 - f); const h = hl * Math.log2(p / 20) - (after > 20 ? hl * Math.log2(after / 20) : 0); if (h > best) best = h; }
+    return best;
+  }
+  const YT = { massage: 'セルフマッサージ', foam: 'フォームローラー', cold: 'アイシング 筋肉痛 やり方', bath: '入浴 疲労回復 温度 時間', active: 'アクティブリカバリー やり方', compress: '着圧ウェア 疲労回復', sauna: 'サウナ 入り方 疲労回復', nap: 'パワーナップ やり方', stretch: 'ストレッチ' };
+  const ytLink = q => `<a class="yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">▶ YouTubeで探す</a>`;
+  function renderCareSug() {
+    const el = $('#careSug'), P = S.params, { ms } = tiredNow(), parts = ms.map(o => o.m);
+    const sleepCard = `<div class="ccard"><div class="cfig">${Figs.svg('nap', '睡眠')}</div><span><span class="at">いちばん効く</span><b>睡眠 ${P.sleepTarget}時間以上</b></span><span class="pc"></span><details><summary>くわしく</summary><p>短いと1時間ごとに全身の疲労 +${Math.round(P.sleepPenalty / P.sysCap * 100)}% の計算です。睡眠時間は体調タブで記録できます。</p>${ytLink('睡眠の質 上げる方法')}</details></div>`;
+    // 食事（今日の点数と回復への効き方）
+    const n = dayNutrition(dayKey(Date.now()), false), cnt = n.saved.length;
+    const bonus = n.score > 70 ? P.mealBonus * (n.score - 70) / 30 : 0;
+    const mh = bonus > 0 ? careGainH({ m: Object.fromEntries(E.MUSCLES.map(m => [m.id, bonus])) }, ms) : 0;
+    const mealCard = `<div class="ccard"><div class="cfig" style="font:800 22px/57px var(--fd);text-align:center;color:var(--go)">${cnt ? n.score : '—'}<small style="font-size:11px">点</small></div><span><span class="at">食事</span><b>${cnt < 2 ? '食事を2回以上記録' : n.score > 70 ? 'よい食事ができています' : '食事のバランスを整える'}</b></span><span class="pc">${mh >= .5 ? `約${Math.round(mh)}時間早く` : ''}</span><details><summary>くわしく</summary><p>食事タブで1日2回以上記録すると、その日の終わりに点数が回復に反映されます。70点を超えると点数に応じて回復が早まり（100点で疲労 −${Math.round(P.mealBonus * 100)}%）、たんぱく質が足りないと遅くなります。</p></details></div>`;
+    if (!ms.length) { el.innerHTML = `<div class="sug"><h3>疲労はほとんど残っていません</h3>${sleepCard}${mealCard}</div>`; return; }
+    const rows = E.CARES.map(c => { const ef = E.careEffect([c.id], parts, P); return { c, ef, h: careGainH(ef, ms) }; }).sort((a, b) => b.h - a.h || b.ef.s - a.ef.s);
+    const list = S.careMore ? rows : rows.slice(0, 4);
+    const card = ({ c, ef, h }) => {
+      const eff = h >= .5 ? `約${h < 1.5 ? 1 : Math.round(h)}時間早く` : ef.s > 0 ? `全身 −${Math.round(ef.s * 100)}%` : '';
+      const done = S.log.care.includes(c.id);
+      const isStretch = c.id === 'stretch';
+      const figs = isStretch ? `<div class="figs">${parts.map(m => `<figure>${Figs.svg(m, mName(m) + 'のストレッチ')}<figcaption>${esc(mName(m))}</figcaption></figure>`).join('')}</div>` : '';
+      const detail = isStretch
+        ? `<p>${esc(c.how)}</p>${parts.map(m => `<p><b style="display:inline">${esc(mName(m))}</b>：${esc(STRETCH[m] || '')}　${ytLink(mName(m) + ' ストレッチ')}</p>`).join('')}`
+        : `<p>${esc(c.how)}</p>${c.part ? `<p>対象：${esc(parts.map(mName).join('・'))}</p>` : ''}${ytLink(c.part && c.id !== 'stretch' ? `${mName(parts[0])} ${YT[c.id]}` : YT[c.id])}`;
+      return `<div class="ccard"><div class="cfig">${Figs.svg(isStretch ? parts[0] : c.id, c.name)}</div><span><span class="at">効果 ${esc(c.ev)}</span><b>${esc(c.name)}</b><span class="pc">${eff}</span></span><button class="btn sm" type="button" data-care-do="${c.id}" aria-pressed="${done}">${done ? '追加済み' : 'やった'}</button>${figs}<details><summary>やり方</summary>${detail}</details></div>`;
+    };
+    el.innerHTML = `<div class="sug"><h3>いまの疲労に効くケア</h3><p class="small" style="margin:0">${ms.map(o => `${esc(mName(o.m))} ${Math.round(o.p)}%`).join('・')}</p>${sleepCard}${mealCard}${list.map(card).join('')}<button class="sugmore" type="button" data-caremore>${S.careMore ? '4つに戻す' : 'ほかのケアを見る'}</button><p class="small">時間は回復（疲労20%まで）が早まる目安。効果は研究でも小〜中程度のため控えめに計算しています</p></div>`;
+  }
+  function renderCare() {
+    const L = S.log, P = S.params;
+    if (L.kind !== 'care') return;
+    renderCareSug();
+    $('#careChips').innerHTML = E.CARES.map(c => `<button class="chip" type="button" data-care="${c.id}" aria-pressed="${L.care.includes(c.id)}">${esc(c.name)}</button>`).join('');
+    const parts = L.parts.length ? L.parts : tiredNow().ms.map(o => o.m);
+    const ef = E.careEffect(L.care, parts, P), fm = Math.max(0, ...Object.values(ef.m));
+    $('#careEff').textContent = L.care.length ? `${L.care.some(id => E.CARE[id] && E.CARE[id].part) && parts.length ? `対象 ${parts.map(mName).join('・')}：` : ''}疲労 −${round(fm * 100, 0)}%・全身 −${round(ef.s * 100, 0)}%` : '';
+  }
+  function renderLogLive() {
+    if (S.log.kind === 'cond' && !S.log.editing) { const before = S.log; condLoad(); if (S.log !== before) return renderLogStatic(); }
+    renderExSelect(); renderExInfo(); renderProg(); renderMealSum();
+  }
+  function pickExercise(id, fresh) {
+    if (S.log.cont) { if (id === S.log.ex) return; detachCont(); S.log = newLog('lift'); }
+    else if (fresh) S.log.sets = [];
+    const c = id && contCandidate(id);
+    if (c) { continueEntry(c); renderLogStatic(); toast('さっきの記録の続きから入力します'); return; }
     const L = S.log;
+    if (id && !L.time) { L.time = toInput(Date.now()); $('#logTime').value = L.time; }
+    if (id && !L.gym) { const r = D().real.filter(e => e.type === 'lift' && e.gym && Date.now() - e.t < 6 * 36e5).sort((a, b) => b.t - a.t)[0]; L.gym = (sessOn() && TM.gym) || (r ? r.gym : ''); }
+    if (id && !L.brand) { const pv = D().real.filter(e => e.type === 'lift' && e.ex === id && e.brand && (!L.gym || e.gym === L.gym)).sort((a, b) => b.t - a.t)[0]; if (pv) L.brand = pv.brand; }
     L.ex = id;
     if (id && !L.sets.length) L.sets = [{ w: '', r: '', rpe: '', rest: '' }];
-    renderExSelect(); renderExInfo(); renderSets(); renderProg();
+    renderLogStatic();
     if (id) maybeAsk();
   }
   const numOr = (x, d) => (x === '' || x == null || !isFinite(+x) ? d : +x);
   async function save() {
-    const L = S.log, t = logTime();
+    const L = S.log;
+    const t = L.kind === 'cond' && L.cont && D().byId[L.editing] ? D().byId[L.editing].t : logTime(); // 体調の更新は元の時刻のまま（睡眠は朝に効く）
     let e;
     if (L.kind === 'lift') {
       const ex = D().exm[L.ex];
@@ -1580,14 +2362,29 @@ const Body = (() => {
       if (!sets.length) return toast(`${ex.unit === 'sec' ? '秒数' : '回数'}を入力してください`);
       e = { id: L.editing || uid(), type: 'lift', t, ex: ex.id, sets, feel: L.feel };
       if (L.note.trim()) e.note = L.note.trim().slice(0, 500);
-      if (L.editing) { if (L.dur) e.dur = L.dur; }
-      else if (sessOn() && nearNow(t)) { const now = Date.now(), d = (now - Math.max(TM.block || TM.start, TM.start)) / 1000; if (d >= 10) e.dur = Math.round(Math.min(d, 4 * 3600)); TM.block = now; TM.last = now; }
-      if (!L.editing && TM.rest && !TM.rest.entry && TM.rest.ex === ex.id) { TM.rest.entry = e.id; TM.rest.i = keep[TM.rest.i] ?? sets.length - 1; }
+      if (L.gym) e.gym = L.gym;
+      if (L.brand.trim()) e.brand = L.brand.trim().slice(0, 40);
+      let dur = L.editing ? +L.dur || 0 : 0;
+      if ((!L.editing || L.cont) && sessOn() && nearNow(t)) { const now = Date.now(), d = (now - Math.max(TM.block || TM.start, TM.start)) / 1000; if (d >= 10) dur += d; TM.block = now; TM.last = now; }
+      if (dur >= 10) e.dur = Math.round(Math.min(dur, 4 * 3600));
+      if (liveLog() && TM.rest && !TM.rest.entry && TM.rest.ex === ex.id) { TM.rest.entry = e.id; TM.rest.i = keep[TM.rest.i] ?? sets.length - 1; }
       tSave();
     } else if (L.kind === 'act') {
       const min = numOr(L.min, 0);
       if (!(min > 0)) return toast('時間を入力してください');
       e = { id: L.editing || uid(), type: 'act', t, act: L.act, min: Math.min(min, 900), int: L.int };
+    } else if (L.kind === 'meal') {
+      const items = Object.fromEntries(Object.entries(L.items).filter(([id, n]) => E.FOOD[id] && n > 0));
+      const px = numOr(L.pExtra, 0);
+      if (!Object.keys(items).length && !(px > 0)) return toast('食べたものを選んでください');
+      e = { id: L.editing || uid(), type: 'meal', t, items };
+      if (px > 0) e.pExtra = E.clamp(px, 0, 300);
+      if (L.mnote.trim()) e.note = L.mnote.trim().slice(0, 200);
+    } else if (L.kind === 'care') {
+      if (!L.care.length) return toast('やったことを選んでください');
+      e = { id: L.editing || uid(), type: 'care', t, items: L.care.filter(id => E.CARE[id]) };
+      const parts = L.parts.length ? L.parts : tiredNow().ms.map(o => o.m);
+      if (e.items.some(id => E.CARE[id].part) && parts.length) e.parts = parts;
     } else {
       const sleep = numOr(L.sleep, null);
       if (sleep == null && !L.energy && !Object.keys(L.sore).length) return toast('睡眠・コンディション・筋肉痛のどれかを入力してください');
@@ -1596,20 +2393,27 @@ const Body = (() => {
       if (L.energy) e.energy = L.energy;
       if (Object.keys(L.sore).length) e.sore = { ...L.sore };
     }
-    const wasEditing = !!L.editing, kind = L.kind;
+    const wasEditing = !!L.editing && !L.cont, kind = L.kind;
     S.log = newLog(kind);
     if (kind === 'act') { S.log.act = e.act; S.log.int = e.int; }
-    try { await putEntry(e); } catch (err) { return; }
+    if (kind === 'lift' && !wasEditing) S.log.gym = e.gym || '';
+    draftSave();
+    const p = putEntry(e);
+    if (!wasEditing) { $('#logTime').value = toInput(Date.now()); condLoad(); }
+    try { await p; } catch (err) { return; }
     if (wasEditing) { location.hash = '#history'; toast('更新しました'); }
-    else { renderLogStatic(); toast('保存しました', '今日を見る', () => { location.hash = '#today'; }); }
+    else { if (kind === 'cond') condLoad(); renderLogStatic(); toast('保存しました', '今日を見る', () => { location.hash = '#today'; }); }
   }
   function startEdit(id) {
     const e = D().byId[id];
     if (!e) return;
     const L = newLog(e.type);
     L.editing = e.id;
-    if (e.type === 'lift') { L.ex = e.ex; L.sets = (e.sets || []).map(s => ({ w: s.w, r: s.r, rpe: s.rpe ?? '', rest: s.rest ?? '' })); L.feel = e.feel ?? null; L.note = e.note || ''; L.dur = e.dur || ''; }
+    L.time = toInput(e.t);
+    if (e.type === 'lift') { L.gym = e.gym || ''; L.brand = e.brand || ''; L.ex = e.ex; L.sets = (e.sets || []).map(s => ({ w: s.w, r: s.r, rpe: s.rpe ?? '', rest: s.rest ?? '' })); L.feel = e.feel ?? null; L.note = e.note || ''; L.dur = e.dur || ''; L.live = Date.now() - e.t < CONT_H * 36e5; }
     else if (e.type === 'act') { L.act = e.act; L.min = e.min; L.int = e.int || 'mid'; }
+    else if (e.type === 'meal') { L.items = { ...(e.items || {}) }; L.pExtra = e.pExtra ?? ''; L.mnote = e.note || ''; }
+    else if (e.type === 'care') { L.care = [...(e.items || [])]; L.parts = [...(e.parts || [])]; }
     else { L.sleep = typeof e.sleep === 'number' ? e.sleep : ''; L.energy = e.energy || null; L.sore = { ...(e.sore || {}) }; }
     S.log = L;
     $('#logTime').value = toInput(e.t);
@@ -1631,7 +2435,7 @@ const Body = (() => {
     el.hidden = false;
     const sec = ex.unit === 'sec', u = sec ? '秒' : 'kg', f1 = v => sec ? String(Math.round(v)) : round(v, 1).toFixed(1);
     const pts = E.progress(d.real, ex, P);
-    const cb = S.log.editing ? null : E.bestSet({ sets: S.log.sets.map(s => ({ w: numOr(s.w, 0), r: numOr(s.r, 0) })) }, ex, P);
+    const cb = !liveLog() ? null : E.bestSet({ sets: S.log.sets.map(s => ({ w: numOr(s.w, 0), r: numOr(s.r, 0) })) }, ex, P);
     const title = sec ? '最長記録' : ex.unit === 'bw' ? '推定1RM（体重込み）' : '推定1RM';
     if (!pts.length) { el.innerHTML = `<h3>${title}</h3>${cb ? `<p class="pgbig"><b class="num">${f1(cb.v)}</b>${u}<span class="small">今回</span></p>` : ''}<p class="small">記録すると推移が出ます</p>`; PG = null; return; }
     const last = pts[pts.length - 1], prev = pts[pts.length - 2], pr = pts.reduce((m, p) => p.v > m.v ? p : m, pts[0]);
@@ -1692,7 +2496,41 @@ const Body = (() => {
   new ResizeObserver(() => { if (PG && S.view === 'log') drawProg(); }).observe($('#prog'));
 
   /* ---------- 履歴 ---------- */
+  // 直近7日：部位ごとのセット数（ウォームアップを除く）、日ごとの店舗・部位・時間、部位ごとの前回
+  function workSets(e, ex) {
+    const ws = (e.sets || []).filter(s => +s.r > 0);
+    if (ex.unit !== 'kg') return ws.length;
+    const mx = Math.max(0, ...ws.map(s => +s.w || 0));
+    return ws.filter(s => (+s.w || 0) >= mx * .6).length; // 最大重量の6割未満はウォームアップとみなす
+  }
+  function renderWeek() {
+    const d = D(), el = $('#weekCard');
+    if (!S.loaded || d.sample) { el.hidden = true; return; }
+    el.hidden = false;
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const from = t0.getTime() - 6 * 864e5;
+    const all = d.real.filter(e => e.type === 'lift' && d.exm[e.ex]).sort((a, b) => b.t - a.t);
+    const lifts = all.filter(e => e.t >= from);
+    const byCat = Object.fromEntries(E.CATS.map(c => [c, 0]));
+    const days = {};
+    for (const e of lifts) {
+      const ex = d.exm[e.ex], n = workSets(e, ex), k = dayKey(e.t);
+      byCat[ex.cat] += n;
+      const o = days[k] = days[k] || { t: e.t, cats: new Set(), gyms: new Set(), sets: 0, dur: 0, ex: 0 };
+      o.cats.add(ex.cat); if (e.gym) o.gyms.add(gymName(e.gym)); o.sets += n; o.dur += e.dur || 0; o.ex++;
+    }
+    const lastOf = c => { const e = all.find(x => d.exm[x.ex].cat === c); if (!e) return ''; const pl = [gymName(e.gym), e.brand].filter(Boolean).join('・'); return `前回 ${fmtMD(e.t)}${pl ? ' ' + pl : ''}`; };
+    const mx = Math.max(24, ...Object.values(byCat));
+    const total = Object.values(byCat).reduce((a, b) => a + b, 0), dur = Object.values(days).reduce((a, o) => a + o.dur, 0);
+    const keys = Object.keys(days).sort().reverse();
+    el.innerHTML = `<h2>直近7日の筋トレ</h2>
+      <div class="wstats"><span><b>${keys.length}日</b>トレーニング</span><span><b>${dur >= 3600 ? `${Math.floor(dur / 3600)}時間${Math.round(dur % 3600 / 60)}分` : `${Math.round(dur / 60)}分`}</b>合計時間</span><span><b>${total}</b>セット</span></div>
+      ${E.CATS.map(c => `<div class="wrow"><span>${esc(c)}</span><span class="wbar"><i style="width:${byCat[c] / mx * 100}%"></i><span class="band" style="left:${10 / mx * 100}%;width:${10 / mx * 100}%"></span></span><span class="num">${byCat[c]}</span><span class="last">${esc(lastOf(c))}</span></div>`).join('')}
+      <p class="small" style="margin:6px 0 0">点線の間は1部位あたり週10〜20セット（筋肥大の目安）。ウォームアップは除いています</p>
+      ${keys.length ? `<div class="wdays">${keys.map(k => { const o = days[k]; return `<div class="wday"><span>${fmtDay(o.t)}</span><span>${esc([...o.cats].join('・'))}<span class="small">${esc([...o.gyms].join('・') || '店舗なし')}・${o.ex}種目・${o.sets}セット</span></span><span class="num">${o.dur ? Math.round(o.dur / 60) + '分' : ''}</span></div>`; }).join('')}</div>` : '<p class="small">この7日間の筋トレ記録はありません</p>'}`;
+  }
   function renderHistory() {
+    renderWeek();
     const d = D(), list = d.entries;
     $('#histSub').textContent = !S.loaded ? '読み込み中…' : d.sample ? 'サンプルデータです。記録を保存すると置き換わります。' : `全${list.length}件`;
     const days = {};
@@ -1702,7 +2540,7 @@ const Body = (() => {
     const shown = keys.filter(k => k >= since);
     $('#histList').innerHTML = shown.length ? shown.map(k => `<div class="day"><h3>${fmtDay(new Date(k + 'T12:00').getTime())}${(() => { const s = days[k].reduce((x, e) => x + (e.type === 'lift' && e.dur ? e.dur : 0), 0); return s >= 60 ? `<span class="small" style="margin-left:10px;font-weight:400">トレーニング時間 計${Math.round(s / 60)}分</span>` : ''; })()}</h3>${days[k].sort((a, b) => a.t - b.t).map(e => `
       <div class="ent${d.sample ? ' sample' : ''}"><span class="t">${fmtTime(e.t)}</span>
-        <div><span class="tag">${e.type === 'lift' ? '筋トレ' : e.type === 'act' ? '日常活動' : '体調'}</span><b>${esc(entryTitle(e, d.exm))}</b>
+        <div><span class="tag">${TYPE_NAME[e.type] || '記録'}</span><b>${esc(entryTitle(e, d.exm))}</b>
           <div class="d">${esc(entryDetail(e, d.exm))}${e.feel === -1 ? ' ／ いつもより重い' : e.feel === 1 ? ' ／ いつもより軽い' : ''}</div></div>
         ${d.sample ? '<span></span>' : `<div class="acts"><button data-edit="${esc(e.id)}" aria-label="${esc(entryTitle(e, d.exm))}を編集">編集</button><button data-remove="${esc(e.id)}" aria-label="${esc(entryTitle(e, d.exm))}を削除">削除</button></div>`}
       </div>`).join('')}</div>`).join('')
@@ -1729,7 +2567,9 @@ const Body = (() => {
     ['thrOk', '「○ 実施OK」の基準', 'この準備度以上なら、少し落ちても問題なく実施できると判定', 6, 98, 1],
     ['thrLow', '「△ 低下」と「× NG」の境目', 'この準備度未満は今日はNG', 1, 97, 1],
     ['defaultRpe', 'RPE未入力のときの値', '記録でRPEを空欄にしたときの想定のきつさ', 5, 10, .5],
-    ['bodyWeight', '体重（kg）', '懸垂・ディップスなど自重種目の実績計算に使います', 30, 250, .5],
+    ['bodyWeight', '体重（kg）', '自重種目の実績と、たんぱく質の目標に使います', 30, 250, .5],
+    ['proteinPerKg', 'たんぱく質の目標（g/体重kg）', '食事の提案と、不足した日の回復の遅れに使います', 1, 3, .1],
+    ['kcalPerKg', 'エネルギーの目標（kcal/体重kg）', 'トレーニングした日の目安。しない日は0.9倍', 20, 60, 1],
     ['sleepTarget', '目標の睡眠時間', 'これより短いと全身疲労に加算します', 4, 10, .5],
     ['refDays', '実績比の基準期間（日）', 'この期間の自己ベストと比べて実績を評価します', 7, 180, 1],
   ];
@@ -1747,7 +2587,7 @@ const Body = (() => {
       <p class="small">横軸が実施直前の準備度（予測）、縦軸がその日のベストセットの推定1RMと過去${P.refDays}日の自己ベストとの比（実績）です。予測が当たっているほど右上がりに並びます。同じ種目を2回以上記録すると点が増えます。${d.sample ? '（いまはサンプルデータです）' : ''}</p>
       <div class="card">
         <div style="display:flex;gap:6px 20px;flex-wrap:wrap;align-items:baseline"><span><span class="num" style="font-size:28px;font-weight:800">${calData.length}</span> 件</span><span>相関 <span class="num" style="font-size:28px;font-weight:800">${r == null ? '—' : r.toFixed(2)}</span></span><span class="small">${fitText(r, calData.length)}</span></div>
-        <div class="fig" id="calFig"><svg id="calSvg" role="img" aria-label="予測した準備度と実績の散布図"></svg><div class="tip" id="calTip" hidden></div></div>
+        <div class="cfig" id="calFig"><svg id="calSvg" role="img" aria-label="予測した準備度と実績の散布図"></svg><div class="tip" id="calTip" hidden></div></div>
       </div>
       ${misses.length ? `<h3>予測が外れた記録</h3><div class="card">${misses.map(c => `<div class="ent" style="grid-template-columns:3.4em minmax(0,1fr)"><span class="t">${fmtMD(c.t)}</span><div><b>${esc(d.exm[c.ex].name)}</b><div class="d">予測 ${Math.round(c.pred)}${c.top ? `（主な要因 ${esc(mName(c.top))}）` : ''} → 実績 ${Math.round(c.ratio * 100)}%${c.feel === -1 ? ' ／ 重く感じた' : c.feel === 1 ? ' ／ 軽く感じた' : ''}</div></div></div>`).join('')}</div>` : ''}
 
@@ -1835,7 +2675,7 @@ const Body = (() => {
       if (e.type === 'lift') o.name = entryTitle(e, d.exm);
       return o;
     });
-    const params = clone(P); delete params.customExercises;
+    const params = clone(P); delete params.customExercises; params.gyms = (params.gyms || []).map(g => ({ id: g.id, name: g.name }));
     const custom = P.customExercises.length ? `\n\n## 追加した種目\n\`\`\`json\n${JSON.stringify(P.customExercises)}\n\`\`\`` : '';
     return `# リカバリーマップ：モデル更新の相談
 書き出し: ${fmtFull(now)} ／ モデル v${P.model} ／ 記録 ${d.entries.length}件${d.sample ? '（サンプルデータ）' : ''}
@@ -1855,6 +2695,9 @@ coefOverride は種目IDごとに、変更する部位だけを書けば既存�
 - 全身疲労 = 1セットあたり sysSetBase × 種目の全身係数 × 強度係数 ＋ 睡眠不足1時間あたり sleepPenalty。半減期 sysHL、100% = sysCap
 - 日常活動は「普通の強さで30分」あたりの係数 × 時間 × 強さ（軽め0.6／普通1／きつめ1.5）
 - 体調記録（筋肉痛・コンディション）は観測値として、推定値を目標値へ soreGain／energyGain の割合で補正
+- 筋肉痛は同じ日の記録の部位ごとの最大を、その日の朝7時（それより早い記録があればその時刻）の観測として扱う。下方修正は最後の負荷から soreLagH 時間までは弱める（遅発性筋肉痛のため。最小0.3倍）
+- 食事（type:"meal"）は items（食品ID:個数）と pExtra（追加のたんぱく質g）。2回以上記録した日は、その日の終わりにたんぱく質の合計を目標（体重×proteinPerKg）と比べ、不足割合 × proteinGain だけ残存疲労を増やす。お酒1杯ごとに全身+3、残存疲労+2%（× alcoholGain）
+- ケア（type:"care"）は items（入浴・サウナ・水風呂・マッサージ・ストレッチ・昼寝）。その時点の残存疲労を数%減らす（× careGain）
 - 準備度 = 100 −（関与度で重み付けした最大の部位疲労 ＋ spill × その他の合計）− sysWeight × 全身疲労% × 種目の全身係数
 - 判定（4段階）: thrTop以上＝◎最高のパフォーマンスを狙える、thrOk以上＝○少し落ちるが問題なく実施、thrLow以上＝△パフォーマンス低下、それ未満＝×今日はNG
 - 実績比 = その日のベストセットの推定1RM（1回はその重量、2〜10回はEpleyとBrzyckiの平均、11回以上はEpley。自重種目は体重込み）÷ 過去refDays日の同種目の最高値
@@ -1963,7 +2806,7 @@ ${JSON.stringify(recent)}
     let n = 0;
     const touched = new Set();
     for (const day of Object.values(o.days)) for (const e of (day && day.entries) || []) {
-      if (!e || !e.id || typeof e.t !== 'number' || !['lift', 'act', 'cond'].includes(e.type) || findDay(e.id)) continue;
+      if (!e || !e.id || typeof e.t !== 'number' || !['lift', 'act', 'cond', 'meal', 'care'].includes(e.type) || findDay(e.id)) continue;
       const k = dayKey(e.t);
       if (!S.days[k]) S.days[k] = { date: k, entries: [] };
       S.days[k].entries.push(e); touched.add(k); n++;
@@ -1991,36 +2834,42 @@ ${JSON.stringify(recent)}
     $('#muscleDetail').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   });
   ['#readyList', '#exRes', '#moreEq'].forEach(s => $(s).addEventListener('click', e => { const b = e.target.closest('[data-ex]'); if (b) openExercise(b.dataset.ex); }));
-  $$('[data-list]').forEach(b => b.addEventListener('click', () => { S.listAll = b.dataset.list === 'all'; renderToday(); }));
   $('#catChips').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) { S.cat = b.dataset.cat; renderToday(); } });
   $('#hlBar').addEventListener('click', e => { if (e.target.closest('[data-hl-clear]')) { S.hl = null; renderToday(); } });
   $('#exQ').addEventListener('input', e => { S.q = e.target.value; renderSearch(E.stateAt(D().imp, Date.now() + S.offsetH * H, S.params), Date.now() + S.offsetH * H); });
   $('#moreEq').addEventListener('toggle', e => { const d = e.target.closest('details[data-k]'); if (d && !!S.open[d.dataset.k] !== d.open) { S.open[d.dataset.k] = d.open; renderToday(); } }, true);
-  $('#scrub').addEventListener('input', e => { S.offsetH = +e.target.value; renderToday(); });
+  $('#scrubChips').addEventListener('click', e => { const b = e.target.closest('[data-off]'); if (b) { S.offsetH = +b.dataset.off; renderToday(); } });
   $('#sheet').addEventListener('click', e => {
     if (e.target.closest('[data-sess]')) { closeSheet(); sessStart(); return; }
     if (e.target.id === 'sheet' || e.target.closest('[data-close]')) return closeSheet();
     const hx = e.target.closest('[data-hl-ex]');
     if (hx) { const ex = D().exm[hx.dataset.hlEx], r = E.readiness(ex, E.stateAt(D().imp, Date.now() + S.offsetH * H, S.params), S.params); S.hl = r.impacts.filter(o => o.f >= 1).slice(0, 3).map(o => o.m); S.hlName = ex.name; S.sel = null; closeSheet(); if (S.view !== 'today') { location.hash = '#today'; } else renderToday(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     const lg = e.target.closest('[data-log-ex]');
-    if (lg) { closeSheet(); S.log = newLog('lift'); location.hash = '#log'; pickExercise(lg.dataset.logEx); renderLogStatic(); }
+    if (lg) { closeSheet(); detachCont(); S.log = newLog('lift'); location.hash = '#log'; pickExercise(lg.dataset.logEx); renderLogStatic(); }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
 
   // 記録
-  $$('.seg button').forEach(b => b.addEventListener('click', () => { S.log.kind = b.dataset.kind; renderLogStatic(); }));
-  $('#exSelect').addEventListener('change', e => { S.log.sets = []; pickExercise(e.target.value); });
-  const pickFromChip = e => { const b = e.target.closest('[data-pick]'); if (b) { S.log.sets = []; pickExercise(b.dataset.pick); } };
-  $('#exRecent').addEventListener('click', pickFromChip);
-  $('#exMatches').addEventListener('click', e => { if (!e.target.closest('[data-pick]')) return; S.pick.q = ''; $('#exSearch').value = ''; pickFromChip(e); });
+  $$('.seg button').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.kind;
+    if (S.log.kind === k) return;
+    if (S.log.editing) { detachCont(); S.log = newLog(k); $('#logTime').value = toInput(Date.now()); } // 編集中・続きの入力からは新しい入力に切り替える
+    else S.log.kind = k;
+    condLoad(); renderLogStatic();
+  }));
+  $('#exSelect').addEventListener('change', e => pickExercise(e.target.value, true));
+  const pickFromChip = e => { const b = e.target.closest('[data-pick]'); if (b) pickExercise(b.dataset.pick, true); };
+  $('#exMatches').addEventListener('click', e => { if (!e.target.closest('[data-pick]')) return; S.pick.q = ''; S.pick.cat = ''; $('#exSearch').value = ''; pickFromChip(e); });
   $('#eqChips').addEventListener('click', e => { const b = e.target.closest('[data-eqf]'); if (b) { S.pick.eq = b.dataset.eqf; renderExSelect(); } });
+  $('#partChips').addEventListener('click', e => { const b = e.target.closest('[data-partf]'); if (b) { S.pick.cat = b.dataset.partf; renderExSelect(); } });
   $('#exSearch').addEventListener('input', e => { S.pick.q = e.target.value; renderExSelect(); });
-  $('#logTime').addEventListener('change', () => renderExInfo());
+  const timeChanged = () => { S.log.time = $('#logTime').value; if (S.log.kind === 'cond') { condLoad(); renderLogStatic(); } else { renderExInfo(); renderMealSum(); } };
+  $('#logTime').addEventListener('change', timeChanged);
   $('#dayChips').addEventListener('click', e => {
     const b = e.target.closest('[data-ago]'); if (!b) return;
     const n = +b.dataset.ago, cur = new Date(logTime()), d = new Date();
     if (n) { d.setDate(d.getDate() - n); d.setHours(cur.getHours(), cur.getMinutes(), 0, 0); }
-    $('#logTime').value = toInput(d.getTime()); renderExInfo();
+    $('#logTime').value = toInput(d.getTime()); timeChanged();
   });
   $('#exInfo').addEventListener('click', e => {
     const b = e.target.closest('[data-copy]'); if (!b) return;
@@ -2068,7 +2917,64 @@ ${JSON.stringify(recent)}
   $('#soreFront').addEventListener('click', soreClick);
   $('#soreBack').addEventListener('click', soreClick);
   $('#saveBtn').addEventListener('click', save);
-  $('#cancelEdit').addEventListener('click', () => { S.log = newLog(); location.hash = '#history'; });
+  $('#cancelEdit').addEventListener('click', () => { if (S.log.cont) return splitCont(); S.log = newLog(); draftSave(); location.hash = '#history'; });
+  const foodClick = e => {
+    const a = e.target.closest('[data-food]'), b = e.target.closest('[data-food-sub]'), L = S.log;
+    if (a) L.items[a.dataset.food] = Math.min(20, (L.items[a.dataset.food] || 0) + 1);
+    else if (b) { const k = b.dataset.foodSub; L.items[k] = (L.items[k] || 0) - 1; if (L.items[k] <= 0) delete L.items[k]; }
+    else return;
+    renderMeal();
+  };
+  $('#mealSel').addEventListener('click', foodClick);
+  $('#gymRow').addEventListener('click', e => {
+    const g = e.target.closest('[data-gym]'); if (g) return setGym(g.dataset.gym);
+    if (e.target.closest('[data-gym-add]')) return openGymSheet();
+    if (e.target.closest('[data-gym-detect]')) detectGym(false);
+  });
+  $('#brand').addEventListener('input', e => { S.log.brand = e.target.value; renderExInfo(); });
+  $('#mealList').addEventListener('click', foodClick);
+  $('#mealKind').addEventListener('click', e => { const b = e.target.closest('[data-mk]'); if (b) { S.mpick.k = b.dataset.mk; S.mpick.at = ''; renderMeal(); } });
+  $('#mealShop').addEventListener('click', e => { const b = e.target.closest('[data-ms]'); if (b) { S.mpick.at = b.dataset.ms; renderMeal(); } });
+  $('#mealList').addEventListener('click', e => { if (e.target.closest('[data-my-add]')) openMySheet(); });
+  $('#txRow').addEventListener('click', e => { if (e.target.closest('[data-tx-open]')) openTxSheet(false); });
+  function openMySheet() {
+    const my = S.params.customFoods || [];
+    openSheet(`<div class="hd"><h2 id="sheetTitle">マイメニュー</h2><button class="x" data-close aria-label="閉じる">×</button></div>
+      <label class="field"><span>名前（お店の名前も入れると探しやすい）</span><input type="text" id="myName" maxlength="40" placeholder="例：ガスト 若鶏のグリル"></label>
+      <div class="grid2"><label class="field"><span>エネルギー（kcal）</span><input type="number" id="myK" inputmode="decimal" min="0"></label><label class="field"><span>たんぱく質（g）</span><input type="number" id="myP" inputmode="decimal" min="0" step="0.1"></label>
+      <label class="field"><span>脂質（g）</span><input type="number" id="myF" inputmode="decimal" min="0" step="0.1"></label><label class="field"><span>炭水化物（g）</span><input type="number" id="myC" inputmode="decimal" min="0" step="0.1"></label></div>
+      <div class="btnrow"><button class="btn primary" type="button" id="mySave">登録して追加</button></div>
+      ${my.length ? `<h3>登録済み</h3>${my.map(x => `<div class="lastrow" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(x.name)}<span class="small">　P${x.p}・${x.kcal}kcal</span></span><button class="chip" type="button" data-my-del="${x.id}">削除</button></div>`).join('')}` : ''}`, body => {
+      $('#mySave', body).onclick = () => {
+        const name = $('#myName', body).value.trim(); if (!name) return toast('名前を入力してください');
+        const v = id => Math.max(0, numOr($(id, body).value, 0));
+        const x = { id: 'my' + uid(), name, kcal: v('#myK'), p: v('#myP'), f: v('#myF'), c: v('#myC') };
+        if (!x.kcal) x.kcal = Math.round(x.p * 4 + x.f * 9 + x.c * 4);
+        S.params.customFoods = (S.params.customFoods || []).concat(x); saveParams();
+        E.setCustomFoods(S.params.customFoods);
+        S.log.items[x.id] = (S.log.items[x.id] || 0) + 1; S.mpick.k = 'my';
+        closeSheet(); renderMeal(); toast(`${name}を登録しました`);
+      };
+      body.addEventListener('click', e => { const b = e.target.closest('[data-my-del]'); if (!b) return; S.params.customFoods = S.params.customFoods.filter(x => x.id !== b.dataset.myDel); saveParams(); closeSheet(); renderMeal(); toast('削除しました'); });
+    });
+  }
+  $('#mealQ').addEventListener('input', e => { S.mpick.q = e.target.value; renderMeal(); });
+  $('#pExtra').addEventListener('input', e => { S.log.pExtra = e.target.value; renderMealSum(); });
+  $('#mealNote').addEventListener('input', e => { S.log.mnote = e.target.value; });
+  $('#mealSug').addEventListener('click', e => {
+    const a = e.target.closest('[data-eat]');
+    if (a) { S.log.items[a.dataset.eat] = (S.log.items[a.dataset.eat] || 0) + 1; renderMeal(); toast('追加しました。保存で記録されます'); return; }
+    if (e.target.closest('[data-sugmore]')) { S.mealMore = !S.mealMore; renderMealSum(); }
+  });
+  $('#careSug').addEventListener('click', e => {
+    const a = e.target.closest('[data-care-do]'), L = S.log;
+    if (a) { const k = a.dataset.careDo; if (!L.care.includes(k)) L.care = L.care.concat(k); L.parts = tiredNow().ms.map(o => o.m); renderCare(); return; }
+    if (e.target.closest('[data-caremore]')) { S.careMore = !S.careMore; renderCare(); }
+  });
+  $('#careChips').addEventListener('click', e => { const b = e.target.closest('[data-care]'); if (!b) return; const L = S.log, k = b.dataset.care; L.care = L.care.includes(k) ? L.care.filter(x => x !== k) : L.care.concat(k); renderCare(); });
+  ['input', 'change', 'click'].forEach(ev => $('#v-log').addEventListener(ev, queueDraft));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') draftSave(); });
+  window.addEventListener('pagehide', draftSave);
 
   // 履歴
   $('#histList').addEventListener('click', async e => {
@@ -2127,14 +3033,16 @@ ${JSON.stringify(recent)}
     }
     else if (t.id === 'copyBackup') copyText(backupText(), 'バックアップをコピーしました');
     else if (t.id === 'restoreBtn') restore($('#restoreText').value);
-    else if (t.id === 'resetParams') { const prev = clone(S.params); S.params = E.mergeParams({ customExercises: prev.customExercises }); saveParams(); toast('パラメータを初期値に戻しました（追加した種目は残しています）', '元に戻す', () => { S.params = E.mergeParams(prev); saveParams(); }); }
+    else if (t.id === 'resetParams') { const prev = clone(S.params); S.params = E.mergeParams({ customExercises: prev.customExercises, gyms: prev.gyms, customFoods: prev.customFoods }); saveParams(); toast('パラメータを初期値に戻しました（追加した種目は残しています）', '元に戻す', () => { S.params = E.mergeParams(prev); saveParams(); }); }
   });
 
   window.addEventListener('hashchange', route);
   setInterval(() => { if (S.view === 'today' && document.visibilityState === 'visible') renderToday(); }, 60000);
   initLog();
+  const restored = draftLoad();
   route();
   Store.init();
+  if (restored) toast('入力途中の記録を戻しました');
 }
 
 </script>
