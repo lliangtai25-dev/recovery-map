@@ -397,6 +397,110 @@ sup.fn{font-size:10px;color:var(--muted);margin-left:2px;font-weight:400}
 .txcard .btn.sm{min-height:36px;padding:0 14px;font-size:13px;margin:0}
 .txfile{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px dashed var(--go);border-radius:12px;color:var(--go);font-weight:700;margin-top:10px;cursor:pointer}
 
+.xcard .ago{font-size:11px;font-weight:400;color:var(--muted);margin-left:8px}
+.order{margin:6px 0 0}
+.aibtn{margin:4px 0 10px}
+.growc{margin-top:14px}
+.growc h2{margin:0 0 6px;font-size:16px}
+.growc h3{font-size:14px;margin:0}
+.gcats{margin:4px 0 6px}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,38%) 4.4em;gap:8px;align-items:center;width:100%;padding:7px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:13px;color:var(--ink)}
+.grow.static{cursor:default}
+.grow .gn .small{display:block}
+.grow .gv{text-align:right;font:700 13px/1.2 var(--fd)}
+.dbar{position:relative;height:10px;background:var(--panel2);border-radius:5px}
+.dbar .mid{position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--muted)}
+.dbar i{position:absolute;top:0;bottom:0;border-radius:4px}
+.ggrp{margin-top:10px;font-size:12px;font-weight:700;color:var(--muted)}
+.gchart{padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.gchart svg{width:100%;height:auto;max-width:520px;display:block}
+.notice{margin:6px 0 0;padding-left:1.2em;font-size:13px;line-height:1.7}
+.notice .warnli{color:#ffb27a}
+#aiOut{font-size:12px;line-height:1.5}
+
+/* 12/20版：今日のおすすめ・メニュー・タグ・痛み・順位 */
+.topbtns{display:flex;flex-wrap:wrap;gap:0 8px}
+.todaybtn{color:var(--mid);border-color:rgba(247,228,99,.45)}
+.tdbig{font:800 26px/1.2 var(--fd);margin:10px 0 6px;color:var(--go)}
+.tdbig span{display:block;font:500 14px/1.4 var(--ft);color:var(--muted);margin-top:2px}
+.tdbig.rest{color:var(--mid)}
+.why{margin:4px 0 8px;padding-left:1.2em;font-size:13px;color:var(--muted)}
+.mlines{list-style:none;margin:8px 0;padding:0}
+.mlines li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mlines li .small{display:block;margin-top:2px}
+.sstag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;background:#2a3a85;color:var(--ink);font:700 11px/18px var(--fd);vertical-align:1px}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.wkd{border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:12px;background:var(--panel2)}
+.wkd b{display:block;font:700 14px/1.3 var(--fd);color:var(--go)}
+.wkd.rest b{color:var(--dim)}
+.wkd.now{border-color:var(--go)}
+.wkd .small{font-size:11px;display:block;line-height:1.3}
+.mpick{display:grid;gap:8px;margin-top:10px}
+.mopt{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2)}
+.mopt b{font:800 16px/1.2 var(--fd)}
+.linkbtn{background:none;border:0;padding:0;color:var(--go);text-decoration:underline;font-size:13px}
+.plancard{margin:12px 0 0;border-color:rgba(79,193,198,.5)}
+.plancard .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.plancard .ph .chip{margin-left:auto;min-height:32px;font-size:12px;padding:0 10px}
+.pitems{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
+.pitem{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:13px}
+.pitem .ck{color:var(--dim);font-weight:700}
+.pitem.done{opacity:.65}.pitem.done .ck{color:var(--go)}
+.pitem.cur{border-color:var(--go);box-shadow:0 0 0 1px var(--go) inset}
+.rec{margin-top:10px;padding:10px 12px;border-radius:12px;background:#132457;border:1px solid #2f4290}
+.rec .rh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rec .rh b{font-size:13px;color:var(--muted);font-weight:700}
+.rec .rh span{font:800 15px/1.3 var(--fd);color:var(--go)}
+.rec .rr{font:700 15px/1.45 var(--fd);margin:4px 0}
+.rec .recalt{color:var(--mid)}
+.rec .chip{margin-top:8px;min-height:34px;font-size:13px}
+.painwarn{margin-top:8px;font-size:13px;color:#ffb199}
+.tbtn{margin-left:auto;min-height:30px;padding:0 10px;border-radius:999px;border:1px dashed #3a4c93;background:none;font-size:12px;color:var(--muted)}
+.tbtn.on{border-style:solid;border-color:#ff9a4d;color:#ff9a4d}
+.tagrow{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.tagrow .chip{min-height:34px;font-size:12px;padding:0 10px}
+.chip.pain{min-height:36px;font-size:13px;padding:0 11px}
+.chip.pain[aria-pressed=true]{background:var(--panel2);color:var(--ink)}
+.chip.pain.pl1{border-color:#f7e463;color:#f7e463}.chip.pain.pl2{border-color:#ff9a4d;color:#ff9a4d}.chip.pain.pl3{border-color:#ff5a5a;color:#ff7a6a}.chip.pain.pl0{border-color:var(--go);color:var(--go)}
+.painmk circle{fill:#ff5a5a;stroke:#0b1433;stroke-width:1.5}
+.painmk text{fill:#fff;font:800 10px/1 var(--fd);pointer-events:none}
+.painmk{pointer-events:none}
+.painnote{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12px;color:#ffb199}
+.pmk{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#ff5a5a;color:#fff;font:800 10px/1 var(--fd);font-style:normal;margin-right:5px;vertical-align:-2px}
+.pw{color:#ff9a4d;margin-right:4px}
+.pg-act{fill:#f7e463;stroke:var(--panel);stroke-width:1.5}
+.pg-pt.rough{fill:var(--panel);stroke:#4fc1c6;stroke-width:1.5}
+.actmk{color:#f7e463;margin-left:5px;font-size:11px}
+.prt{border-collapse:collapse;margin:8px 0 4px;font-size:13px}
+.prt caption{text-align:left;margin-bottom:2px}
+.prt th,.prt td{padding:3px 10px;border:1px solid var(--line);text-align:center}
+.prt th{color:var(--muted);font-weight:500}
+.rank{margin:4px 0 14px;padding:10px 12px;border-radius:12px;background:#132457;border:1px solid #2f4290}
+.rank h3{margin:0 0 6px;color:var(--ink);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rkrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rkrow .gn{font-weight:700}.rkrow .gn .small{font-weight:400;margin-left:8px}
+.rkrow .rkv{grid-column:1/-1;grid-row:2;font:700 14px/1.4 var(--fd);color:var(--go)}
+.rank a,.gchart a{color:var(--go)}
+.gymcand{display:flex;flex-wrap:wrap;gap:0 6px;align-items:center;margin-top:4px}
+.medit{margin-top:10px}
+.mrowe{display:grid;grid-template-columns:1.4em minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.3fr) 34px;gap:6px;align-items:center;margin:6px 0}
+.mrowe select{min-height:40px;font-size:13px;padding:0 6px;border-radius:8px;border:1px solid var(--line);background:var(--panel2)}
+.mrowe .del{min-height:34px;border-radius:8px;border:1px solid var(--line);background:none}
+.mlist{margin:6px 0;padding-left:1.1em}
+.steps li{margin:4px 0}.steps code{font-size:12px;background:var(--panel2);padding:1px 5px;border-radius:5px;word-break:break-all}
+label.inline{display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+@media (max-width:520px){.mrowe{grid-template-columns:1.2em minmax(0,1fr) 34px}.mrowe select[data-k=plan],.mrowe select[data-k=with]{grid-column:2/3}}
+.ppanel{margin:6px 0 12px;padding:12px;border-radius:12px;background:#132457;border:1px solid #2f4290}
+.pmrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:14px}
+.pmin{display:inline-flex;align-items:center;gap:6px}
+.pmin input{width:7.5em;min-height:46px;font:800 20px var(--fd);padding:0 12px;border-radius:10px;border:1px solid var(--go);background:var(--panel)}
+.pmhint{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.pmhint .chip,.pmrow2 .chip{min-height:34px;font-size:13px;padding:0 11px}
+.pmrow2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:13px}
+.pmrow2>span{color:var(--muted);margin-right:2px}
+.pmrow2 b{font:800 15px var(--fd);color:var(--go);margin-left:4px}
+.ppanel .small{margin-top:8px}
+
 </style>
 </head>
 <body>
@@ -439,6 +543,7 @@ sup.fn{font-size:10px;color:var(--muted);margin-left:2px;font-weight:400}
   <section id="v-today" class="view" aria-labelledby="todayTitle">
     <h1 id="todayTitle">いまの回復状態</h1>
     <p class="sub" id="todaySub"></p>
+    <div class="topbtns"><button class="gymbtn aibtn todaybtn" id="todayBtn" type="button">📅 今日のおすすめ</button><button class="gymbtn aibtn" id="aiBtn" type="button">🤖 いまの状態をAIに渡して判定してもらう</button></div>
     <p class="note" id="sampleNote" hidden>サンプル表示中。最初の記録を保存すると消えます。</p>
     <div class="today">
       <div class="mapcol">
@@ -450,6 +555,7 @@ sup.fn{font-size:10px;color:var(--muted);margin-left:2px;font-weight:400}
           </div>
           <div class="legend maplegend" id="mapLegend"></div>
           <div class="fnote" id="lvNote"></div>
+          <div class="painnote" id="painNote" hidden></div>
           <div class="scrub">
             <span class="small">この先の回復</span>
             <div class="chips" id="scrubChips" role="group" aria-label="何時間後の回復状態を見るか"></div>
@@ -496,6 +602,7 @@ sup.fn{font-size:10px;color:var(--muted);margin-left:2px;font-weight:400}
       </div>
 
       <div id="p-lift">
+        <div id="planCard"></div>
         <div id="gymRow" class="field"></div>
         <div class="field"><span>種目</span>
           <div id="partChips"></div>
@@ -507,9 +614,13 @@ sup.fn{font-size:10px;color:var(--muted);margin-left:2px;font-weight:400}
         <div class="card exinfo" id="exInfo" hidden></div>
         <div id="progSlotM"></div>
         <div id="setsWrap" hidden>
+          <div class="field" style="margin-top:4px"><span>組み方</span><div class="chips" id="progChips" role="group" aria-label="組み方"></div></div>
+          <div id="progPanel"></div>
           <div class="setrow sethead" aria-hidden="true"><span></span><span id="wHead">重量 (kg)</span><span id="rHead">回数</span><span title="10＝限界、8＝あと2回。空欄は8">RPE</span><span></span></div>
           <div id="setRows"></div>
           <div class="btnrow"><button class="btn" id="addSet" type="button">＋ セット</button></div>
+          <div class="field" id="gripField" hidden><span>握り方</span><div class="chips" id="gripChips" role="group" aria-label="握り方"></div></div>
+          <div class="field"><span>痛み・違和感（場所をタップ。タップするたびに強さが変わります）</span><div class="chips" id="painChips" role="group" aria-label="痛み・違和感"></div></div>
           <div class="field"><span>体感</span>
             <div class="chips" id="feelChips">
               <button class="chip" data-feel="-1" aria-pressed="false">重い</button>
@@ -555,6 +666,7 @@ sup.fn{font-size:10px;color:var(--muted);margin-left:2px;font-weight:400}
         <label class="field"><span>睡眠（時間）</span><input type="number" id="condSleep" inputmode="decimal" min="0" max="16" step="0.5"></label>
         <div class="chips" style="margin-top:8px" id="sleepChips"></div>
         <div class="field"><span>コンディション</span><div class="chips" id="energyChips"></div></div>
+        <div class="field"><span>痛み・違和感（関節など。タップで強さ、最後は「治った」）</span><div class="chips" id="condPainChips" role="group" aria-label="痛み・違和感"></div></div>
         <div class="field"><span>筋肉痛・張り（その日いちばん強いとき）</span>
           <div class="soremaps"><div id="soreFront"></div><div id="soreBack"></div></div>
           <div class="legend" id="soreLegend"></div>
@@ -576,6 +688,7 @@ sup.fn{font-size:10px;color:var(--muted);margin-left:2px;font-weight:400}
     <h1 id="histTitle">履歴</h1>
     <p class="sub" id="histSub"></p>
     <section class="card week" id="weekCard" aria-label="直近7日のトレーニング"></section>
+    <section class="card growc" id="growCard" aria-label="記録の伸び"></section>
     <div id="histList"></div>
     <div class="btnrow"><button class="btn" id="histMore" type="button" hidden>さらに前を表示</button></div>
   </section>
@@ -640,6 +753,7 @@ const Engine = (() => {
     ['incline_fly', 'インクラインダンベルフライ', '胸', 'db', 'kg', .4, { chest: 1, delt_front: .5, rotator: .2 }],
     ['db_pullover', 'ダンベルプルオーバー', '胸', 'db', 'kg', .4, { lats: .8, chest: .7, triceps: .3, abs: .2 }],
     ['chest_press_mc', 'チェストプレス（マシン）', '胸', 'mc', 'kg', .6, { chest: 1, delt_front: .5, triceps: .5 }],
+    ['chest_press_lying', 'チェストプレス（寝て押すタイプ）', '胸', 'mc', 'kg', .6, { chest: 1, delt_front: .5, triceps: .5, rotator: .1 }],
     ['incline_press_mc', 'インクラインチェストプレス（マシン）', '胸', 'mc', 'kg', .6, { chest: .9, delt_front: .7, triceps: .5 }],
     ['pec_deck', 'ペックフライ（マシン）', '胸', 'mc', 'kg', .3, { chest: 1, delt_front: .3 }],
     ['smith_bench', 'スミスマシン・ベンチプレス', '胸', 'mc', 'kg', .8, { chest: 1, delt_front: .6, triceps: .6, rotator: .1 }],
@@ -652,7 +766,7 @@ const Engine = (() => {
     ['barbell_row', 'ベントオーバーロウ', '背中', 'bb', 'kg', 1.1, { upper_back: 1, lats: .8, delt_rear: .6, lower_back: .6, forearms: .6, biceps: .5, hamstrings: .3, glutes: .2 }],
     ['pendlay_row', 'ペンドレイロウ', '背中', 'bb', 'kg', 1.1, { upper_back: 1, lats: .8, delt_rear: .6, lower_back: .6, forearms: .6, biceps: .4, hamstrings: .3, glutes: .2 }],
     ['t_bar_row', 'Tバーロウ', '背中', 'bb', 'kg', 1.0, { upper_back: 1, lats: .9, delt_rear: .5, forearms: .6, lower_back: .5, biceps: .5, hamstrings: .2 }],
-    ['rack_pull', 'ラックプル', '背中', 'bb', 'kg', 1.2, { lower_back: 1, upper_back: .8, traps_upper: .8, glutes: .6, hamstrings: .4, lats: .4 }],
+    ['rack_pull', 'ラックプル', '背中', 'bb', 'kg', 1.2, { lower_back: 1, upper_back: .8, traps_upper: .8, forearms: .6, glutes: .6, hamstrings: .4, lats: .4 }],
     ['db_row', 'ワンハンドロウ（ダンベル）', '背中', 'db', 'kg', .7, { lats: 1, upper_back: .7, delt_rear: .5, biceps: .5 }],
     ['db_row_both', 'ダンベルロウ（両手）', '背中', 'db', 'kg', .8, { upper_back: 1, lats: .9, delt_rear: .6, biceps: .5, lower_back: .4 }],
     ['incline_db_row', 'インクラインダンベルロウ', '背中', 'db', 'kg', .5, { upper_back: 1, lats: .7, delt_rear: .7, biceps: .4 }],
@@ -718,9 +832,9 @@ const Engine = (() => {
     // 脚・お尻
     ['squat', 'バーベルスクワット', '脚・お尻', 'bb', 'kg', 1.3, { quads: 1, glutes: .8, adductors: .6, lower_back: .5, hamstrings: .3, abs: .3, calves: .1 }],
     ['front_squat', 'フロントスクワット', '脚・お尻', 'bb', 'kg', 1.2, { quads: 1, glutes: .6, adductors: .4, upper_back: .4, abs: .4, lower_back: .3 }],
-    ['deadlift', 'デッドリフト', '脚・お尻', 'bb', 'kg', 1.5, { glutes: 1, lower_back: 1, hamstrings: .8, upper_back: .5, traps_upper: .5, quads: .4, lats: .4, adductors: .4, abs: .3 }],
-    ['sumo_deadlift', 'スモウデッドリフト', '脚・お尻', 'bb', 'kg', 1.4, { glutes: 1, adductors: .8, lower_back: .8, quads: .7, hamstrings: .6, upper_back: .5, traps_upper: .4, abs: .3 }],
-    ['rdl', 'ルーマニアンデッドリフト', '脚・お尻', 'bb', 'kg', 1.1, { hamstrings: 1, glutes: .8, lower_back: .7, upper_back: .3, adductors: .3, traps_upper: .2 }],
+    ['deadlift', 'デッドリフト', '脚・お尻', 'bb', 'kg', 1.5, { glutes: 1, lower_back: 1, hamstrings: .8, forearms: .6, upper_back: .5, traps_upper: .5, quads: .4, lats: .4, adductors: .4, abs: .3 }],
+    ['sumo_deadlift', 'スモウデッドリフト', '脚・お尻', 'bb', 'kg', 1.4, { glutes: 1, forearms: .6, adductors: .8, lower_back: .8, quads: .7, hamstrings: .6, upper_back: .5, traps_upper: .4, abs: .3 }],
+    ['rdl', 'ルーマニアンデッドリフト', '脚・お尻', 'bb', 'kg', 1.1, { hamstrings: 1, glutes: .8, lower_back: .7, forearms: .4, upper_back: .3, adductors: .3, traps_upper: .2 }],
     ['good_morning', 'グッドモーニング', '脚・お尻', 'bb', 'kg', 1.0, { hamstrings: 1, lower_back: .9, glutes: .7, adductors: .2, abs: .2 }],
     ['hip_thrust', 'ヒップスラスト', '脚・お尻', 'bb', 'kg', .7, { glutes: 1, hamstrings: .4, quads: .3, adductors: .2, lower_back: 0.3 }],
     ['bb_lunge', 'バーベルランジ', '脚・お尻', 'bb', 'kg', 1.0, { quads: .9, glutes: .9, adductors: .4, hamstrings: .3, abs: .2, lower_back: 0.4 }],
@@ -957,6 +1071,13 @@ const Engine = (() => {
     hlMult: {},       // 部位ID → 半減期倍率
     coefOverride: {}, // 種目ID → {部位ID: 係数, sys?: 全身係数}
     customExercises: [],
+    menus: [],        // メニュー {id, name, items:[{ex, plan?, with?, grip?}]}（空なら初期メニュー）
+    plan: { wd: '', we: '', remind: 60, busy: false, popup: true }, // いつもの開始時刻（空なら記録から推定）・通知（分前）・予定のある日は休み・起動時のおすすめ
+    sex: '', age: 0,  // 強さの順位用
+    planMin: 50,      // メイン種目の準備度がこれ未満なら、そのメニューは見送る
+    restSys: 40,      // 全身の疲労がこれ以上なら休み
+    backoff: 80,      // トップ＋バックオフのバックオフ重量（トップの何%）
+    gcalClient: '', gcalCal: '',
   };
 
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -980,6 +1101,15 @@ const Engine = (() => {
         if (Array.isArray(p[k])) out[k] = p[k].filter(g => g && g.id && g.name).map(g => ({ id: String(g.id), name: String(g.name).slice(0, 40), ...(isFinite(+g.lat) && isFinite(+g.lng) && g.lat !== null && g.lng !== null ? { lat: +g.lat, lng: +g.lng } : {}) }));
       } else if (k === 'hlMult' || k === 'coefOverride') {
         if (p[k] && typeof p[k] === 'object') out[k] = JSON.parse(JSON.stringify(p[k]));
+      } else if (k === 'menus') {
+        if (Array.isArray(p[k])) out[k] = p[k].filter(m => m && m.id && Array.isArray(m.items)).slice(0, 8).map(m => ({ id: String(m.id).slice(0, 4), name: String(m.name || '').slice(0, 30), items: m.items.filter(it => it && it.ex).slice(0, 12).map(it => ({ ex: String(it.ex), ...(it.plan ? { plan: String(it.plan) } : {}), ...(it.with ? { with: String(it.with) } : {}), ...(it.grip ? { grip: String(it.grip) } : {}) })) }));
+      } else if (k === 'plan') {
+        const q = p[k] && typeof p[k] === 'object' ? p[k] : {}, hm = v => (typeof v === 'string' && /^\d{1,2}:\d{2}$/.test(v) ? v : '');
+        out[k] = { wd: hm(q.wd), we: hm(q.we), remind: clamp(num(+q.remind, 60), 0, 600), busy: !!q.busy, popup: q.popup !== false };
+      } else if (k === 'sex') {
+        out[k] = p[k] === 'male' || p[k] === 'female' ? p[k] : '';
+      } else if (k === 'gcalClient' || k === 'gcalCal') {
+        out[k] = typeof p[k] === 'string' ? p[k].trim().slice(0, 200) : '';
       } else if (k === 'customExercises') {
         if (Array.isArray(p[k])) out[k] = p[k].filter(e => e && e.id && e.name && e.c).map(e => JSON.parse(JSON.stringify(e)));
       } else out[k] = num(p[k], DEFAULT_PARAMS[k]);
@@ -1078,7 +1208,8 @@ const Engine = (() => {
           const eff = effort(num(+s.rpe, 0) > 0 ? +s.rpe : params.defaultRpe);
           const low = ex.unit !== 'sec' && r <= 3, high = ex.unit !== 'sec' && r >= 20;
           const rf = low ? .8 : high ? 1.1 : 1;
-          for (const [m, c] of Object.entries(ex.c)) imp.push({ t: e.t, m, v: params.setBase * c * eff * rf, src: e.id });
+          const gk = gripK(e, s);
+          for (const [m, c] of Object.entries(ex.c)) imp.push({ t: e.t, m, v: params.setBase * c * eff * rf * (m === 'forearms' ? gk : 1), src: e.id });
           imp.push({ t: e.t, m: 'sys', v: params.sysSetBase * ex.sys * eff * (low ? 1.2 : 1), src: e.id });
         }
       } else if (e.type === 'act') {
@@ -1292,11 +1423,343 @@ const Engine = (() => {
     return out.sort((a, b) => b.c - a.c || a.n - b.n);
   }
 
+
+  /* ===== トレーニングの組み立て：伸びの指標・組み方・5×5・痛み・メニュー ===== */
+  // セットのタグ
+  const SET_TAGS = [['assist', '補助あり'], ['strap', 'ストラップ'], ['shallow', '浅い'], ['drop', 'ドロップ'], ['max', '限界まで']];
+  const TAG_NAME = Object.fromEntries(SET_TAGS);
+  const hasTag = (s, k) => !!s && Array.isArray(s.tags) && s.tags.includes(k);
+  // 握り方（前腕・握力への負荷の倍率）
+  const GRIPS = [['', '指定なし'], ['strap', 'ストラップ'], ['bare', '素手（親指まで握る）'], ['thumbless', '親指を外す']];
+  const GRIP_NAME = Object.fromEntries(GRIPS);
+  function gripK(e, s) { if (hasTag(s, 'strap') || e.grip === 'strap') return .4; if (e.grip === 'bare') return 1.3; return 1; }
+  // 痛み：場所ごとに関係する部位
+  const PAIN_AT = [['shoulder', '肩'], ['elbow', '肘'], ['wrist', '手首'], ['neck', '首'], ['back', '背中'], ['lower_back', '腰'], ['hip', '股関節'], ['knee', '膝'], ['other', 'その他']];
+  const PAIN_NAME = Object.fromEntries(PAIN_AT);
+  const PAIN_LV = ['なし（治った）', '軽い', '中くらい', '強い'];
+  const PAIN_MUSCLES = { shoulder: ['delt_front', 'delt_side', 'delt_rear', 'rotator'], elbow: ['triceps', 'biceps'], wrist: ['forearms'], neck: ['traps_upper'], back: ['lats', 'upper_back'], lower_back: ['lower_back'], hip: ['glutes', 'adductors', 'hip_flexors'], knee: ['quads'], other: [] };
+  const PAIN_DAYS = 28;
+  // その種目がこの場所を使うか（関係する部位の係数が0.5以上）
+  const usesJoint = (ex, at) => (PAIN_MUSCLES[at] || []).some(m => (ex.c[m] || 0) >= .5);
+  // 時刻Tで続いている痛み：場所 → {lv, t, ex}。最新の記録が「なし」か、4週間たったら消える
+  function painState(entries, T) {
+    const last = {}, byEx = {};
+    for (const e of entries) {
+      if (!e || !Array.isArray(e.pain) || e.t > T) continue;
+      for (const p of e.pain) {
+        if (!p || !PAIN_NAME[p.at]) continue;
+        if (!last[p.at] || e.t >= last[p.at].t) last[p.at] = { at: p.at, lv: +p.lv || 0, t: e.t, ex: e.type === 'lift' ? e.ex : '' };
+        if (e.type === 'lift' && +p.lv > 0 && (!byEx[e.ex] || e.t > byEx[e.ex].t)) byEx[e.ex] = { at: p.at, lv: +p.lv, t: e.t };
+      }
+    }
+    // 痛みが出た種目を、そのあと痛みの記録なしでもう一度やっていれば治ったとみなす
+    const redone = o => o.ex && entries.some(e => e && e.type === 'lift' && e.ex === o.ex && e.t > o.t && e.t <= T && !(Array.isArray(e.pain) && e.pain.some(p => p && p.at === o.at && +p.lv > 0)));
+    const active = Object.values(last).filter(o => o.lv > 0 && T - o.t < PAIN_DAYS * 24 * H && !redone(o));
+    for (const k of Object.keys(byEx)) { const o = byEx[k]; if (T - o.t >= PAIN_DAYS * 24 * H || !active.some(a => a.at === o.at)) delete byEx[k]; }
+    return { active, byEx };
+  }
+
+  // 複合種目か（主に効く部位が2つ以上・全身係数0.45以上）。単関節は換算せず「同じ回数帯の重量」で比べる
+  const MINOR = new Set(['forearms', 'abs', 'obliques', 'rotator', 'hip_flexors']);
+  const isCompound = ex => ex.unit !== 'sec' && (ex.sys || 0) >= .45 && Object.entries(ex.c).filter(([m, c]) => c >= .5 && !MINOR.has(m)).length >= 2;
+  // 推定1RMは実際にできた回数だけで計算する（RPEは気分が入るので使わない）
+  const effReps = s => +s.r || 0;
+  const validSet = s => +s.r > 0 && !hasTag(s, 'assist') && !hasTag(s, 'shallow');
+  const fRep = r => e1rm(1, r); // 1回あたりの重量に対する推定1RMの倍率
+  const totalW = (s, ex, params) => (ex.unit === 'bw' ? params.bodyWeight : 0) + (+s.w || 0);
+  // その種目の「いつもの回数」（単関節の比較に使う）
+  function usualReps(entries, ex) {
+    const rs = []; for (const e of entries) if (e.type === 'lift' && e.ex === ex.id) for (const s of e.sets || []) if (validSet(s)) rs.push(effReps(s));
+    if (!rs.length) return 10;
+    rs.sort((a, b) => a - b); return clamp(Math.round(rs[Math.floor(rs.length / 2)]), 4, 15);
+  }
+  // 1回の記録の指標。複合＝推定1RM（10回以内・できた回数で計算・補助/浅いは除外）、単関節＝C回で扱える重量。
+  // その日いちばん重いセットが1回なら、それを実際の1RM（actual）とする
+  function liftMetric(e, ex, params, o = {}) {
+    if (ex.unit === 'sec') { const b = bestSet(e, ex, params); return b ? { v: b.v, s: b.s, kind: 'sec' } : null; }
+    let best = null, actual = null, any = null;
+    const vs = (e.sets || []).filter(validSet), top = Math.max(0, ...vs.map(s => +s.w || 0));
+    for (const s of e.sets || []) {
+      if (!validSet(s)) continue;
+      const re = effReps(s), w = totalW(s, ex, params); if (!(w > 0)) continue;
+      if (o.band) {
+        if (Math.abs(re - o.band) > 5) continue;
+        const v = e1rm(w, re) / fRep(o.band); // 自重種目は体重込み
+        if (!best || v > best.v) best = { v, s };
+        continue;
+      }
+      const raw = e1rm(w, re);
+      if (!any || raw > any.v) any = { v: raw, s };
+      if (re > 10) continue;
+      const v = raw * (re >= 6 && o.corr ? o.corr : 1);
+      if (!best || v > best.v) best = { v, s };
+      if (+s.r === 1 && (+s.w || 0) >= top && top > 0 && (!actual || raw > actual)) actual = raw; // いちばん重いセットが1回＝実際に挙げた1RM
+    }
+    if (o.band) return best ? { ...best, kind: 'band', C: o.band } : null;
+    if (!best && any) best = { ...any, rough: true };
+    return best ? { ...best, kind: 'e1rm', actual } : null;
+  }
+  // 実際の1RM（◆）と、その前3週間の6〜10回からの推定を比べて、自分専用の補正係数を作る
+  function personalCorr(list, ex, params) {
+    const rs = [];
+    for (const e of list) {
+      const m = liftMetric(e, ex, params); if (!m || !m.actual) continue;
+      let est = 0;
+      for (const p of list) {
+        if (p.t >= dayStartOf(e.t) || p.t < e.t - 21 * 24 * H) continue;
+        for (const s of p.sets || []) { if (!validSet(s)) continue; const re = effReps(s), w = totalW(s, ex, params); if (re >= 6 && re <= 10 && w >= m.actual * .7) est = Math.max(est, e1rm(w, re)); } // ウォームアップは除く
+      }
+      if (est > 0 && m.actual >= est * .9 && m.actual <= est * 1.1) rs.push(m.actual / est); // かけ離れた組み合わせ（限界でない1回など）は使わない
+    }
+    if (!rs.length) return null;
+    return clamp(rs.reduce((a, b) => a + b, 0) / rs.length, .9, 1.05);
+  }
+  // 種目の推移（日ごとの最大）。{t, v, s, id, actual, kind, C}
+  function progressX(entries, ex, params) {
+    const list = entries.filter(e => e && e.type === 'lift' && e.ex === ex.id).sort((a, b) => a.t - b.t);
+    const comp = isCompound(ex) || ex.unit === 'sec';
+    const C = comp ? null : usualReps(list, ex), corr = comp && ex.unit !== 'sec' ? personalCorr(list, ex, params) : null;
+    const by = {};
+    for (const e of list) {
+      const m = liftMetric(e, ex, params, comp ? { corr } : { band: C }); if (!m) continue;
+      const k = dayStartOf(e.t);
+      if (!by[k]) by[k] = { t: e.t, v: m.v, s: m.s, id: e.id, kind: m.kind, C: m.C, actual: m.actual || null, rough: !!m.rough };
+      else { const o = by[k]; if (m.v > o.v) Object.assign(o, { t: e.t, v: m.v, s: m.s, id: e.id, rough: !!m.rough }); if (m.actual && m.actual > (o.actual || 0)) o.actual = m.actual; }
+    }
+    const pts = Object.values(by).sort((a, b) => a.t - b.t);
+    for (const p of pts) if (p.actual && p.actual > p.v) p.v = p.actual; // 実測がいちばん確か
+    return { pts, comp, C, corr };
+  }
+  // 回数ごとの自己ベスト（換算なし）
+  function repPRs(entries, ex, params) {
+    const ns = [1, 3, 5, 8, 10, 12], out = ns.map(n => ({ n, w: null, t: null }));
+    for (const e of entries) {
+      if (!e || e.type !== 'lift' || e.ex !== ex.id) continue;
+      for (const s of e.sets || []) { if (!validSet(s)) continue; const w = +s.w || 0; for (const o of out) if (+s.r >= o.n && (o.w == null || w > o.w)) { o.w = w; o.t = e.t; } }
+    }
+    return out.filter(o => o.w != null);
+  }
+  // 伸びの判定：2%以上の更新を「ベスト」とし、直近2回のどちらかで更新＝up、2回以上かつ2週間以上更新なし＝flat、直近2回がベスト−3%未満＝down
+  function trendOf(pts) {
+    const ps = pts.filter(p => !p.skip);
+    if (ps.length < 2) return { k: 'new', n: ps.length };
+    let ref = ps[0].v, bi = 0, best = ps[0].v;
+    for (let i = 1; i < ps.length; i++) { if (ps[i].v > ref * 1.02) { ref = ps[i].v; bi = i; } best = Math.max(best, ps[i].v); }
+    const since = ps.length - 1 - bi, days = (ps[ps.length - 1].t - ps[bi].t) / (24 * H);
+    const last2 = ps.slice(-2);
+    if (since >= 2 && last2.every(p => p.v < best * .97)) return { k: 'down', since, best, days, n: ps.length };
+    if (bi === 0 && ps[ps.length - 1].v < ps[0].v * .97) return { k: 'down', since, best, days, n: ps.length };
+    if (since <= 1 && bi > 0) return { k: 'up', since, best, days, n: ps.length };
+    if (bi === 0 && ps.length === 2) return { k: 'keep', since, best, days, n: ps.length };
+    if (days >= 14) return { k: 'flat', since, best, days, n: ps.length };
+    return { k: 'keep', since, best, days, n: ps.length };
+  }
+  // 組み方の見分け
+  const STRUCT_NAME = { '5x5': '5×5', top: 'トップセット＋バックオフ', straight: 'ストレートセット', iso: 'ストレートセット', iso8: '8回前後のストレート', iso12: '12〜15回＋最後ドロップ', ss: 'スーパーセット', other: 'その他' };
+  function workOf(e, ex) {
+    const ws = (e.sets || []).filter(s => +s.r > 0 && !hasTag(s, 'assist'));
+    if (ex.unit !== 'kg') return ws;
+    const mx = Math.max(0, ...ws.map(s => +s.w || 0)); return ws.filter(s => (+s.w || 0) >= mx * .6);
+  }
+  function structureOf(e, ex) {
+    if (e.prog && STRUCT_NAME[e.prog]) return e.prog;
+    if (e.ss) return 'ss';
+    const ws = workOf(e, ex); if (ws.length < 2) return 'other';
+    const w = ws.map(s => +s.w || 0), mx = Math.max(...w);
+    let k = -1; w.forEach((x, i) => { if (x >= mx * .97) k = i; });
+    const tops = ws.slice(0, k + 1).filter(s => (+s.w || 0) >= mx * .97), after = ws.slice(k + 1);
+    if (mx > 0 && tops.length <= 3 && tops.every(s => +s.r <= 5) && after.length >= 1 && after.every(s => (+s.w || 0) <= mx * .95)) return 'top';
+    const same = ws.filter(s => Math.abs((+s.w || 0) - mx) <= Math.max(1, mx * .03));
+    if (same.length >= 4 && same.every(s => +s.r >= 3 && +s.r <= 6)) return '5x5';
+    if (same.length >= 3) return isCompound(ex) ? 'straight' : (median(ws.map(x => +x.r)) >= 10 ? 'iso12' : 'iso8');
+    return 'other';
+  }
+  const median = a => { const b = a.slice().sort((x, y) => x - y); return b.length ? b[Math.floor(b.length / 2)] : 0; };
+  // 重量の刻み（ダンベル2kg、そのほか2.5kg）
+  const wStep = ex => ex.eq === 'db' ? 2 : 2.5;
+  const roundW = (w, ex) => { const st = wStep(ex); return Math.max(0, Math.round(w / st) * st); };
+  // 推定1RM e1 から「r回・RPE rpe」の重量
+  const wFor = (e1, r, rpe, ex, params) => roundW(e1 / fRep(r + (10 - rpe)) - (ex.unit === 'bw' ? params.bodyWeight : 0), ex);
+  // 5×5の次の重量：5回×5セットをそろえたら、最後のセットが7回以上で+2刻み、5〜6回で+1刻み。届かなければ同じ、2回続けて届かなければ−10%
+  function next5x5(hist, ex) {
+    if (!hist.length) return null;
+    const st = wStep(ex);
+    const judge = e => {
+      const ss = (e.sets || []).filter(s => +s.r > 0 && !hasTag(s, 'assist'));
+      const cnt = {}; for (const s of ss) cnt[+s.w || 0] = (cnt[+s.w || 0] || 0) + 1;
+      const W = +Object.entries(cnt).sort((a, b) => b[1] - a[1] || b[0] - a[0])[0][0];
+      const wk = ss.filter(s => (+s.w || 0) === W), lastR = wk.length ? +wk[wk.length - 1].r : 0;
+      return { W, lastR, ok: wk.length >= 5 && wk.every(s => +s.r >= 5), n: wk.length };
+    };
+    const a = judge(hist[hist.length - 1]), b = hist.length > 1 ? judge(hist[hist.length - 2]) : null;
+    if (a.ok) { const up = a.lastR >= 7 ? 2 * st : st; return { w: a.W + up, from: a.W, lastR: a.lastR, why: `前回 ${a.W}kg で5回×5セット達成・最後のセット${a.lastR}回 → +${up}kg` }; }
+    if (b && !b.ok && b.W === a.W) { const w = Math.floor(a.W * .9 / st) * st; return { w, from: a.W, lastR: a.lastR, why: `${a.W}kg で2回続けて5回×5セットに届かなかったので10%下げる` }; }
+    return { w: a.W, from: a.W, lastR: a.lastR, why: `前回 ${a.W}kg は5回×5セットに届かなかったので同じ重量` };
+  }
+  // いまの推定1RM（直近2回の大きいほう）。単関節は「C回の重量」を推定1RMに戻す
+  function currentE1(prog, ex, params) {
+    const ps = prog.pts.slice(-2); if (!ps.length) return 0;
+    const v = Math.max(...ps.map(p => p.v));
+    return prog.comp ? v : v * fRep(prog.C);
+  }
+  const fmtW = (w, ex) => ex.unit === 'bw' ? (w > 0 ? `+${w}kg` : '自重') : `${w}kg`;
+  const md = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}`; };
+  // 組み方のおすすめ。ctx: {ex, prog(progressX), hist(この種目の記録 昇順), level, sleepShort, pain(painState), planType, params}
+  function recommendSets(ctx) {
+    const { ex, prog, params } = ctx, hist = ctx.hist || [];
+    const out = { struct: '', label: '', keep: false, why: [], rows: [], alt: '' };
+    if (ex.unit === 'sec') return null;
+    const comp = prog.comp, e1 = currentE1(prog, ex, params);
+    const pain = ctx.pain || { active: [], byEx: {} };
+    const pe = pain.byEx[ex.id], pj = pain.active.filter(a => usesJoint(ex, a.at));
+    const lastE = hist[hist.length - 1];
+    let base = ctx.planType || (lastE ? structureOf(lastE, ex) : '');
+    if (!base || base === 'other' || base === 'ss' || base === 'iso') base = comp ? 'straight' : 'iso8';
+    if (!comp && !(ctx.force && (base === '5x5' || base === 'top'))) base = base === 'iso12' || base === 'iso8' ? base : prog.C >= 10 ? 'iso12' : 'iso8';
+    // 同じ組み方が続いた回数
+    const recent = hist.filter(e => lastE && lastE.t - e.t < 28 * 24 * H);
+    const n = comp ? recent.filter(e => structureOf(e, ex) === base).length : recent.length;
+    const tr = trendOf(prog.pts);
+    const rowsOf = (struct, k = 1) => {
+      if (!(e1 > 0)) return [];
+      if (struct === '5x5') {
+        const nx = next5x5(hist.filter(e => e.prog === '5x5' || structureOf(e, ex) === '5x5'), ex);
+        const w = k < 1 ? roundW((nx ? nx.w : wFor(e1, 5, 8, ex, params)) * k, ex) : nx ? nx.w : wFor(e1, 5, 8, ex, params);
+        if (nx && k === 1) out.why.push(nx.why);
+        return [{ w, r: 5, n: 5, last: 'max' }];
+      }
+      if (struct === 'top') { const tw = roundW(wFor(e1, 3, 8, ex, params) * k, ex), bw = roundW(tw * clamp(num(params.backoff, 80), 50, 95) / 100, ex); return [{ w: tw, r: 3, n: 1, rpe: 8 }, { w: bw, r: 5, n: (ex.sys || 0) >= 1.4 ? 2 : 3 }]; }
+      if (struct === 'straight') return [{ w: roundW(wFor(e1, 8, 8, ex, params) * k, ex), r: 8, n: 3, rpe: 8 }];
+      if (struct === 'iso12') return [{ w: roundW(wFor(e1, 12, 9, ex, params) * k, ex), r: 12, n: 3, last: 'drop' }];
+      if (struct === 'iso8') return [{ w: roundW(wFor(e1, 8, 9, ex, params) * k, ex), r: 8, n: 3, rpe: 9 }];
+      if (struct === 'light') return [{ w: roundW(wFor(e1, comp ? 8 : 12, 7, ex, params) * .9, ex), r: comp ? 8 : 12, n: 2, rpe: 7 }];
+      return [];
+    };
+    const ROT = { '5x5': 'top', top: 'straight', straight: '5x5', iso8: 'iso12', iso12: 'iso8' };
+    if (ctx.force) { // 自分で選んだ組み方：組み方は変えず、注意だけ添える
+      const lowK = ctx.level === 'low' || ctx.level === 'ng' || ctx.sleepShort;
+      out.struct = base; out.label = `${STRUCT_NAME[base]}${lowK ? '（重量−10%）' : ''}`;
+      out.rows = rowsOf(base, lowK ? .9 : 1);
+      if (lowK) out.why.push(ctx.sleepShort ? '睡眠が5時間未満' : `アプリの判定が${ctx.level === 'ng' ? 'Poor' : 'Fair'}`);
+      if (pe || pj.length) out.alt = `${[pe, ...pj].filter(Boolean).map(a => PAIN_NAME[a.at]).filter((x, i, a) => a.indexOf(x) === i).join('・')}に痛みの記録があります。追い込まず、痛みが出たらすぐやめてください`;
+      if (pe || pj.length) out.rows = out.rows.map(r => r.last === 'max' ? { ...r, last: undefined, rpe: 8 } : r);
+      return out;
+    }
+    if (pe) {
+      out.struct = 'swap'; out.label = '別の種目に替える';
+      out.why.push(`${md(pe.t)} にこの種目で${PAIN_NAME[pe.at]}に痛み（${PAIN_LV[pe.lv]}）`);
+      out.alt = `${PAIN_NAME[pe.at]}に負担の少ない種目に替えるのがおすすめです。やる場合は軽めで、痛みが出たらすぐやめてください`;
+      out.rows = rowsOf('light'); return out;
+    }
+    if (ctx.level === 'ng') { out.struct = 'light'; out.label = '今日は軽めか休み'; out.why.push('アプリの判定がPoor'); out.rows = rowsOf('light'); return out; }
+    const strong = pj.filter(a => a.lv >= 3);
+    if (strong.length) { out.struct = 'light'; out.label = '軽めに（限界まではやらない）'; out.why.push(`${strong.map(a => `${PAIN_NAME[a.at]}に強い痛みの記録（${md(a.t)}）`).join('・')}`); out.rows = rowsOf('light'); return out; }
+    if (pj.length) out.alt = `${pj.map(a => `${PAIN_NAME[a.at]}に痛みの記録（${md(a.t)}）`).join('・')}があるので、最後のセットも追い込まず、痛みが出たらすぐやめてください`;
+    if (ctx.sleepShort) { out.struct = 'light'; out.label = '軽めに'; out.why.push('睡眠が5時間未満'); out.rows = rowsOf(base, .9).map(r => ({ ...r, n: Math.max(1, r.n - 1), last: undefined })); return out; }
+    if (ctx.level === 'low') {
+      out.struct = base; out.label = `${STRUCT_NAME[base]}（重量−10%・セット少なめ）`; out.why.push('アプリの判定がFair');
+      out.rows = rowsOf(base, .9).map(r => ({ ...r, n: Math.max(1, r.n - 1), last: undefined }));
+      if (!comp) out.alt = '反対側の筋肉の種目と交互にやるスーパーセットにすると、時間を短くできます';
+      return out;
+    }
+    let next = base;
+    const stalled = base !== '5x5' && (tr.k === 'flat' || tr.k === 'down'); // 5×5は「5回×5セットに届くか」のルールで進める
+    const settled = !comp || n >= 3;
+    if (stalled && settled) {
+      next = ROT[base];
+      out.why.push(`${tr.since}回、ベストを更新していない${tr.k === 'down' ? '（下がり気味）' : ''}ので刺激を変える`);
+    } else {
+      out.keep = true;
+      out.why.push(base === '5x5' ? '5×5は重量を少しずつ上げていくプログラム' : stalled ? `伸びは止まり気味だが、${STRUCT_NAME[base]}は${n ? `まだ${n}回目` : '始めたばかり'}なので続ける` : tr.k === 'up' ? '伸びている' : tr.k === 'new' ? 'まだ記録が少ない' : 'ベスト更新から間もない');
+    }
+    out.struct = next; out.label = `${STRUCT_NAME[next]}${out.keep ? '（続ける）' : 'に切り替え'}`;
+    out.rows = rowsOf(next);
+    if (pj.length) out.rows = out.rows.map(r => r.last === 'max' ? { ...r, last: undefined, rpe: 8 } : r);
+    if (ctx.level === 'top' && comp && next !== '5x5' && !pj.length) {
+      const lastTest = prog.pts.filter(p => p.actual).slice(-1)[0];
+      if (!lastTest || Date.now() - lastTest.t >= 28 * 24 * H) out.alt = '今日はExcellent。前回の1RM挑戦から4週間以上空いているので、挑戦してもOKです';
+    }
+    return out;
+  }
+  const rowText = (r, ex) => `${fmtW(r.w, ex)}×${r.r}回${r.n > 1 ? `×${r.n}セット` : ''}${r.rpe ? `（RPE ${r.rpe}）` : ''}${r.last === 'max' ? '、最後のセットは出せるだけ' : r.last === 'drop' ? '、最後のセットはドロップ' : ''}`;
+
+  // ===== メニューと日ごとの提案 =====
+  const DEFAULT_MENUS = [
+    { id: 'A', name: '胸と背中（ロウ系）', items: [{ ex: 'bench', plan: '5x5' }, { ex: 'db_row_both' }, { ex: 'pec_deck', with: 'rear_delt_mc' }, { ex: 'pushdown', with: 'arm_curl_mc' }] },
+    { id: 'B', name: '脚（スクワット）', items: [{ ex: 'squat', plan: 'top' }, { ex: 'hack_squat' }, { ex: 'leg_curl', with: 'leg_ext' }, { ex: 'lateral_raise' }] },
+    { id: 'C', name: '胸2回目・肩・背中（懸垂系）', items: [{ ex: 'bench', plan: 'straight' }, { ex: 'pullup' }, { ex: 'shoulder_press_mc' }, { ex: 'lateral_raise', with: 'rope_overhead' }, { ex: 'db_pullover' }] },
+    { id: 'D', name: '脚（デッドリフト）と腕', items: [{ ex: 'deadlift', plan: 'top', grip: 'strap' }, { ex: 'bulgarian' }, { ex: 'arm_curl_mc', with: 'pushdown' }, { ex: 'hand_gripper' }] },
+  ];
+  const menusOf = params => (params.menus && params.menus.length ? params.menus : DEFAULT_MENUS);
+  const menuExIds = m => m.items.flatMap(it => it.with ? [it.ex, it.with] : [it.ex]);
+  // その日の筋トレがどのメニューか（メイン種目が一致＋組み方の一致＋ほかの種目の一致）
+  function inferMenu(dayLiftsArr, menus, exm) {
+    let best = null;
+    for (const m of menus) {
+      const ids = menuExIds(m), main = m.items[0];
+      let sc = 0;
+      for (const e of dayLiftsArr) {
+        if (e.ex === main.ex) { sc += 3; const ex = exm[e.ex]; if (main.plan && ex && structureOf(e, ex) === main.plan) sc += 2; }
+        else if (ids.includes(e.ex)) sc += 1;
+      }
+      if (sc >= 3 && (!best || sc > best.sc)) best = { m, sc };
+    }
+    return best ? best.m : null;
+  }
+  // メニューごとの最後の実施日時
+  function lastDoneByMenu(entries, menus, exm) {
+    const by = {};
+    for (const e of entries) if (e && e.type === 'lift' && exm[e.ex]) (by[dayStartOf(e.t)] = by[dayStartOf(e.t)] || []).push(e);
+    const out = {};
+    for (const [k, arr] of Object.entries(by)) { const m = arr.some(e => e.menu) ? menus.find(x => x.id === arr.find(e => e.menu).menu) : inferMenu(arr, menus, exm); if (m && (!out[m.id] || +k > out[m.id])) out[m.id] = +k; }
+    return out;
+  }
+  // 疲れている部位の上位
+  const topTired = (st, n = 2) => MUSCLES.map(m => ({ m: m.id, name: m.name, p: st.pct[m.id] })).filter(o => o.p >= 25).sort((a, b) => b.p - a.p).slice(0, n);
+  // 時刻Tの提案：全身の疲労が restSys% 以上なら休み。そうでなければ、最後にやってから一番空いているメニューから、メイン種目の準備度が planMin 以上のものを選ぶ（前日と同じメニューは避ける）
+  function chooseDay(st, params, menus, lastDone, prevMenu, exm) {
+    if (st.sysPct >= params.restSys) return { rest: true, why: [`全身の疲れ ${Math.round(st.sysPct)}%`, ...topTired(st).map(o => `${o.name} ${Math.round(o.p)}%`)] };
+    const cands = menus.map(m => { const ex = exm[m.items[0] && m.items[0].ex]; return ex ? { m, r: readiness(ex, st, params), ex, last: lastDone[m.id] || 0 } : null; }).filter(Boolean).sort((a, b) => a.last - b.last);
+    const ok = cands.filter(o => o.r.score >= params.planMin && o.m.id !== prevMenu);
+    if (!ok.length) return { rest: true, why: ['どのメニューもメイン種目の疲れが残っている', ...topTired(st).map(o => `${o.name} ${Math.round(o.p)}%`)], cands };
+    const pick = ok[0], skipped = cands.filter(o => o.last < pick.last && o !== pick);
+    const why = [`メイン種目（${pick.ex.name}）の準備度 ${Math.round(pick.r.score)}`, pick.last ? `前回このメニューは${Math.max(1, Math.round((st.T - pick.last) / (24 * H)))}日前` : 'まだこのメニューの記録なし'];
+    if (skipped.length) why.push(`${skipped.map(o => `メニュー${o.m.id}`).join('・')}はまだ疲れが残っているので後回し`);
+    return { rest: false, menu: pick.m, r: pick.r, why, cands };
+  }
+  // 予定したメニューを、疲労の計算用の仮の記録にする
+  function synthEntries(menu, T, exm) {
+    const out = []; let i = 0;
+    for (const id of menuExIds(menu)) { const ex = exm[id]; if (!ex) continue; const main = i === 0; out.push({ id: `_p${T}_${i++}`, type: 'lift', t: T, ex: id, sets: Array(main ? 5 : 3).fill(0).map(() => ({ w: 0, r: main ? 5 : 10, rpe: 8 })), _plan: true }); }
+    return out;
+  }
+  // 今日から days 日分の予定。startOf(day0+i) → その日の開始予定時刻。busyDays: 予定があってできない日（dayStart の配列）
+  function planWeek(entries, params, o) {
+    const exm = exerciseMap(params), menus = o.menus || menusOf(params);
+    const lastDone = { ...lastDoneByMenu(entries, menus, exm) };
+    let ents = entries.slice(), prev = o.prevMenu || '';
+    const out = [];
+    for (let i = 0; i < (o.days || 7); i++) {
+      const T = o.startOf(i), day = dayStartOf(T);
+      if (o.restToday && i === 0 && !o.doneToday) { out.push({ T, day, rest: true, chosen: true, why: ['今日は休むと決めた日'] }); prev = ''; continue; }
+      if (o.doneToday && i === 0) { out.push({ T, day, done: true, menu: o.doneToday }); prev = o.doneToday.id; continue; }
+      if ((o.busyDays || []).includes(day)) { out.push({ T, day, rest: true, busy: true, why: ['予定が入っている'] }); prev = ''; continue; }
+      const imp = buildImpulses(ents, params, T), st = stateAt(imp, T, params);
+      const c = chooseDay(st, params, menus, lastDone, prev, exm);
+      out.push({ T, day, ...c });
+      if (!c.rest) { ents = ents.concat(synthEntries(c.menu, T, exm)); lastDone[c.menu.id] = day; prev = c.menu.id; } else prev = '';
+    }
+    return out;
+  }
+
   return {
     H, MUSCLES, MUSCLE, EXERCISES, EQUIP, EQ_NAME, CATS, ACTIVITIES, ACTIVITY, INTENSITY, SORE_LEVELS, ENERGY_LEVELS, DEFAULT_PARAMS,
     FOODS, FOOD, MENUS, ALL_FOODS, allFoods, setCustomFoods, SV_KEYS, SV_NAME, CARES, CARE, careEffect, mealTotals, addTotals, emptyTotals, nutritionTargets, mealScore, proteinTarget, dayStartOf,
     mergeParams, exercises, exerciseMap, halfLife, effort, buildImpulses, stateAt, decay, readiness, etaHours,
     muscleEta, levelOf, e1rm, bestSet, progress, setsToFill, contributions, sessionMetric, calibration, pearson, clamp,
+    SET_TAGS, TAG_NAME, hasTag, GRIPS, GRIP_NAME, PAIN_AT, PAIN_NAME, PAIN_LV, PAIN_MUSCLES, usesJoint, painState,
+    isCompound, effReps, liftMetric, progressX, repPRs, trendOf, STRUCT_NAME, structureOf, next5x5, currentE1, recommendSets, rowText, fmtW, wStep, roundW,
+    DEFAULT_MENUS, menusOf, menuExIds, inferMenu, lastDoneByMenu, chooseDay, planWeek, topTired,
   };
 })();
 if (typeof module !== 'undefined') module.exports = Engine;
@@ -1337,8 +1800,12 @@ const Body = (() => {
   ];
   const MIRROR = 'translate(200 0) scale(-1 1)';
 
-  // view: 'front' | 'back'。colorOf(m) → 塗り色。selected: 強調する部位ID
-  function svg(view, colorOf, selected, label) {
+  // 痛みの印の位置（左半身。x≠100 は左右両方に描く）
+  const PAIN_XY = { shoulder: { front: [[57, 80]], back: [[57, 80]] }, elbow: { front: [[50, 154]], back: [[50, 154]] }, wrist: { front: [[37, 210]], back: [[37, 210]] }, neck: { front: [[100, 56]], back: [[100, 58]] }, back: { back: [[80, 124]] }, lower_back: { back: [[100, 178]] }, hip: { front: [[84, 214]], back: [[78, 226]] }, knee: { front: [[80, 304]], back: [[80, 304]] } };
+  const painMarks = (view, marks) => (marks || []).flatMap(at => ((PAIN_XY[at] || {})[view] || []).flatMap(([x, y]) => x === 100 ? [[x, y]] : [[x, y], [200 - x, y]]))
+    .map(([x, y]) => `<g class="painmk" transform="translate(${x} ${y})"><circle r="7"/><text y="3.6" text-anchor="middle">!</text></g>`).join('');
+  // view: 'front' | 'back'。colorOf(m) → 塗り色。selected: 強調する部位ID。marks: 痛みの場所
+  function svg(view, colorOf, selected, label, marks) {
     const parts = view === 'front' ? FRONT : BACK;
     const multi = Array.isArray(selected), set = new Set(multi ? selected : [selected]);
     const shapes = parts.map(([m, d]) =>
@@ -1348,7 +1815,7 @@ const Body = (() => {
       : '<path class="seam" d="M100,72 V206"/>';
     return `<svg viewBox="22 4 156 414" role="img" aria-label="${label}">
       <g class="sil"><ellipse cx="100" cy="29" rx="16" ry="21"/><path d="${SIL}"/><path d="${SIL}" transform="${MIRROR}"/></g>
-      <g>${shapes}</g><g transform="${MIRROR}">${shapes}</g>${abs}</svg>`;
+      <g>${shapes}</g><g transform="${MIRROR}">${shapes}</g>${abs}${painMarks(view, marks)}</svg>`;
   }
   const views = { front: FRONT.map(p => p[0]), back: BACK.map(p => p[0]) };
   return { svg, views };
@@ -1453,7 +1920,7 @@ const Figs = (() => {
   const BOUNDS = { cap: [10, 200], setBase: [1, 50], sysSetBase: [0, 20], sysCap: [10, 300], sysHL: [4, 96], sysWeight: [0, 1.5], spill: [0, 1], thrTop: [12, 99], thrOk: [6, 98], thrLow: [1, 97], defaultRpe: [5, 10], bodyWeight: [30, 250], sleepTarget: [4, 10], sleepPenalty: [0, 30], soreGain: [0, 1], energyGain: [0, 1], refDays: [7, 180], soreLagH: [0, 96], proteinPerKg: [1, 3], proteinGain: [0, .5], alcoholGain: [0, 3], careGain: [0, 3], kcalPerKg: [20, 60], mealBonus: [0, .2] };
 
   /* ---------- 状態 ---------- */
-  const newLog = (kind = 'lift') => ({ kind, ex: '', sets: [], feel: null, note: '', act: 'walk', min: 30, int: 'mid', rest: '', dur: '', sleep: '', energy: null, sore: {}, items: {}, pExtra: '', mnote: '', care: [], parts: [], gym: '', brand: '', editing: null, cont: false, live: false, time: null });
+  const newLog = (kind = 'lift') => ({ kind, ex: '', sets: [], feel: null, note: '', act: 'walk', min: 30, int: 'mid', rest: '', dur: '', sleep: '', energy: null, sore: {}, items: {}, pExtra: '', mnote: '', care: [], parts: [], gym: '', brand: '', prog: '', grip: '', pain: {}, ss: false, menu: '', editing: null, cont: false, live: false, time: null });
   const S = { days: {}, params: E.mergeParams({}), mode: 'loading', loaded: false, view: 'today', offsetH: 0, sel: null, listAll: null, cat: '', hl: null, hlName: '', q: '', open: {}, pick: { eq: '', q: '', cat: '' }, mpick: { k: 'food', at: '', q: '' }, coefEq: '', planRpe: 8, planAll: false, histDays: 21, log: newLog() };
   let ver = 0, cache = null;
   const changed = () => { ver++; render(); };
@@ -1493,7 +1960,8 @@ const Figs = (() => {
     const exList = E.exercises(S.params);
     const exm = Object.fromEntries(exList.map(e => [e.id, e]));
     const byId = Object.fromEntries(entries.map(e => [e.id, e]));
-    return (cache = { ver, day, real, sample, entries, imp, exList, exm, byId });
+    const lastBy = {}; for (const e of real) if (e.type === 'lift' && (!lastBy[e.ex] || e.t > lastBy[e.ex])) lastBy[e.ex] = e.t;
+    return (cache = { ver, day, real, sample, entries, imp, exList, exm, byId, lastBy });
   }
 
   /* ---------- 表示用テキスト ---------- */
@@ -1507,8 +1975,9 @@ const Figs = (() => {
   const mealSlot = t => { const h = new Date(t).getHours(); return h < 4 ? '夜食' : h < 10 ? '朝食' : h < 15 ? '昼食' : h < 17 ? '間食' : h < 22 ? '夕食' : '夜食'; };
   const entryTitle = (e, exm) => e.type === 'lift' ? (exm[e.ex] ? exm[e.ex].name : '（削除された種目）') : e.type === 'act' ? (E.ACTIVITY[e.act] ? E.ACTIVITY[e.act].name : '活動')
     : e.type === 'meal' ? mealSlot(e.t) : e.type === 'care' ? ((e.items || []).map(id => E.CARE[id] ? E.CARE[id].name : '').filter(Boolean).join('・') || 'ケア') : e.type === 'cond' ? '睡眠・筋肉痛など' : '記録';
+  const painTxt = e => Array.isArray(e.pain) && e.pain.length ? ` ／ 痛み ${e.pain.map(p => `${E.PAIN_NAME[p.at]}（${E.PAIN_LV[p.lv] || ''}）`).join('・')}` : '';
   function entryDetail(e, exm) {
-    if (e.type === 'lift') { const u = exm[e.ex] && exm[e.ex].unit; const pl = [gymName(e.gym), e.brand].filter(Boolean).join('・'); const inner = (e.sets || []).slice(0, -1).map(s => s.rest).filter(Boolean); const tm = [inner.length ? `休憩 ${inner.map(mmss).join('・')}` : '', e.dur ? `所要 ${Math.max(1, Math.round(e.dur / 60))}分` : ''].filter(Boolean).join('・'); return (pl ? `［${pl}］` : '') + (e.sets || []).map(s => setText(s, u)).join('、') + (tm ? ` ／ ${tm}` : '') + (e.note ? ` ／ ${e.note}` : ''); }
+    if (e.type === 'lift') { const u = exm[e.ex] && exm[e.ex].unit; const pl = [gymName(e.gym), e.brand, e.prog || e.ss ? E.STRUCT_NAME[e.ss ? 'ss' : e.prog] : '', e.grip ? E.GRIP_NAME[e.grip] : ''].filter(Boolean).join('・'); const inner = (e.sets || []).slice(0, -1).map(s => s.rest).filter(Boolean); const tm = [inner.length ? `休憩 ${inner.map(mmss).join('・')}` : '', e.dur ? `所要 ${Math.max(1, Math.round(e.dur / 60))}分` : ''].filter(Boolean).join('・'); return (pl ? `［${pl}］` : '') + (e.sets || []).map(s => setText(s, u) + (s.tags && s.tags.length ? `（${s.tags.map(k => E.TAG_NAME[k]).join('・')}）` : '')).join('、') + (tm ? ` ／ ${tm}` : '') + painTxt(e) + (e.note ? ` ／ ${e.note}` : ''); }
     if (e.type === 'act') return `${e.min}分・${(E.INTENSITY[e.int] || E.INTENSITY.mid).name}`;
     if (e.type === 'meal') { const tt = E.mealTotals(e); return [Object.entries(e.items || {}).filter(([id, n]) => E.FOOD[id] && n > 0).map(([id, n]) => `${E.FOOD[id].name}${n > 1 ? `×${n}` : ''}`).join('、'), `たんぱく質 ${Math.round(tt.p)}g・炭水化物 ${Math.round(tt.c)}g`, e.note || ''].filter(Boolean).join(' ／ '); }
     if (e.type === 'care') return e.parts && e.parts.length ? `対象 ${e.parts.map(mName).join('・')}` : '';
@@ -1518,6 +1987,7 @@ const Figs = (() => {
     if (en) p.push(`コンディション ${en.name}`);
     const so = Object.entries(e.sore || {});
     if (so.length) p.push('張り ' + so.map(([m, l]) => `${mName(m)}（${E.SORE_LEVELS[l].name}）`).join('、'));
+    const pt = painTxt(e); if (pt) p.push(pt.replace(' ／ ', ''));
     return p.join(' ・ ');
   }
   const relMuscles = r => r.impacts.filter(o => o.impact >= 3);
@@ -1554,7 +2024,7 @@ const Figs = (() => {
         for (const d of snap.docs) { const v = d.data(); if (v && Array.isArray(v.entries)) days[d.id] = { date: d.id, entries: clone(v.entries) }; }
         S.days = days; S.loaded = true;
         if (!snap.metadata.fromCache) { clearTimeout(timer); setMode('cloud'); }
-        changed();
+        changed(); afterLoad();
       }, err => { clearTimeout(timer); setMode('error', err && err.code); S.loaded = true; changed(); });
       db.doc('config/model').onSnapshot(s => {
         if (paramsTimer) return; // 自分の未送信の変更を優先
@@ -1564,7 +2034,7 @@ const Figs = (() => {
     local(note) {
       setMode('local', note);
       try { const raw = localStorage.getItem(LS_KEY); if (raw) { const o = JSON.parse(raw); S.days = o.days || {}; S.params = E.mergeParams(o.params); } } catch (e) { setMode('memory'); }
-      S.loaded = true; changed();
+      S.loaded = true; changed(); afterLoad();
     },
     saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify({ days: S.days, params: S.params })); } catch (e) { setMode('memory'); } },
     enqueue(key, fn) { const p = (this.q[key] || Promise.resolve()).catch(() => {}).then(fn); this.q[key] = p; return p; },
@@ -1609,6 +2079,65 @@ const Figs = (() => {
     changed();
     await Store.writeDay(day);
     return e;
+  }
+
+  // まとめて書き換える（描画と保存を1回ずつ）
+  async function putMany(list) {
+    if (!list.length) return;
+    const touched = new Set();
+    for (const e of list) {
+      const old = findDay(e.id); if (old) { S.days[old].entries = S.days[old].entries.filter(x => x.id !== e.id); touched.add(old); }
+      const day = dayKey(e.t); if (!S.days[day]) S.days[day] = { date: day, entries: [] };
+      S.days[day].entries.push(e); touched.add(day);
+    }
+    for (const k of touched) { if (!S.days[k].entries.length) delete S.days[k]; else S.days[k].entries.sort((a, b) => a.t - b.t); }
+    changed();
+    for (const k of touched) { try { await Store.writeDay(k); } catch (e) { return; } }
+  }
+  /* ---------- メモから読み取る（これまでの記録用。1回だけ） ---------- */
+  const BRANDS = [[/matrix/i, 'Matrix'], [/precor|プリコー/i, 'PRECOR'], [/life\s*fitness|ライフフィットネス/i, 'Life Fitness'], [/hammer|ハンマー/i, 'Hammer Strength'], [/technogym|テクノジム/i, 'Technogym'], [/cybex|サイベックス/i, 'Cybex'], [/nautilus|ノーチラス/i, 'Nautilus'], [/panatta|パナッタ/i, 'Panatta']];
+  const PAIN_KW = [[/手首/, 'wrist'], [/肩/, 'shoulder'], [/肘|ひじ/, 'elbow'], [/首/, 'neck'], [/腰/, 'lower_back'], [/膝|ひざ/, 'knee'], [/股関節/, 'hip'], [/大円筋|広背筋|背中/, 'back']];
+  function painFromText(t) {
+    const pt = String(t || '').normalize('NFKC').replace(/筋肉痛/g, '');
+    if (!/痛|いたい|イタイ|違和感|しびれ/.test(pt)) return null;
+    let rest = pt; const at = [];
+    for (const [re, k] of PAIN_KW) if (re.test(rest)) { at.push(k); rest = rest.replace(re, ''); }
+    const lv = /できない|強い|激痛/.test(pt) ? 3 : /違和感/.test(pt) && !/痛|いたい|イタイ/.test(pt) ? 1 : 2;
+    return (at.length ? at : ['other']).map(a => ({ at: a, lv }));
+  }
+  function migrateEntry(e) {
+    const o = clone(e), n = String(o.note || '').normalize('NFKC'), sets = o.sets || [];
+    const last = sets[sets.length - 1], lastOnly = /最後|ラスト/.test(n);
+    const tag = (st, k) => { if (st) st.tags = [...new Set([...(st.tags || []), k])]; };
+    if (o.type === 'lift') {
+      if (!o.prog && /5\s*[×xX*]\s*5/.test(n)) o.prog = '5x5';
+      if (o.ex === 'chest_press_mc' && /寝転|寝て|ライイング/.test(n)) o.ex = 'chest_press_lying';
+      if (!o.brand) for (const [re, b] of BRANDS) if (re.test(n)) { o.brand = b; break; }
+      if (!o.grip) { if (/素手/.test(n)) o.grip = 'bare'; else if (/サムレス|親指を?外して/.test(n)) o.grip = 'thumbless'; else if (/ストラップ|パワーグリップ/.test(n) && !lastOnly) o.grip = 'strap'; }
+      if (/握力補助|ストラップ|パワーグリップ/.test(n) && lastOnly) tag(last, 'strap');
+      else if (/ゴム|補助|アシスト/.test(n)) { if (lastOnly) tag(last, 'assist'); else sets.forEach(st => tag(st, 'assist')); }
+      if (/浅い|浅め/.test(n)) sets.forEach(st => tag(st, 'shallow'));
+      if (/本気|限界|オールアウト|全力/.test(n) && lastOnly) tag(last, 'max');
+      sets.forEach((st, i) => { const pv = sets[i - 1]; if (pv && +pv.rest > 0 && +pv.rest < 10) tag(st, 'drop'); });
+    }
+    if (!o.pain) { const pn = painFromText(o.note); if (pn) o.pain = pn; }
+    if (!o.pain) delete o.pain;
+    o.mig = 1;
+    return o;
+  }
+  let migrated = false;
+  function migrateNotes() {
+    if (migrated || !S.loaded) return; migrated = true;
+    const list = D().real.filter(e => e.type === 'lift' && !e.mig).map(migrateEntry);
+    if (list.length) putMany(list).catch(() => {});
+  }
+  // 読み込みが終わったら：メモの取り込みと、今日のおすすめ
+  let loadedOnce = false;
+  function afterLoad() {
+    migrateNotes();
+    if (loadedOnce) return; loadedOnce = true;
+    setTimeout(maybeTodayPopup, 400);
+    gcalOnLoad();
   }
 
   /* ---------- トースト・シート ---------- */
@@ -1735,6 +2264,7 @@ const Figs = (() => {
 
   const VIEWS = ['today', 'log', 'history', 'model'];
   function route() {
+    if (/access_token=/.test(location.hash)) { gcalFromHash(); if (S.gcalPending && S.loaded) { S.gcalPending = false; setTimeout(() => gSync(true), 0); } }
     const h = location.hash.slice(1);
     S.view = VIEWS.includes(h) ? h : 'today';
     for (const v of VIEWS) $('#v-' + v).hidden = v !== S.view;
@@ -1760,8 +2290,12 @@ const Figs = (() => {
     $('#sampleNote').hidden = !d.sample;
     $('#scrubChips').innerHTML = [0, 6, 12, 24, 36, 48, 72].map(h => `<button class="chip" type="button" data-off="${h}" aria-pressed="${S.offsetH === h}">${h ? `+${h}h` : 'いま'}</button>`).join('');
     const col = m => lvCol(st.pct[m]);
-    $('#mapFront').innerHTML = Body.svg('front', col, S.hl || S.sel, '前面の疲労マップ');
-    $('#mapBack').innerHTML = Body.svg('back', col, S.hl || S.sel, '背面の疲労マップ');
+    const ps = d.sample ? { active: [], byEx: {} } : E.painState(d.real, T), marks = ps.active.map(a => a.at);
+    S.painNow = ps;
+    $('#mapFront').innerHTML = Body.svg('front', col, S.hl || S.sel, '前面の疲労マップ', marks);
+    $('#mapBack').innerHTML = Body.svg('back', col, S.hl || S.sel, '背面の疲労マップ', marks);
+    const pn = $('#painNote'); pn.hidden = !ps.active.length;
+    pn.innerHTML = ps.active.map(a => `<span><i class="pmk" aria-hidden="true">!</i>${esc(E.PAIN_NAME[a.at])}の痛み（${esc(E.PAIN_LV[a.lv])}）${fmtMD(a.t)}${a.ex && d.exm[a.ex] ? ` ${esc(d.exm[a.ex].name)}` : ''}</span>`).join('');
     renderDetail(st, d, T);
     const hb = $('#hlBar'); hb.hidden = !S.hl;
     if (S.hl) hb.innerHTML = `<span><b>${esc(S.hlName)}</b>：${S.hl.map(mName).map(esc).join('・')}</span><button type="button" data-hl-clear>解除</button>`;
@@ -1815,7 +2349,7 @@ const Figs = (() => {
     el.innerHTML = `<div class="cards">${rows.map(o => cardHtml(o, st, T, true)).join('')}</div>${hit.length > 8 ? `<p class="small">ほか${hit.length - 8}件</p>` : ''}`;
   }
   function cardHtml({ ex, r }, st, T, verdict) {
-    const P = S.params, parts = [];
+    const P = S.params, parts = [], lt = D().lastBy[ex.id];
     if (verdict) parts.push(`${LV[r.level].sym} ${LV[r.level].short}`);
     const rel = relMuscles(r);
     const relTxt = rel.slice(0, 3).map(o => `${mName(o.m)} ${Math.round(o.f)}%`).join('・');
@@ -1825,7 +2359,8 @@ const Figs = (() => {
       const nx = r.level === 'ok' ? 'top' : 'ok', h = E.etaHours(ex, st, P, nx === 'top' ? P.thrTop : P.thrOk);
       parts.push(h == null ? `${LV[nx].sym} 7日以上先` : `${LV[nx].sym} ${fmtWhen(T + h * H)}〜`);
     }
-    return `<button class="xcard" data-ex="${esc(ex.id)}"><b>${esc(ex.name)}</b><span class="num">${sc(r.score)}</span><span class="meter"><i style="width:${r.score}%;background:${LV[r.level].color}"></i></span>${parts.length ? `<span class="n">${esc(parts.join(' ・ '))}</span>` : ''}</button>`;
+    const pz = S.painNow, pw = pz && (pz.byEx[ex.id] || pz.active.some(a => E.usesJoint(ex, a.at)));
+    return `<button class="xcard" data-ex="${esc(ex.id)}"><b>${pw ? '<span class="pw" title="痛みの記録あり">⚠</span>' : ''}${esc(ex.name)}${lt ? `<span class="ago">${agoTxt(lt)}</span>` : ''}</b><span class="num">${sc(r.score)}</span><span class="meter"><i style="width:${r.score}%;background:${LV[r.level].color}"></i></span>${parts.length ? `<span class="n">${esc(parts.join(' ・ '))}</span>` : ''}</button>`;
   }
   // この部位を100%まで持っていくのに必要なセット数（種目別）
   function planHtml(m, st) {
@@ -1905,7 +2440,17 @@ const Figs = (() => {
   function renderGymRow() {
     const L = S.log, gs = S.params.gyms || [];
     $('#gymRow').innerHTML = (gs.length ? filtRow('店舗', 'gym', L.gym, [['', 'なし'], ...gs.map(g => [g.id, g.name])]) : '')
-      + `<button class="gymbtn" type="button" data-gym-add>＋ 店舗を登録</button>${gs.some(g => g.lat != null) ? '<button class="gymbtn" type="button" data-gym-detect style="margin-left:6px">📍 現在地で判定</button>' : ''}`;
+      + `<button class="gymbtn" type="button" data-gym-add>＋ 店舗を登録</button>${gs.some(g => g.lat != null) ? '<button class="gymbtn" type="button" data-gym-detect style="margin-left:6px">📍 現在地で判定</button>' : ''}`
+      + (() => { const c = gymCandidates(); return c.length ? `<div class="gymcand"><span class="small">メモに出てくる店舗：</span>${c.map(x => `<button class="gymbtn" type="button" data-gym-cand="${esc(x)}">＋ ${esc(x)}を登録</button>`).join('')}</div>` : ''; })();
+  }
+  const gymCore = n => String(n).replace(/エニタイム(フィットネス)?|anytime|fitness|店|[\s＠@]/gi, '');
+  function gymCandidates() {
+    const have = (S.params.gyms || []).map(g => gymCore(g.name)), out = new Set();
+    for (const e of D().real) {
+      const n = String(e.note || '').normalize('NFKC');
+      for (const m of n.matchAll(/エニタイム(?:フィットネス)?\s*([一-龥ぁ-んァ-ヶー]{2,8}?)(?:店)?(?=$|[\s、。,@\/!！]|の)|([一-龥ぁ-んァ-ヶー]{2,8}?)\s*エニタイム/g)) { const c = m[1] || m[2]; if (c && !have.includes(c)) out.add(c); }
+    }
+    return [...out].slice(0, 4);
   }
   const getPos = () => new Promise((res, rej) => { if (!navigator.geolocation) return rej(new Error('nogeo')); navigator.geolocation.getCurrentPosition(p => res({ lat: p.coords.latitude, lng: p.coords.longitude }), rej, { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 }); });
   const distM = (a, b) => { const t = x => x * Math.PI / 180, dLat = t(b.lat - a.lat), dLng = t(b.lng - a.lng); const q = Math.sin(dLat / 2) ** 2 + Math.cos(t(a.lat)) * Math.cos(t(b.lat)) * Math.sin(dLng / 2) ** 2; return 2 * 6371e3 * Math.asin(Math.sqrt(q)); };
@@ -1956,7 +2501,7 @@ const Figs = (() => {
     if (L.kind === 'lift') return !!L.ex;
     if (L.kind === 'meal') return Object.values(L.items).some(n => n > 0) || !!L.pExtra || !!L.mnote;
     if (L.kind === 'care') return L.care.length > 0;
-    if (L.kind === 'cond') return L.sleep !== '' || !!L.energy || Object.keys(L.sore).length > 0;
+    if (L.kind === 'cond') return L.sleep !== '' || !!L.energy || Object.keys(L.sore).length > 0 || Object.keys(L.pain || {}).length > 0;
     return false;
   }
   function draftSave() { try { if (logHasData(S.log)) localStorage.setItem(DKEY, JSON.stringify({ at: Date.now(), log: S.log })); else localStorage.removeItem(DKEY); } catch (e) { /* noop */ } }
@@ -1979,8 +2524,8 @@ const Figs = (() => {
   }
   function continueEntry(e) {
     const L = newLog('lift');
-    Object.assign(L, { editing: e.id, cont: true, ex: e.ex, feel: e.feel ?? null, note: e.note || '', dur: e.dur || '', time: toInput(e.t), gym: e.gym || '', brand: e.brand || '' });
-    L.sets = (e.sets || []).map(s => ({ w: s.w, r: s.r, rpe: s.rpe ?? '', rest: s.rest ?? '' }));
+    Object.assign(L, { editing: e.id, cont: true, ex: e.ex, feel: e.feel ?? null, note: e.note || '', dur: e.dur || '', time: toInput(e.t), gym: e.gym || '', brand: e.brand || '', prog: e.prog || '', grip: e.grip || '', ss: !!e.ss, menu: e.menu || '', pain: painMap(e), mig: e.mig });
+    L.sets = (e.sets || []).map(s => ({ w: s.w, r: s.r, rpe: s.rpe ?? '', rest: s.rest ?? '', ...(s.tags ? { tags: s.tags.slice() } : {}) }));
     const R = TM.rest;
     if (R && R.entry === e.id) { R.entry = null; R.ex = e.ex; tSave(); } // 走っている休憩をこの入力に戻す
     const last = L.sets[L.sets.length - 1];
@@ -2007,11 +2552,12 @@ const Figs = (() => {
     if (e && L.editing === e.id) return;
     if (!e) { if (L.cont) S.log = { ...newLog('cond'), time: L.time }; return; }
     const N = { ...newLog('cond'), editing: e.id, cont: true, time: L.time };
-    N.sleep = typeof e.sleep === 'number' ? e.sleep : ''; N.energy = e.energy || null; N.sore = { ...(e.sore || {}) };
+    N.sleep = typeof e.sleep === 'number' ? e.sleep : ''; N.energy = e.energy || null; N.sore = { ...(e.sore || {}) }; N.pain = painMap(e);
     if (!L.cont) { // 先に入力していた分は上乗せ（筋肉痛は強いほう）
       if (L.sleep !== '' && L.sleep != null) N.sleep = L.sleep;
       if (L.energy) N.energy = L.energy;
       for (const [m, v] of Object.entries(L.sore)) N.sore[m] = Math.max(N.sore[m] ?? -1, v);
+      Object.assign(N.pain, L.pain);
     }
     S.log = N;
   }
@@ -2046,8 +2592,16 @@ const Figs = (() => {
     if (!ex) return;
     const r = E.readiness(ex, E.stateAt(d.imp, logTime(), P, true), P), why = reasonOf(r);
     const last = d.real.filter(e => e.type === 'lift' && e.ex === ex.id && e.id !== S.log.editing).sort((a, b) => b.t - a.t)[0];
+    const L = S.log, pain = E.painState(d.real, logTime());
+    const pe = pain.byEx[ex.id], pj = pain.active.filter(a => E.usesJoint(ex, a.at) && !(pe && pe.at === a.at));
+    const warns = [pe ? `${fmtMD(pe.t)} にこの種目で${E.PAIN_NAME[pe.at]}に痛み（${E.PAIN_LV[pe.lv]}）` : '', ...pj.map(a => `${E.PAIN_NAME[a.at]}に痛みの記録（${fmtMD(a.t)}${a.ex && d.exm[a.ex] ? ' ' + d.exm[a.ex].name : ''}）。${E.PAIN_NAME[a.at]}を使う種目です`)].filter(Boolean);
+    const rec = !L.editing || L.cont ? recFor(ex.id, L.prog ? { planType: L.prog, force: true } : { planType: planTypeFor(ex.id) }) : null;
+    S.curRec = rec;
     el.innerHTML = `<div class="top2"><span>準備度</span><span class="num" style="font-size:26px;font-weight:800">${sc(r.score)}</span>${lvTag(r.level)}${why && r.level !== 'top' ? `<span class="small">${esc(why.text)}</span>` : ''}</div>
-      ${last ? `<div class="lastrow"><span class="small">前回 ${fmtMD(last.t)}${(() => { const pl = [gymName(last.gym), last.brand].filter(Boolean).join('・'); return pl ? `（${esc(pl)}）` : ''; })()}：${esc((last.sets || []).map(s => setText(s, ex.unit)).join('、'))}${S.log.gym && last.gym && S.log.gym !== last.gym ? '<span class="tagw">前回と別の店舗</span>' : ''}${S.log.brand && last.brand && S.log.brand !== last.brand ? '<span class="tagw">器具が違う</span>' : ''}</span><button class="chip" id="copyLast" type="button" data-copy="${esc(last.id)}">コピー</button></div>` : ''}`
+      <p class="small order">${esc(orderTxt(last, d))}</p>
+      ${last ? `<div class="lastrow"><span class="small">前回 ${fmtMD(last.t)}（${agoTxt(last.t)}）${(() => { const pl = [gymName(last.gym), last.brand].filter(Boolean).join('・'); return pl ? `（${esc(pl)}）` : ''; })()}：${esc((last.sets || []).map(s => setText(s, ex.unit)).join('、'))}${S.log.gym && last.gym && S.log.gym !== last.gym ? '<span class="tagw">前回と別の店舗</span>' : ''}${S.log.brand && last.brand && S.log.brand !== last.brand ? '<span class="tagw">器具が違う</span>' : ''}</span><button class="chip" id="copyLast" type="button" data-copy="${esc(last.id)}">コピー</button></div>` : ''}
+      ${warns.map(w => `<p class="painwarn">⚠ ${esc(w)}</p>`).join('')}
+      ${rec && rec.rows.length ? `<div class="rec"><div class="rh"><b>おすすめの組み方</b><span>${esc(rec.label)}</span></div><p class="rr">${esc(rec.rows.map(x => E.rowText(x, ex)).join(' → '))}</p><p class="small">${esc(rec.why.join('・'))}</p>${rec.alt ? `<p class="small recalt">${esc(rec.alt)}</p>` : ''}<button class="chip" type="button" data-rec-fill>おすすめの組み方と重量を使う</button></div>` : ''}`
   }
   function renderSets() {
     const ex = D().exm[S.log.ex], u = ex ? ex.unit : 'kg';
@@ -2060,7 +2614,8 @@ const Figs = (() => {
       <input type="number" inputmode="numeric" step="1" min="0" data-f="r" value="${esc(s.r)}" placeholder="${esc(s.ph ?? '')}" aria-label="${i + 1}セット目の${rl}">
       <select data-f="rpe" aria-label="${i + 1}セット目のRPE"><option value="">—</option>${[6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10].map(v => `<option value="${v}"${+s.rpe === v ? ' selected' : ''}>${v}</option>`).join('')}</select>
       <button class="del" type="button" data-del="${i}" aria-label="${i + 1}セット目を削除">×</button>
-      <div class="restline"><span class="small">休憩</span>${restSlot(s, i)}</div></div>`).join('');
+      <div class="restline"><span class="small">休憩</span>${restSlot(s, i)}<button class="tbtn${s.tags && s.tags.length ? ' on' : ''}" type="button" data-tag-edit="${i}" aria-expanded="${S.tagEdit === i}" aria-label="${i + 1}セット目のタグ">${s.tags && s.tags.length ? esc(s.tags.map(k => E.TAG_NAME[k]).join('・')) : '＋タグ'}</button></div>
+      ${S.tagEdit === i ? `<div class="tagrow" role="group" aria-label="${i + 1}セット目のタグ">${E.SET_TAGS.map(([k, n]) => `<button class="chip" type="button" data-tag="${k}" data-ti="${i}" aria-pressed="${!!(s.tags && s.tags.includes(k))}">${n}</button>`).join('')}</div>` : ''}</div>`).join('');
     const ri = $('#setRows .rin'); if (ri) ri.focus();
   }
   function restSlot(s, i) {
@@ -2089,7 +2644,7 @@ const Figs = (() => {
     renderExSelect(); renderExInfo(); renderSets();
     press('#feelChips .chip', 'feel', L.feel);
     $('#liftNote').value = L.note;
-    renderGymRow();
+    renderGymRow(); renderLiftOpts(); renderPlanCard();
     $('#brand').value = L.brand;
     $('#brandList').innerHTML = [...new Set(D().real.filter(e => e.brand).map(e => e.brand))].map(b => `<option value="${esc(b)}">`).join('');
     renderSess(); renderProg();
@@ -2098,8 +2653,32 @@ const Figs = (() => {
     press('#intChips .chip', 'int', L.int);
     $('#condSleep').value = L.sleep; press('#sleepChips .chip', 'sleep', L.sleep);
     press('#energyChips .chip', 'energy', L.energy);
-    renderSore();
+    renderSore(); renderPainChips('#condPainChips', true);
     renderMeal(); renderCare();
+  }
+  /* ---------- 組み方・握り方・痛み ---------- */
+  const painMap = e => Object.fromEntries((Array.isArray(e.pain) ? e.pain : []).filter(p => p && E.PAIN_NAME[p.at]).map(p => [p.at, +p.lv || 0]));
+  const painList = (m, withZero) => Object.entries(m || {}).filter(([at, lv]) => E.PAIN_NAME[at] && (lv > 0 || (withZero && lv === 0))).map(([at, lv]) => ({ at, lv }));
+  const PAIN_SHORT = ['治った', '軽い', '中', '強い'];
+  function renderPainChips(sel, cond) {
+    const m = S.log.pain || {};
+    $(sel).innerHTML = E.PAIN_AT.map(([k, n]) => { const lv = m[k]; return `<button class="chip pain${lv != null ? ' pl' + lv : ''}" type="button" data-pain="${k}" aria-pressed="${lv != null}">${esc(n)}${lv != null ? `：${PAIN_SHORT[lv]}` : ''}</button>`; }).join('') + (cond ? '' : '');
+  }
+  const PROG_OPTS = [['', '指定なし'], ['5x5', '5×5'], ['top', 'トップ＋バックオフ'], ['straight', 'ストレート'], ['ss', 'スーパーセット']];
+  const gripUsed = ex => !!ex && ex.unit !== 'sec' && ((ex.c.forearms || 0) >= .3 || ex.cat === '背中');
+  function renderLiftOpts() {
+    const L = S.log, ex = D().exm[L.ex];
+    const cur = L.ss ? 'ss' : L.prog || '';
+    $('#progChips').innerHTML = PROG_OPTS.map(([k, n]) => `<button class="chip" type="button" data-prog="${k}" aria-pressed="${cur === k}">${n}</button>`).join('');
+    $('#gripField').hidden = !gripUsed(ex);
+    $('#gripChips').innerHTML = E.GRIPS.map(([k, n]) => `<button class="chip" type="button" data-grip="${k}" aria-pressed="${(L.grip || '') === k}">${n}</button>`).join('');
+    renderPainChips('#painChips', false);
+    renderProgPanel();
+  }
+  function cyclePain(k, cond) {
+    const m = S.log.pain = S.log.pain || {}, v = m[k];
+    const nx = v == null ? 1 : v === 3 ? (cond ? 0 : null) : v === 0 ? null : v + 1;
+    if (nx == null) delete m[k]; else m[k] = nx;
   }
   /* ---------- 食事 ---------- */
   function dayMeals(day) { return D().real.filter(e => e.type === 'meal' && dayKey(e.t) === day && e.id !== S.log.editing); }
@@ -2337,7 +2916,7 @@ const Figs = (() => {
   }
   function pickExercise(id, fresh) {
     if (S.log.cont) { if (id === S.log.ex) return; detachCont(); S.log = newLog('lift'); }
-    else if (fresh) S.log.sets = [];
+    else if (fresh) { Object.assign(S.log, { sets: [], prog: '', ss: false, base: null, preSets: null }); }
     const c = id && contCandidate(id);
     if (c) { continueEntry(c); renderLogStatic(); toast('さっきの記録の続きから入力します'); return; }
     const L = S.log;
@@ -2358,12 +2937,18 @@ const Figs = (() => {
       const ex = D().exm[L.ex];
       if (!ex) return toast('種目を選んでください');
       const sets = [], keep = [];
-      L.sets.forEach((s, i) => { const o = { w: numOr(s.w, 0), r: numOr(s.r, 0), rpe: s.rpe === '' || s.rpe == null ? null : +s.rpe }; const rs = numOr(s.rest, 0); if (rs > 0) o.rest = Math.round(E.clamp(rs, 1, 3600)); if (o.r > 0) { keep[i] = sets.length; sets.push(o); } });
+      L.sets.forEach((s, i) => { const o = { w: numOr(s.w, 0), r: numOr(s.r, 0), rpe: s.rpe === '' || s.rpe == null ? null : +s.rpe }; const rs = numOr(s.rest, 0); if (rs > 0) o.rest = Math.round(E.clamp(rs, 1, 3600)); let tg = s.tags; const pv = L.sets[i - 1]; if (tg == null && pv && numOr(pv.rest, 0) > 0 && numOr(pv.rest, 0) < 10) tg = ['drop']; if (tg && tg.length) o.tags = tg.slice(); if (o.r > 0) { keep[i] = sets.length; sets.push(o); } });
       if (!sets.length) return toast(`${ex.unit === 'sec' ? '秒数' : '回数'}を入力してください`);
+      if (ex.unit === 'kg' && L.sets.some(s => numOr(s.r, 0) > 0 && !(numOr(s.w, 0) > 0))) return toast('重量が空のセットがあります。重量を入れてください');
       e = { id: L.editing || uid(), type: 'lift', t, ex: ex.id, sets, feel: L.feel };
       if (L.note.trim()) e.note = L.note.trim().slice(0, 500);
       if (L.gym) e.gym = L.gym;
       if (L.brand.trim()) e.brand = L.brand.trim().slice(0, 40);
+      if (L.ss) e.ss = true; else if (L.prog) e.prog = L.prog;
+      if (L.grip) e.grip = L.grip;
+      if (L.menu) e.menu = L.menu;
+      const pn = painList(L.pain, false); if (pn.length) e.pain = pn;
+      if (L.mig || !L.editing) e.mig = 1;
       let dur = L.editing ? +L.dur || 0 : 0;
       if ((!L.editing || L.cont) && sessOn() && nearNow(t)) { const now = Date.now(), d = (now - Math.max(TM.block || TM.start, TM.start)) / 1000; if (d >= 10) dur += d; TM.block = now; TM.last = now; }
       if (dur >= 10) e.dur = Math.round(Math.min(dur, 4 * 3600));
@@ -2387,11 +2972,12 @@ const Figs = (() => {
       if (e.items.some(id => E.CARE[id].part) && parts.length) e.parts = parts;
     } else {
       const sleep = numOr(L.sleep, null);
-      if (sleep == null && !L.energy && !Object.keys(L.sore).length) return toast('睡眠・コンディション・筋肉痛のどれかを入力してください');
+      if (sleep == null && !L.energy && !Object.keys(L.sore).length && !Object.keys(L.pain).length) return toast('睡眠・コンディション・筋肉痛・痛みのどれかを入力してください');
       e = { id: L.editing || uid(), type: 'cond', t };
       if (sleep != null) e.sleep = E.clamp(sleep, 0, 24);
       if (L.energy) e.energy = L.energy;
       if (Object.keys(L.sore).length) e.sore = { ...L.sore };
+      const pn = painList(L.pain, true); if (pn.length) e.pain = pn;
     }
     const wasEditing = !!L.editing && !L.cont, kind = L.kind;
     S.log = newLog(kind);
@@ -2402,7 +2988,8 @@ const Figs = (() => {
     if (!wasEditing) { $('#logTime').value = toInput(Date.now()); condLoad(); }
     try { await p; } catch (err) { return; }
     if (wasEditing) { location.hash = '#history'; toast('更新しました'); }
-    else { if (kind === 'cond') condLoad(); renderLogStatic(); toast('保存しました', '今日を見る', () => { location.hash = '#today'; }); }
+    else { if (kind === 'cond') condLoad(); renderLogStatic(); if (!(kind === 'lift' && overdoCheck(e))) toast('保存しました', '今日を見る', () => { location.hash = '#today'; }); }
+    if (kind === 'lift' || kind === 'cond') gcalAuto();
   }
   function startEdit(id) {
     const e = D().byId[id];
@@ -2410,15 +2997,380 @@ const Figs = (() => {
     const L = newLog(e.type);
     L.editing = e.id;
     L.time = toInput(e.t);
-    if (e.type === 'lift') { L.gym = e.gym || ''; L.brand = e.brand || ''; L.ex = e.ex; L.sets = (e.sets || []).map(s => ({ w: s.w, r: s.r, rpe: s.rpe ?? '', rest: s.rest ?? '' })); L.feel = e.feel ?? null; L.note = e.note || ''; L.dur = e.dur || ''; L.live = Date.now() - e.t < CONT_H * 36e5; }
+    if (e.type === 'lift') { L.gym = e.gym || ''; L.brand = e.brand || ''; L.ex = e.ex; L.sets = (e.sets || []).map(s => ({ w: s.w, r: s.r, rpe: s.rpe ?? '', rest: s.rest ?? '', ...(s.tags ? { tags: s.tags.slice() } : {}) })); L.feel = e.feel ?? null; L.note = e.note || ''; L.dur = e.dur || ''; L.live = Date.now() - e.t < CONT_H * 36e5; L.prog = e.prog || ''; L.grip = e.grip || ''; L.ss = !!e.ss; L.menu = e.menu || ''; L.pain = painMap(e); L.mig = e.mig; }
     else if (e.type === 'act') { L.act = e.act; L.min = e.min; L.int = e.int || 'mid'; }
     else if (e.type === 'meal') { L.items = { ...(e.items || {}) }; L.pExtra = e.pExtra ?? ''; L.mnote = e.note || ''; }
     else if (e.type === 'care') { L.care = [...(e.items || [])]; L.parts = [...(e.parts || [])]; }
-    else { L.sleep = typeof e.sleep === 'number' ? e.sleep : ''; L.energy = e.energy || null; L.sore = { ...(e.sore || {}) }; }
+    else { L.sleep = typeof e.sleep === 'number' ? e.sleep : ''; L.energy = e.energy || null; L.sore = { ...(e.sore || {}) }; L.pain = painMap(e); }
     S.log = L;
     $('#logTime').value = toInput(e.t);
     location.hash = '#log';
     if (S.view === 'log') renderLogStatic();
+  }
+
+  /* ---------- おすすめの組み方・今日のメニュー ---------- */
+  // その日の最初の筋トレの前の状態（2種目目以降も、始める前の状態で判定する）
+  function preState(T) {
+    const d = D(), day = dayKey(T);
+    const first = d.real.filter(e => e.type === 'lift' && dayKey(e.t) === day && e.id !== S.log.editing).reduce((m, e) => Math.min(m, e.t), Infinity);
+    return E.stateAt(d.imp, Math.min(T, first), S.params, true);
+  }
+  const sleepShortAt = T => { const c = D().real.filter(e => e.type === 'cond' && dayKey(e.t) === dayKey(T) && typeof e.sleep === 'number').sort((a, b) => b.t - a.t)[0]; return !!c && c.sleep < 5; };
+  function recFor(id, o = {}) {
+    const d = D(), P = S.params, ex = d.exm[id]; if (!ex || ex.unit === 'sec') return null;
+    const T = o.T || logTime(), day0 = E.dayStartOf(T);
+    const hist = d.real.filter(e => e.type === 'lift' && e.ex === id && e.t < day0).sort((a, b) => a.t - b.t);
+    const prog = E.progressX(hist, ex, P);
+    if (!prog.pts.length) return null;
+    const st = o.st || preState(T), rd = E.readiness(ex, st, P);
+    // メニューの判定（準備度 planMin 以上なら実施）と合わせる：その範囲の Poor は「重量−10%」扱い
+    const level = rd.level === 'ng' && rd.score >= P.planMin ? 'low' : rd.level;
+    return E.recommendSets({ ex, prog, hist, level, sleepShort: sleepShortAt(T), pain: E.painState(d.real, T), planType: o.planType || '', force: !!o.force, params: P });
+  }
+  function fillFromRec(rec, force) {
+    const L = S.log;
+    const blank = !L.sets.length || L.sets.every(s => s.r === '' || s.r == null);
+    if (!rec || !rec.rows.length || (!blank && !force)) return false;
+    if (!L.preSets) L.preSets = clone(L.sets); // 組み方を解除したときに戻す
+    L.sets = rec.rows.flatMap(r => Array.from({ length: r.n }, (_, i) => ({ w: r.w, r: '', rpe: '', rest: '', ph: r.r, ...(i === r.n - 1 && r.last === 'max' ? { tags: ['max'] } : i === r.n - 1 && r.last === 'drop' ? { tags: ['drop'] } : {}) })));
+    if (['5x5', 'top', 'straight'].includes(rec.struct)) { L.prog = rec.struct; L.ss = false; }
+    return true;
+  }
+  /* ---------- 組み方のセット（重量は自分で入れる） ----------
+     5×5・ストレート＝1か所に入れた重量を全セットに。トップ＋バックオフ＝トップを入れると、バックオフはその○%で自動 */
+  const STRUCTS = ['5x5', 'top', 'straight'];
+  const isoReps = ex => { const r = recFor(ex.id, { planType: 'straight', force: true }); return r && r.rows[0] ? r.rows[0].r : 8; };
+  // その組み方で前回使った重量（5×5・ストレート＝いちばん多い重量、トップ＝最大）
+  function lastWeightFor(ex, k) {
+    const e = D().real.filter(x => x.type === 'lift' && x.ex === ex.id && x.id !== S.log.editing && E.dayStartOf(x.t) < E.dayStartOf(logTime())).sort((a, b) => b.t - a.t).find(x => E.structureOf(x, ex) === k) ||
+      D().real.filter(x => x.type === 'lift' && x.ex === ex.id && x.id !== S.log.editing && E.dayStartOf(x.t) < E.dayStartOf(logTime())).sort((a, b) => b.t - a.t)[0];
+    if (!e) return null;
+    const ws = (e.sets || []).filter(s => +s.r > 0).map(s => +s.w || 0);
+    if (!ws.length) return null;
+    if (k === 'top') return Math.max(...ws);
+    const cnt = {}; for (const w of ws) cnt[w] = (cnt[w] || 0) + 1;
+    return +Object.entries(cnt).sort((a, b) => b[1] - a[1] || b[0] - a[0])[0][0];
+  }
+  // 組み方のセットを作る（重量は L.base.w から。o: {r, n, drop} で回数・セット数を指定）
+  function buildStruct(k, keepReps, o = {}) {
+    const L = S.log, ex = D().exm[L.ex]; if (!ex || !STRUCTS.includes(k)) return;
+    const B = L.base || (L.base = { w: '', pct: S.params.backoff, n: null });
+    const old = L.sets, comp = E.isCompound(ex);
+    let rows;
+    if (k === '5x5') rows = Array.from({ length: 5 }, (_, i) => ({ ph: 5, tags: i === 4 ? ['max'] : null }));
+    else if (k === 'top') { const n = B.n || ((ex.sys || 0) >= 1.4 ? 2 : 3); rows = [{ ph: 3 }].concat(Array.from({ length: n }, () => ({ ph: 5 }))); }
+    else { const n = o.n || B.n || 3, r = o.r || (comp ? 8 : isoReps(ex)); rows = Array.from({ length: n }, (_, i) => ({ ph: r, tags: o.drop && i === n - 1 ? ['drop'] : null })); }
+    if (!L.preSets) L.preSets = clone(old);
+    L.sets = rows.map((x, i) => ({ w: '', r: keepReps && old[i] ? old[i].r : '', rpe: keepReps && old[i] ? old[i].rpe : '', rest: keepReps && old[i] ? old[i].rest : '', ph: x.ph, ...(x.tags ? { tags: x.tags } : {}) }));
+    L.prog = k; L.ss = false;
+    applyBase();
+  }
+  function applyBase() {
+    const L = S.log, ex = D().exm[L.ex], B = L.base; if (!ex || !B || !STRUCTS.includes(L.prog)) return;
+    const w = B.w === '' || B.w == null || !isFinite(+B.w) ? null : +B.w;
+    L.sets.forEach((s, i) => { s.w = w == null ? '' : L.prog === 'top' && i > 0 ? E.roundW(w * B.pct / 100, ex) : w; });
+  }
+  function renderProgPanel() {
+    const L = S.log, el = $('#progPanel'), ex = D().exm[L.ex], k = L.ss ? '' : L.prog;
+    if (!ex || !STRUCTS.includes(k)) { el.innerHTML = ''; return; }
+    if (!L.base) { const ws = L.sets.map(s => +s.w || 0).filter(w => w > 0); L.base = { w: ws.length ? (k === 'top' ? Math.max(...ws) : ws[0]) : '', pct: S.params.backoff, n: null }; }
+    const B = L.base, rec = recFor(L.ex, { planType: k, force: true }), recW = rec && rec.rows[0] ? rec.rows[0].w : null, last = lastWeightFor(ex, k);
+    const u = ex.unit === 'bw' ? 'kg（加重）' : 'kg', curN = k === 'top' ? L.sets.length - 1 : L.sets.length;
+    const lab = k === '5x5' ? '重量（5セット共通）' : k === 'top' ? 'トップ（max）の重量' : '重量（全セット共通）';
+    el.innerHTML = `<div class="ppanel">
+      <label class="pmrow"><span>${lab}</span><span class="pmin"><input type="number" inputmode="decimal" step="0.5" min="0" id="pmW" value="${esc(B.w)}" placeholder="kg"><span>${u}</span></span></label>
+      ${recW != null || last != null ? `<div class="pmhint"><span class="small">タップで入力：</span>${last != null ? `<button class="chip" type="button" data-pm-use="${last}">前回 ${last}kg</button>` : ''}${recW != null ? `<button class="chip" type="button" data-pm-use="${recW}">おすすめ ${recW}kg</button>` : ''}</div>` : ''}
+      ${k === 'top' ? `<div class="pmrow2"><span>バックオフ</span>${[90, 85, 80, 75, 70].map(p => `<button class="chip" type="button" data-pm-pct="${p}" aria-pressed="${B.pct === p}">${p}%</button>`).join('')}<b id="pmBw">${backoffTxt()}</b></div>` : ''}
+      ${k !== '5x5' ? `<div class="pmrow2"><span>${k === 'top' ? 'バックオフのセット数' : 'セット数'}</span>${[1, 2, 3, 4, 5].map(n => `<button class="chip" type="button" data-pm-n="${n}" aria-pressed="${curN === n}">${n}</button>`).join('')}</div>` : ''}
+      <p class="small">${k === '5x5' ? '5セットとも同じ重量になります。最後のセットは「限界まで」' : k === 'top' ? '1セット目がトップ、2セット目からがバックオフです' : '全セット同じ重量になります'}。個別のセットの重量は下で直せます</p></div>`;
+  }
+  const backoffTxt = () => { const L = S.log, B = L.base, ex = D().exm[L.ex]; if (!B || !ex || B.w === '' || !isFinite(+B.w)) return ''; return `→ ${E.roundW(+B.w * B.pct / 100, ex)}kg`; };
+  // おすすめをそのまま使う（組み方＋重量）
+  function useRec(rec) {
+    const L = S.log; if (!rec || !rec.rows.length) return;
+    const st = rec.struct, r0 = rec.rows[0];
+    const k = STRUCTS.includes(st) ? st : 'straight';
+    L.base = { w: r0.w, pct: S.params.backoff, n: k === 'top' ? (rec.rows[1] ? rec.rows[1].n : null) : k === 'straight' ? r0.n : null };
+    buildStruct(k, false, k === 'straight' ? { r: r0.r, n: r0.n, drop: r0.last === 'drop' } : {});
+  }
+  const TDKEY = 'recovery-today-v1';
+  const todayGet = () => { const day = dayKey(Date.now()); try { const o = JSON.parse(localStorage.getItem(TDKEY) || 'null'); return o && o.day === day ? o : { day }; } catch (e) { return { day }; } };
+  const todaySet = o => { try { localStorage.setItem(TDKEY, JSON.stringify({ ...todayGet(), ...o, day: dayKey(Date.now()) })); } catch (e) { /* noop */ } };
+  // メニュー（未編集なら初期メニュー。プルオーバーは追加した種目があればそちら）
+  function menuList() {
+    const P = S.params, ms = E.menusOf(P);
+    if (P.menus && P.menus.length) return ms;
+    const cp = (P.customExercises || []).find(x => /プルオーバー/.test(x.name));
+    return cp ? ms.map(m => ({ ...m, items: m.items.map(it => it.ex === 'db_pullover' ? { ...it, ex: cp.id } : it) })) : ms;
+  }
+  const curMenu = () => { const ts = todayGet(); return ts.choice === 'menu' ? menuList().find(m => m.id === ts.menu) || null : null; };
+  const planItemOf = id => { const m = curMenu(); if (!m) return null; for (const it of m.items) { if (it.ex === id) return { it, partner: false }; if (it.with === id) return { it, partner: true }; } return null; };
+  const planTypeFor = id => { const o = planItemOf(id); return o && !o.partner ? o.it.plan || '' : ''; };
+  // いつもの開始時刻（設定がなければ記録から推定。平日／休日）
+  function usualStart(we) {
+    const set = we ? S.params.plan.we : S.params.plan.wd; if (set) return set;
+    const first = {};
+    for (const e of D().real) if (e.type === 'lift') { const k = dayKey(e.t); if (!first[k] || e.t < first[k]) first[k] = e.t; }
+    const ms = Object.values(first).filter(t => { const w = new Date(t).getDay(); return (w === 0 || w === 6) === we; }).map(t => { const x = new Date(t); return x.getHours() * 60 + x.getMinutes(); }).sort((a, b) => a - b);
+    if (!ms.length) return we ? '10:00' : '19:30';
+    const m = Math.round(ms[Math.floor(ms.length / 2)] / 15) * 15;
+    return `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`;
+  }
+  function startAt(i) {
+    const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i);
+    const [h, m] = usualStart(d.getDay() === 0 || d.getDay() === 6).split(':').map(Number);
+    d.setHours(h, m, 0, 0);
+    return i === 0 ? Math.max(d.getTime(), Date.now()) : d.getTime();
+  }
+  function weekPlan(days = 7) {
+    const d = D(), P = S.params, ms = menuList(), ts = todayGet();
+    const todayL = d.real.filter(e => e.type === 'lift' && dayKey(e.t) === dayKey(Date.now()));
+    let doneToday = null;
+    if (todayL.length) { const tm = todayL.find(e => e.menu); doneToday = (tm && ms.find(m => m.id === tm.menu)) || E.inferMenu(todayL, ms, d.exm) || { id: '', name: '筋トレ', items: [] }; }
+    return E.planWeek(d.real, P, { startOf: startAt, days, menus: ms, doneToday, busyDays: P.plan.busy ? gcalBusyDays() : [], restToday: ts.choice === 'rest' });
+  }
+  const fmtMDw = t => { const x = new Date(t); return `${x.getMonth() + 1}/${x.getDate()}(${WD[x.getDay()]})`; };
+  const dayLabel = x => x.done ? (x.menu.id ? `メニュー${x.menu.id} 済み` : '記録あり') : x.rest ? (x.busy ? '予定あり' : '休み') : `メニュー${x.menu.id}`;
+  function menuLines(m, T, st) {
+    const d = D(), ex = id => d.exm[id];
+    const line = (id, it, tag) => { const e = ex(id); if (!e) return ''; const r = recFor(id, { T, st, planType: tag ? '' : it.plan }); return `<li><b>${esc(e.name)}</b>${tag ? `<span class="sstag">${tag}</span>` : ''}${it.grip && !tag ? `<span class="sstag">${esc(E.GRIP_NAME[it.grip])}</span>` : ''}<span class="small">${r ? (r.struct === 'swap' ? '⚠ ' : '') + esc(r.rows.length ? r.rows.map(x => E.rowText(x, e)).join(' → ') : r.label) : '前回の記録がないので、軽めから'}</span></li>`; };
+    return `<ul class="mlines">${m.items.map(it => it.with ? line(it.ex, it, 'SS') + line(it.with, it, 'SS') : line(it.ex, it, '')).join('')}</ul>${m.items.some(it => it.with) ? '<p class="small">SS＝スーパーセット。2種目を交互に、間の休憩は0〜30秒</p>' : ''}`;
+  }
+  function plannedSets(m) {
+    let n = 0;
+    for (const id of E.menuExIds(m)) { const r = recFor(id, { T: Date.now(), planType: planTypeFor(id) }); n += r && r.rows.length ? r.rows.reduce((a, x) => a + x.n, 0) : 3; }
+    return n;
+  }
+  function maybeTodayPopup() {
+    const d = D(), P = S.params;
+    if (!P.plan.popup || d.sample || !d.real.length || todayGet().shown) return;
+    if (d.real.some(e => e.type === 'lift' && dayKey(e.t) === dayKey(Date.now()))) return; // 今日はもう記録している
+    openTodaySheet();
+  }
+  function openTodaySheet(other) {
+    const w = weekPlan(), x = w[0];
+    todaySet({ shown: true });
+    let head = '';
+    const nextTrain = w.slice(1).find(y => !y.rest && !y.done);
+    if (other) {
+      const st = E.stateAt(D().imp, x.T, S.params), ld = E.lastDoneByMenu(D().real, menuList(), D().exm);
+      head = `<p class="small">メイン種目の判定と、前回やった日</p><div class="mpick">${menuList().map(m => { const ex = D().exm[m.items[0] && m.items[0].ex]; const r = ex && E.readiness(ex, st, S.params); return `<button class="mopt" type="button" data-start-menu="${esc(m.id)}"><b>メニュー${esc(m.id)}</b><span>${esc(m.name)}</span><span class="small">${ex ? `${esc(ex.name)} ${lvTag(r.level)}` : ''}・${ld[m.id] ? `前回 ${agoTxt(ld[m.id])}` : '記録なし'}</span></button>`; }).join('')}</div>`;
+    } else if (x.done) head = `<div class="tdbig">今日は記録済み<span>${x.menu.id ? `メニュー${esc(x.menu.id)}（${esc(x.menu.name)}）` : ''}</span></div><p class="small">おつかれさまでした。${nextTrain ? `次は ${fmtMDw(nextTrain.T)} メニュー${esc(nextTrain.menu.id)} の予定です` : ''}</p>`;
+    else if (x.rest) head = `<div class="tdbig rest">今日は休み</div><ul class="why">${x.why.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${nextTrain ? `<p class="small">次は ${fmtMDw(nextTrain.T)} メニュー${esc(nextTrain.menu.id)}（${esc(nextTrain.menu.name)}）の予定です</p>` : ''}
+      <div class="btnrow"><button class="btn primary" type="button" data-go-care>ケアの提案を見る</button><button class="btn" type="button" data-other-menu>それでもやる（メニューを選ぶ）</button></div>`;
+    else head = `<div class="tdbig">今日はメニュー${esc(x.menu.id)}<span>${esc(x.menu.name)}</span></div><ul class="why">${x.why.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${menuLines(x.menu, x.T, E.stateAt(D().imp, x.T, S.params))}
+      <div class="btnrow"><button class="btn primary" type="button" data-start-menu="${esc(x.menu.id)}">このメニューで始める</button><button class="btn" type="button" data-rest-today>今日は休む</button><button class="btn" type="button" data-other-menu>別のメニューにする</button></div>`;
+    const wk = `<h3>この先7日</h3><div class="wk">${w.map((y, i) => `<div class="wkd${y.rest ? ' rest' : ''}${i === 0 ? ' now' : ''}"><span>${i ? fmtMDw(y.T) : '今日'}</span><b>${esc(dayLabel(y))}</b><span class="small">${y.rest || y.done ? '' : esc(y.menu.name)}</span></div>`).join('')}</div><p class="small">疲れの回復を見込んだ予定です。記録するたびに計算し直します（開始 ${usualStart(false)}／休日 ${usualStart(true)} で計算）</p>`;
+    const g = gGet(), cal = S.params.gcalClient ? `<div class="btnrow"><button class="btn" type="button" data-gcal-sync>Googleカレンダーを更新</button></div><p class="small">${esc(gStatus())}</p>` : `<p class="small"><button class="linkbtn" type="button" data-goto-settings>Googleカレンダーに通知を出す設定</button></p>`;
+    openSheet(`<div class="hd"><h2 id="sheetTitle">${other ? 'メニューを選ぶ' : '今日のおすすめ'}</h2><button class="x" data-close aria-label="閉じる">×</button></div><p class="small">${fmtDay(Date.now())}</p>${head}${other ? '' : wk + cal}`);
+  }
+  function startMenu(id) {
+    todaySet({ choice: 'menu', menu: id, warned: {} });
+    closeSheet(); detachCont(); S.log = newLog('lift');
+    if (location.hash !== '#log') location.hash = '#log'; else renderLogStatic();
+    toast(`メニュー${id}で記録します。上のリストから種目を選んでください`);
+    gcalAuto();
+  }
+  function renderPlanCard() {
+    const el = $('#planCard'), L = S.log, m = curMenu();
+    if (!m || L.kind !== 'lift' || (L.editing && !L.cont)) { el.innerHTML = ''; return; }
+    const d = D(), today = d.real.filter(e => e.type === 'lift' && dayKey(e.t) === dayKey(Date.now()));
+    const ids = E.menuExIds(m), done = new Set(today.map(e => e.ex));
+    const sets = today.reduce((a, e) => a + (d.exm[e.ex] ? workSets(e, d.exm[e.ex]) : 0), 0), planned = plannedSets(m);
+    const mins = sessOn() ? Math.round((Date.now() - TM.start) / 6e4) : null;
+    const btn = (id, ss) => { const e = d.exm[id]; return e ? `<button class="pitem${done.has(id) ? ' done' : ''}${L.ex === id ? ' cur' : ''}" type="button" data-plan-ex="${esc(id)}"><span class="ck" aria-hidden="true">${done.has(id) ? '✓' : '○'}</span>${esc(e.name)}${ss ? '<span class="sstag">SS</span>' : ''}</button>` : ''; };
+    el.innerHTML = `<div class="card plancard"><div class="ph"><b>今日のメニュー${esc(m.id)}</b><span class="small">${esc(m.name)}</span><button class="chip" type="button" data-plan-close>閉じる</button></div>
+      <div class="pitems">${m.items.map(it => btn(it.ex, !!it.with) + (it.with ? btn(it.with, true) : '')).join('')}</div>
+      <p class="small">${ids.filter(x => done.has(x)).length}/${ids.length}種目・${sets}/${planned}セット${mins != null ? `・${mins}分経過` : ''}</p></div>`;
+  }
+  function pickPlanned(id) {
+    const o = planItemOf(id), ts = todayGet();
+    pickExercise(id, true);
+    const L = S.log; if (L.cont) return;
+    if (o) { if (o.it.grip && !o.partner && !L.grip) L.grip = o.it.grip; if (o.it.with) { L.ss = true; L.prog = ''; } L.menu = ts.menu; }
+    const blank = !L.sets.length || L.sets.every(x => x.r === '' || x.r == null);
+    if (blank) {
+      const pt = o && !o.partner ? o.it.plan || '' : '', rec = recFor(id, { planType: pt });
+      const k = STRUCTS.includes(pt) ? pt : rec && STRUCTS.includes(rec.struct) ? rec.struct : 'straight';
+      L.base = { w: '', pct: S.params.backoff, n: null };
+      const r0 = rec && rec.rows[0];
+      buildStruct(k, false, k === 'straight' && r0 ? { r: r0.r, n: r0.n, drop: r0.last === 'drop' } : {});
+      if (o && o.it.with) { L.ss = true; L.prog = ''; }
+      toast('組み方を入れました。重量を入れてください（前回・おすすめをタップでも入ります）');
+    }
+    renderLogStatic();
+  }
+  // やりすぎの注意（保存のあと）。注意を出したら true
+  function overdoCheck(e) {
+    const ts = todayGet(), m = curMenu(); if (!m) return false;
+    const d = D(), today = d.real.filter(x => x.type === 'lift' && dayKey(x.t) === dayKey(Date.now())).sort((a, b) => a.t - b.t);
+    const sets = today.reduce((a, x) => a + (d.exm[x.ex] ? workSets(x, d.exm[x.ex]) : 0), 0), planned = plannedSets(m);
+    let run = 0, mx = 0; for (const x of today) for (const s of x.sets || []) { run = +s.rpe >= 10 ? run + 1 : 0; mx = Math.max(mx, run); }
+    const W = { ...(ts.warned || {}) }; let msg = '';
+    if (sets > planned + 2 && !W.sets) { W.sets = 1; msg = `予定より多めです（${sets}/${planned}セット）。今日はここまでにすると回復が早まります`; }
+    else if (sessOn() && Date.now() - TM.start > 90 * 6e4 && !W.time) { W.time = 1; msg = '90分を超えました。残りはスーパーセットで短くまとめましょう'; }
+    else if (mx >= 3 && !W.rpe) { W.rpe = 1; msg = 'RPE 10 のセットが続いています。1〜2回残して止めると疲れがたまりにくくなります'; }
+    if (!msg) return false;
+    todaySet({ warned: W }); toast(msg); return true;
+  }
+  /* ---------- メニューの編集 ---------- */
+  function openMenuSheet(keep) {
+    if (!keep) S.menuDraft = clone(menuList());
+    const ms = S.menuDraft, d = D();
+    const exOpts = sel => `<option value="">（なし）</option>` + E.CATS.map(c => { const l = d.exList.filter(e => e.cat === c); return l.length ? `<optgroup label="${esc(c)}">${l.map(e => `<option value="${esc(e.id)}"${e.id === sel ? ' selected' : ''}>${esc(e.name)}</option>`).join('')}</optgroup>` : ''; }).join('');
+    const planOpts = sel => [['', '組み方：おまかせ'], ['5x5', '5×5'], ['top', 'トップ＋バックオフ'], ['straight', 'ストレート']].map(([k, n]) => `<option value="${k}"${(sel || '') === k ? ' selected' : ''}>${n}</option>`).join('');
+    openSheet(`<div class="hd"><h2 id="sheetTitle">メニューの編集</h2><button class="x" data-close aria-label="閉じる">×</button></div>
+      <p class="small">上から順に行います。1つ目がメイン種目で、疲れの判定と順番の決定に使います。「SS」にもう1種目を選ぶとスーパーセットになります</p>
+      ${ms.map((m, mi) => `<div class="card medit"><label class="field"><span>メニュー${esc(m.id)}の名前</span><input type="text" data-mname="${mi}" value="${esc(m.name)}" maxlength="30"></label>
+        ${m.items.map((it, ii) => `<div class="mrowe"><span class="num">${ii + 1}</span><select data-mi="${mi}" data-ii="${ii}" data-k="ex" aria-label="種目">${exOpts(it.ex)}</select><select data-mi="${mi}" data-ii="${ii}" data-k="plan" aria-label="組み方">${planOpts(it.plan)}</select><select data-mi="${mi}" data-ii="${ii}" data-k="with" aria-label="スーパーセットの相手">${exOpts(it.with).replace('（なし）', 'SS：なし')}</select><button class="del" type="button" data-mdel="${mi}.${ii}" aria-label="削除">×</button></div>`).join('')}
+        <button class="chip" type="button" data-madd="${mi}">＋ 種目</button></div>`).join('')}
+      <div class="btnrow"><button class="btn primary" type="button" id="menuSave">保存する</button><button class="btn" type="button" id="menuReset">初期メニューに戻す</button></div>`, body => {
+      body.addEventListener('change', e => {
+        const t = e.target;
+        if (t.dataset.mname != null) { ms[+t.dataset.mname].name = t.value.slice(0, 30); return; }
+        if (t.dataset.mi == null) return;
+        const it = ms[+t.dataset.mi].items[+t.dataset.ii];
+        if (t.value) it[t.dataset.k] = t.value; else delete it[t.dataset.k];
+        if (t.dataset.k === 'ex' && !t.value) ms[+t.dataset.mi].items.splice(+t.dataset.ii, 1);
+        openMenuSheet(true);
+      });
+      body.addEventListener('click', e => {
+        const a = e.target.closest('[data-madd]'), dl = e.target.closest('[data-mdel]');
+        if (a) { ms[+a.dataset.madd].items.push({ ex: 'lateral_raise' }); openMenuSheet(true); }
+        else if (dl) { const [mi, ii] = dl.dataset.mdel.split('.').map(Number); ms[mi].items.splice(ii, 1); openMenuSheet(true); }
+        else if (e.target.id === 'menuSave') { S.params.menus = ms.filter(m => m.items.length).map(m => ({ ...m, items: m.items.filter(it => it.ex) })); saveParams(); closeSheet(); toast('メニューを保存しました'); gcalAuto(); }
+        else if (e.target.id === 'menuReset') { S.params.menus = []; saveParams(); closeSheet(); toast('初期メニューに戻しました'); }
+      });
+    });
+  }
+
+  /* ---------- Googleカレンダー（専用カレンダーに7日分の予定を書き込む） ---------- */
+  const GK = 'recovery-gcal-v1';
+  const gGet = () => { try { return JSON.parse(localStorage.getItem(GK) || '{}') || {}; } catch (e) { return {}; } };
+  const gSet = o => { try { localStorage.setItem(GK, JSON.stringify({ ...gGet(), ...o })); } catch (e) { /* noop */ } };
+  const gTok = () => { const g = gGet(); return g.tok && g.exp > Date.now() + 6e4 ? g.tok : ''; };
+  const gScope = () => ['https://www.googleapis.com/auth/calendar.app.created', ...(S.params.plan.busy ? ['https://www.googleapis.com/auth/calendar.events.freebusy'] : [])].join(' ');
+  const appUrl = () => location.origin + location.pathname.replace(/index\.html$/, '');
+  const tz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Tokyo'; } catch (e) { return 'Asia/Tokyo'; } };
+  function gStatus() {
+    const g = gGet(), P = S.params;
+    if (!P.gcalClient) return 'まだ設定していません';
+    const last = g.last ? `最終更新 ${fmtMD(g.last)} ${fmtTime(g.last)}` : 'まだ更新していません';
+    return `${gTok() ? '接続中' : '未接続（更新のときに接続します）'}・${last}${P.gcalCal ? '' : '・カレンダーは初回の更新で作ります'}`;
+  }
+  function loadGis() {
+    return new Promise((res, rej) => {
+      if (window.google && google.accounts && google.accounts.oauth2) return res();
+      const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+      sc.onload = () => res(); sc.onerror = () => rej(new Error('gis')); document.head.appendChild(sc);
+    });
+  }
+  async function gConnect(redirect) {
+    const cid = S.params.gcalClient; if (!cid) { toast('先にクライアントIDを入れてください'); return null; }
+    if (redirect) {
+      const st = Math.random().toString(36).slice(2); gSet({ st });
+      location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: cid, redirect_uri: appUrl(), response_type: 'token', scope: gScope(), include_granted_scopes: 'true', state: 'rm.' + st }).toString();
+      return null;
+    }
+    try { await loadGis(); } catch (e) { toast('Googleのログイン画面を読み込めませんでした'); return null; }
+    return new Promise(res => {
+      let done = false;
+      const tc = google.accounts.oauth2.initTokenClient({
+        client_id: cid, scope: gScope(),
+        callback: r => { done = true; if (r && r.access_token) { gSet({ tok: r.access_token, exp: Date.now() + (+r.expires_in || 3600) * 1000 }); res(r.access_token); } else { toast('接続できませんでした'); res(null); } },
+        error_callback: () => { if (!done) { done = true; toast('接続できませんでした。設定の「ページ移動で接続」を試してください'); res(null); } },
+      });
+      tc.requestAccessToken({ prompt: '' });
+    });
+  }
+  // ページ移動で接続して戻ってきたとき（#access_token=…）
+  function gcalFromHash() {
+    if (!/access_token=/.test(location.hash)) return;
+    const q = new URLSearchParams(location.hash.slice(1)), st = q.get('state') || '';
+    if (st && st === 'rm.' + (gGet().st || '')) { gSet({ tok: q.get('access_token'), exp: Date.now() + (+q.get('expires_in') || 3600) * 1000, st: '' }); S.gcalPending = true; }
+    history.replaceState(null, '', location.pathname + location.search + '#today');
+  }
+  async function gApi(method, path, body) {
+    const tok = gTok(); if (!tok) throw new Error('notoken');
+    const r = await fetch('https://www.googleapis.com/calendar/v3/' + path, { method, headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    if (r.status === 401) { gSet({ tok: '', exp: 0 }); throw new Error('auth'); }
+    if (r.status === 404 || r.status === 410) return null;
+    if (!r.ok) throw new Error('http' + r.status);
+    return r.status === 204 ? {} : r.json();
+  }
+  async function gFetchBusy() {
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const r = await gApi('POST', 'freeBusy', { timeMin: t0.toISOString(), timeMax: new Date(t0.getTime() + 8 * 864e5).toISOString(), timeZone: tz(), items: [{ id: 'primary' }] });
+    const busy = ((r && r.calendars && r.calendars.primary && r.calendars.primary.busy) || []).map(b => [Date.parse(b.start), Date.parse(b.end)]);
+    const days = [];
+    for (let i = 0; i < 7; i++) { const T = startAt(i), a = T - 30 * 6e4, b = T + 120 * 6e4; if (busy.some(([s, e]) => s < b && e > a)) days.push(E.dayStartOf(T)); }
+    gSet({ busyDays: days, busyAt: Date.now() });
+  }
+  const gcalBusyDays = () => { const g = gGet(); return g.busyAt && Date.now() - g.busyAt < 12 * 36e5 ? g.busyDays || [] : []; };
+  function gEvent(x) {
+    const d = D(), P = S.params, st = E.stateAt(d.imp, x.T, P);
+    const title = x.done ? `✓ ${x.menu.id ? `メニュー${x.menu.id}` : '筋トレ'} 済み` : x.rest ? (x.busy ? '予定あり（トレーニングは休み）' : '休み（リカバリー）') : `メニュー${x.menu.id}：${x.menu.name}`;
+    const lines = [];
+    if (!x.done && x.why) lines.push(...x.why.map(t => '・' + t));
+    if (!x.rest && !x.done) for (const id of E.menuExIds(x.menu)) { const ex = d.exm[id]; if (!ex) continue; const it = x.menu.items.find(i => i.ex === id); const r = recFor(id, { T: x.T, st, planType: it ? it.plan : '' }); lines.push(`${ex.name}：${r && r.rows.length ? r.rows.map(y => E.rowText(y, ex)).join(' → ') : '軽めから'}`); }
+    lines.push('', `リカバリーマップで計算（${fmtMD(Date.now())} ${fmtTime(Date.now())} 更新）`);
+    return { summary: title, description: lines.join('\n'), start: { dateTime: new Date(x.T).toISOString(), timeZone: tz() }, end: { dateTime: new Date(x.T + 90 * 6e4).toISOString(), timeZone: tz() }, transparency: 'transparent', status: 'confirmed', ...(x.rest ? { colorId: '8' } : {}), reminders: { useDefault: false, overrides: P.plan.remind > 0 && !x.done ? [{ method: 'popup', minutes: P.plan.remind }] : [] } };
+  }
+  let gBusy = false;
+  async function gSync(interactive) {
+    if (gBusy || !S.loaded || D().sample) return;
+    if (!S.params.gcalClient) { if (interactive) toast('モデルの画面でGoogleカレンダーを設定してください'); return; }
+    if (!gTok()) { if (!interactive) return; const t = await gConnect(false); if (!t) return; }
+    gBusy = true;
+    try {
+      let cal = S.params.gcalCal;
+      if (cal && !(await gApi('GET', `calendars/${encodeURIComponent(cal)}`))) cal = '';
+      if (!cal) { const c = await gApi('POST', 'calendars', { summary: 'トレーニング（リカバリーマップ）', timeZone: tz() }); cal = c.id; S.params.gcalCal = cal; saveParams(); }
+      if (S.params.plan.busy) { try { await gFetchBusy(); } catch (e) { /* 空き時間が読めなくても予定は書く */ } }
+      for (const x of weekPlan()) {
+        const id = 'rm' + dayKey(x.T).replace(/-/g, ''), body = gEvent(x);
+        const up = await gApi('PUT', `calendars/${encodeURIComponent(cal)}/events/${id}`, body);
+        if (!up) await gApi('POST', `calendars/${encodeURIComponent(cal)}/events`, { id, ...body });
+      }
+      gSet({ last: Date.now() });
+      if (interactive) toast('Googleカレンダーを更新しました（7日分）');
+    } catch (e) { if (interactive) toast(e.message === 'auth' ? 'Googleとの接続が切れました。もう一度「更新」を押してください' : 'カレンダーを更新できませんでした'); }
+    finally { gBusy = false; if (S.view === 'model') renderModel(); }
+  }
+  let gAutoT = null;
+  function gcalAuto() { clearTimeout(gAutoT); gAutoT = setTimeout(() => { if (gTok()) gSync(false); }, 1500); }
+  function gcalOnLoad() { if (S.gcalPending) { S.gcalPending = false; gSync(true); } else if (gTok() && dayKey(gGet().last || 0) !== dayKey(Date.now())) gSync(false); }
+
+  /* ---------- 強さの順位（FitnessVolt。CC BY 4.0） ---------- */
+  const FV = { bench: 'bench-press', squat: 'squat', deadlift: 'deadlift', sumo_deadlift: 'sumo-deadlift', front_squat: 'front-squat', incline_bench: 'incline-bench-press', ohp: 'overhead-press', push_press: 'push-press', pendlay_row: 'pendlay-row' };
+  const SL = { bench: 'bench-press', squat: 'squat', deadlift: 'deadlift' };
+  const RKEY = 'recovery-rank-v1';
+  const rankKey = (slug, e1) => { const P = S.params; return [slug, P.sex, P.bodyWeight, Math.round(e1 * 2) / 2, P.age || 0].join('|'); };
+  const rankGet = k => { try { return (JSON.parse(localStorage.getItem(RKEY) || '{}') || {})[k] || null; } catch (e) { return null; } };
+  let rankBusy = false;
+  async function rankFetch(list) {
+    if (rankBusy || S.rankErr || !S.params.sex || (navigator.onLine === false)) return;
+    const todo = list.filter(o => !rankGet(o.k)).slice(0, 6); if (!todo.length) return;
+    rankBusy = true; let got = 0;
+    for (const o of todo) {
+      try {
+        const P = S.params, q = new URLSearchParams({ lift: o.slug, sex: P.sex, bw: String(P.bodyWeight), e1rm: String(round(o.e1, 1)), unit: 'kg', ...(P.age ? { age: String(P.age) } : {}) });
+        const r = await fetch('https://fitnessvolt.com/wp-json/rpe-training/v1/public/rank?' + q.toString());
+        if (!r.ok) throw new Error('http');
+        const j = await r.json(); if (!j || !j.success) throw new Error('ng');
+        const all = (() => { try { return JSON.parse(localStorage.getItem(RKEY) || '{}') || {}; } catch (e) { return {}; } })();
+        all[o.k] = { gym: j.gym ? j.gym.percentile : null, ver: j.verified ? j.verified.percentile : null, tier: j.tier || '', t: Date.now() };
+        try { localStorage.setItem(RKEY, JSON.stringify(all)); } catch (e) { /* noop */ }
+        got++;
+      } catch (e) { S.rankErr = true; break; }
+    }
+    rankBusy = false;
+    if ((got || S.rankErr) && S.view === 'history') renderGrowth();
+  }
+  const topPct = p => `上位${Math.max(1, Math.round(100 - p))}%`;
+  function rankTxt(r) {
+    if (!r) return '';
+    return [r.gym != null ? `ジム利用者の${topPct(r.gym)}` : '', r.ver != null ? `大会選手の${topPct(r.ver)}` : ''].filter(Boolean).join('／') + (r.tier ? `（${r.tier}）` : '');
   }
 
   /* ---------- 推定1RMの推移 ---------- */
@@ -2434,9 +3386,10 @@ const Figs = (() => {
     if (S.log.kind !== 'lift' || !ex) { el.hidden = true; PG = null; return; }
     el.hidden = false;
     const sec = ex.unit === 'sec', u = sec ? '秒' : 'kg', f1 = v => sec ? String(Math.round(v)) : round(v, 1).toFixed(1);
-    const pts = E.progress(d.real, ex, P);
-    const cb = !liveLog() ? null : E.bestSet({ sets: S.log.sets.map(s => ({ w: numOr(s.w, 0), r: numOr(s.r, 0) })) }, ex, P);
-    const title = sec ? '最長記録' : ex.unit === 'bw' ? '推定1RM（体重込み）' : '推定1RM';
+    const px = E.progressX(d.real.filter(e => e.id !== S.log.editing), ex, P), pts = px.pts;
+    const cbm = !liveLog() ? null : E.liftMetric({ sets: S.log.sets.map(s => ({ w: numOr(s.w, 0), r: numOr(s.r, 0), rpe: s.rpe === '' ? null : +s.rpe, ...(s.tags ? { tags: s.tags } : {}) })) }, ex, P, sec || px.comp ? { corr: px.corr } : { band: px.C });
+    const cb = cbm ? { v: cbm.actual && cbm.actual > cbm.v ? cbm.actual : cbm.v, s: cbm.s } : null;
+    const title = sec ? '最長記録' : !px.comp ? `${px.C}回で扱える重量（換算）${ex.unit === 'bw' ? '・体重込み' : ''}` : ex.unit === 'bw' ? '推定1RM（体重込み）' : '推定1RM';
     if (!pts.length) { el.innerHTML = `<h3>${title}</h3>${cb ? `<p class="pgbig"><b class="num">${f1(cb.v)}</b>${u}<span class="small">今回</span></p>` : ''}<p class="small">記録すると推移が出ます</p>`; PG = null; return; }
     const last = pts[pts.length - 1], prev = pts[pts.length - 2], pr = pts.reduce((m, p) => p.v > m.v ? p : m, pts[0]);
     const dv = prev ? last.v - prev.v : 0;
@@ -2457,7 +3410,7 @@ const Figs = (() => {
     const W = Math.max(220, box.clientWidth || 300), Hh = 168, m = { l: 40, r: 14, t: 18, b: 24 };
     const t0 = all[0].t, t1 = all[all.length - 1].t, span = Math.max(t1 - t0, 864e5);
     const X = t => all.length === 1 ? (m.l + W - m.r) / 2 : m.l + (t - t0) / span * (W - m.l - m.r);
-    let lo = Math.min(...all.map(p => p.v)), hi = Math.max(...all.map(p => p.v));
+    let lo = Math.min(...all.map(p => Math.min(p.v, p.actual || p.v))), hi = Math.max(...all.map(p => p.v));
     const pad = Math.max((hi - lo) * .15, hi * .03, 1); lo -= pad; hi += pad;
     const step = niceStep(hi - lo); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
     const Y = v => m.t + (1 - (v - lo) / (hi - lo)) * (Hh - m.t - m.b);
@@ -2471,7 +3424,7 @@ const Figs = (() => {
       ${xt.map(p => `<text class="pg-ax" x="${Math.min(W - m.r, Math.max(m.l, X(p.t)))}" y="${Hh - 6}" text-anchor="${p === all[0] && all.length > 1 ? 'start' : p === all[all.length - 1] && all.length > 1 ? 'end' : 'middle'}">${p.cur ? '今回' : fmtMD(p.t)}</text>`).join('')}
       ${now ? `<path class="pg-now" d="M${X(lp.t)},${Y(lp.v)}L${X(now.t)},${Y(now.v)}"/>` : ''}
       <path class="pg-line" d="${line}"/>
-      ${pts.map(p => `<circle class="pg-pt" cx="${X(p.t)}" cy="${Y(p.v)}" r="4"/>`).join('')}
+      ${pts.map(p => (p.actual && Math.abs(p.actual - p.v) < .05 ? '' : `<circle class="pg-pt${p.rough ? ' rough' : ''}" cx="${X(p.t)}" cy="${Y(p.v)}" r="4"/>`) + (p.actual ? `<path class="pg-act" d="M${X(p.t)},${Y(p.actual) - 6}l6,6l-6,6l-6,-6z"/>` : '')).join('')}
       ${pts.length > 1 ? `<text class="pg-lab" x="${X(pr.t)}" y="${Y(pr.v) - 9}" text-anchor="${X(pr.t) > W - 40 ? 'end' : X(pr.t) < m.l + 30 ? 'start' : 'middle'}">${f1(pr.v)}</text>` : ''}
       ${now ? `<circle class="pg-cur" cx="${X(now.t)}" cy="${Y(now.v)}" r="5"/>` : ''}
       <line class="pg-x" id="pgX" y1="${m.t}" y2="${Hh - m.b}" visibility="hidden"/>
@@ -2487,13 +3440,183 @@ const Figs = (() => {
       xl.setAttribute('x1', px); xl.setAttribute('x2', px); xl.setAttribute('visibility', 'visible');
       hc.setAttribute('cx', px); hc.setAttribute('cy', py); hc.setAttribute('visibility', 'visible');
       tip.hidden = false;
-      tip.innerHTML = `<b>${best.cur ? '今回（入力中）' : fmtMD(best.t)}</b><span class="num">${f1(best.v)}${u}</span><span>${esc(setText(best.s, unit))}</span>`;
+      tip.innerHTML = `<b>${best.cur ? '今回（入力中）' : fmtMD(best.t)}</b><span class="num">${f1(best.v)}${u}</span><span>${esc(setText(best.s, unit))}</span>${best.actual ? `<span>◆実際に挙げた1RM ${f1(best.actual)}${u}</span>` : ''}`;
       const tw = tip.offsetWidth; tip.style.left = Math.min(W - tw, Math.max(0, px - tw / 2)) + 'px'; tip.style.top = Math.max(0, py - tip.offsetHeight - 12) + 'px';
     };
     const hide = () => { tip.hidden = true; xl.setAttribute('visibility', 'hidden'); hc.setAttribute('visibility', 'hidden'); };
     hit.addEventListener('pointermove', show); hit.addEventListener('pointerdown', show); hit.addEventListener('pointerleave', hide);
   }
   new ResizeObserver(() => { if (PG && S.view === 'log') drawProg(); }).observe($('#prog'));
+
+  /* ---------- 前回から何日・何種目目 ---------- */
+  const agoTxt = t => { const a = new Date(dayKey(Date.now())).getTime(), b = new Date(dayKey(t)).getTime(), n = Math.round((a - b) / 864e5); return n <= 0 ? '今日' : n === 1 ? '昨日' : `${n}日前`; };
+  // その日の筋トレを順番に並べる（同じ時刻は保存した順）
+  function dayLifts(day, d) {
+    const arr = ((S.days[day] || {}).entries || []).map((e, i) => ({ e, i })).filter(o => o.e.type === 'lift' && d.exm[o.e.ex]);
+    return arr.sort((a, b) => a.e.t - b.e.t || a.i - b.i).map(o => o.e);
+  }
+  function orderTxt(last, d) {
+    const L = S.log, out = [];
+    if (last) {
+      const arr = dayLifts(dayKey(last.t), d), i = arr.findIndex(e => e.id === last.id);
+      if (i >= 0) out.push(`前回 ${i + 1}種目目${i ? `（前：${d.exm[arr[i - 1].ex].name}）` : ''}`);
+    }
+    const t = logTime(), arr = dayLifts(dayKey(t), d);
+    let i = L.editing ? arr.findIndex(e => e.id === L.editing) : -1;
+    if (i < 0) { i = arr.filter(e => e.t <= t).length; }
+    out.push(`今日 ${i + 1}種目目${i ? `（前：${d.exm[arr[i - 1].ex].name}）` : ''}`);
+    return out.join(' → ');
+  }
+
+  /* ---------- 記録の伸び（推定1RM）・気づき ---------- */
+  const UPC = '#4fc1c6', DNC = '#f0846a';
+  function growthRows(d) {
+    const P = S.params, by = {};
+    for (const e of d.real) if (e.type === 'lift' && d.exm[e.ex]) (by[e.ex] = by[e.ex] || []).push(e);
+    return Object.keys(by).map(id => {
+      const ex = d.exm[id], pr = E.progressX(by[id], ex, P), pts = pr.pts;
+      if (!pts.length) return null;
+      const first = pts[0], last = pts[pts.length - 1], prev = pts[pts.length - 2];
+      return { ex, pr, pts, first, last, prev, list: by[id], n: pts.length, tr: E.trendOf(pts), chg: pts.length > 1 && first.v > 0 ? (last.v / first.v - 1) * 100 : null, recent: prev && prev.v > 0 ? (last.v / prev.v - 1) * 100 : null };
+    }).filter(Boolean);
+  }
+  const unitOf = r => r.ex.unit === 'sec' ? '秒' : r.pr.comp ? 'kg' : `kg（${r.pr.C}回換算）`;
+  const pctTxt = v => `${v > 0 ? '+' : v < 0 ? '−' : '±'}${round(Math.abs(v), 1).toFixed(1)}%`;
+  function divBar(v, mx) {
+    const w = Math.min(50, Math.abs(v) / mx * 50);
+    return `<span class="dbar"><span class="mid"></span>${Math.abs(v) < .05 ? '' : `<i style="${v > 0 ? 'left:50%' : `left:${50 - w}%`};width:${w}%;background:${v > 0 ? UPC : DNC}"></i>`}</span>`;
+  }
+  function renderGrowth() {
+    const d = D(), el = $('#growCard'), P = S.params;
+    if (!S.loaded || d.sample) { el.hidden = true; return; }
+    el.hidden = false;
+    const rows = growthRows(d), cmp = rows.filter(r => r.n > 1 && r.chg != null), f = S.grow || (S.grow = { cat: '', sort: 'cat', open: '' });
+    const fil = r => !f.cat || r.ex.cat === f.cat;
+    const mx = Math.max(5, ...cmp.map(r => Math.abs(r.chg)));
+    // 部位ごとの平均
+    const cats = E.CATS.map(c => { const xs = cmp.filter(r => r.ex.cat === c); return { c, n: xs.length, v: xs.length ? xs.reduce((a, r) => a + r.chg, 0) / xs.length : null }; }).filter(o => o.n);
+    const all = cmp.length ? cmp.reduce((a, r) => a + r.chg, 0) / cmp.length : null;
+    const up = cmp.filter(r => r.chg >= 1).length, dn = cmp.filter(r => r.chg <= -1).length;
+    const CO = Object.fromEntries(E.CATS.map((c, i) => [c, i]));
+    let list = cmp.filter(fil);
+    list = f.sort === 'chg' ? list.sort((a, b) => b.chg - a.chg) : list.sort((a, b) => CO[a.ex.cat] - CO[b.ex.cat] || b.chg - a.chg);
+    const one = rows.filter(r => r.n === 1 && fil(r));
+    const TRN = { up: '伸びている', flat: '横ばい', down: '下がり気味', keep: '', new: '' };
+    const row = r => `<button class="grow" type="button" data-grow="${esc(r.ex.id)}" aria-expanded="${f.open === r.ex.id}"><span class="gn">${esc(r.ex.name)}${r.pts.some(p => p.actual) ? '<span class="actmk" title="実際の1RMあり">◆</span>' : ''}<span class="small">${r.n}回・${round(r.first.v, 1)}→${round(r.last.v, 1)}${unitOf(r)}・最終 ${agoTxt(r.last.t)}${TRN[r.tr.k] ? `・${TRN[r.tr.k]}` : ''}</span></span>${divBar(r.chg, mx)}<span class="gv">${pctTxt(r.chg)}</span></button>${f.open === r.ex.id ? `<div class="gchart">${miniChart(r)}${growExtra(r)}</div>` : ''}`;
+    let body = '';
+    if (f.sort === 'cat') { let cur = ''; for (const r of list) { if (r.ex.cat !== cur) { cur = r.ex.cat; body += `<div class="ggrp">${esc(cur)}</div>`; } body += row(r); } }
+    else body = list.map(row).join('');
+    // 気づき：しばらくやっていない部位、痛み・違和感のメモ
+    const lastCat = E.CATS.map(c => { const e = d.real.filter(x => x.type === 'lift' && d.exm[x.ex] && d.exm[x.ex].cat === c).sort((a, b) => b.t - a.t)[0]; return { c, e }; });
+    const gap = lastCat.filter(o => o.e && Date.now() - o.e.t >= 3 * 864e5).sort((a, b) => a.e.t - b.e.t).slice(0, 3);
+    const ps = E.painState(d.real, Date.now()), pain = ps.active.sort((a, b) => b.t - a.t);
+    const grip = d.real.filter(e => e.type === 'lift' && d.exm[e.ex] && Date.now() - e.t < 42 * 864e5 && (/握力/.test(e.note || '') || (e.sets || []).some(s => E.hasTag(s, 'strap')))).sort((a, b) => b.t - a.t);
+    const gripEx = [...new Set(grip.map(e => d.exm[e.ex].name))];
+    const rk = rankRows(rows);
+    el.innerHTML = `<h2>記録の伸び</h2>${rk}
+      ${cmp.length ? `<div class="wstats"><span><b>${pctTxt(all)}</b>全体（${cmp.length}種目の平均）</span><span><b>${up}</b>伸びた</span><span><b>${cmp.length - up - dn}</b>横ばい</span><span><b>${dn}</b>下がった</span></div>
+      <div class="gcats">${cats.map(o => `<div class="grow static"><span class="gn">${esc(o.c)}<span class="small">${o.n}種目</span></span>${divBar(o.v, mx)}<span class="gv">${pctTxt(o.v)}</span></div>`).join('')}</div>` : '<p class="small">同じ種目を2回以上記録すると、伸びが出ます</p>'}
+      ${filtRow('部位', 'gcat', f.cat, [['', 'すべて'], ...E.CATS.map(c => [c, c])])}
+      ${filtRow('並び', 'gsort', f.sort, [['cat', '部位順'], ['chg', '伸びた順']])}
+      <div class="glist">${body || '<p class="small">この部位で2回以上記録した種目はまだありません</p>'}</div>
+      ${one.length ? `<details class="small" style="margin-top:8px"><summary>1回だけの種目 ${one.length}（次回から比較）</summary>${esc(one.map(r => r.ex.name).join('、'))}</details>` : ''}
+      <p class="small">複合種目は推定1RM（10回以内のセットを、実際にできた回数で換算。RPEは使いません）、単関節種目は「いつもの回数」で扱える重量で比べています。補助あり・浅いのセットは除外。◆は実際に挙げた1RM（その日いちばん重いセットが1回）。種目をタップすると推移が出ます</p>
+      ${gap.length || pain.length || grip.length >= 2 ? '<h3 style="margin-top:14px">気づき</h3>' : ''}<ul class="notice">
+      ${gap.map(o => `<li>${esc(o.c)}：最後は${agoTxt(o.e.t)}（${esc(d.exm[o.e.ex].name)}）</li>`).join('')}
+      ${pain.map(a => `<li class="warnli">${esc(E.PAIN_NAME[a.at])}に痛み（${esc(E.PAIN_LV[a.lv])}）${fmtMD(a.t)}${a.ex && d.exm[a.ex] ? ` ${esc(d.exm[a.ex].name)}` : ''}。治ったら体調の記録で「治った」にしてください</li>`).join('')}
+      ${grip.length >= 2 ? `<li>握力が先に限界になった記録が${grip.length}回（${esc(gripEx.join('・'))}）。重いセットはストラップを使い、握力の種目は脚の日の最後に入れると効率的です</li>` : ''}
+      </ul>`;
+  }
+  // 小さな折れ線（推定1RM）
+  function miniChart(r) {
+    const pts = r.pts, W = 300, Hh = 120, m = { l: 36, r: 12, t: 14, b: 20 };
+    const t0 = pts[0].t, t1 = pts[pts.length - 1].t, span = Math.max(t1 - t0, 864e5);
+    const X = t => m.l + (t - t0) / span * (W - m.l - m.r);
+    let lo = Math.min(...pts.map(p => Math.min(p.v, p.actual || p.v))), hi = Math.max(...pts.map(p => p.v));
+    const pad = Math.max((hi - lo) * .2, hi * .03, 1); lo -= pad; hi += pad;
+    const Y = v => m.t + (1 - (v - lo) / (hi - lo)) * (Hh - m.t - m.b);
+    const u = r.ex.unit === 'sec' ? '秒' : 'kg';
+    return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(r.ex.name)}の推定1RMの推移">
+      ${[lo, hi].map(v => `<line class="pg-grid" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="pg-ax" x="${m.l - 5}" y="${Y(v) + 4}" text-anchor="end">${Math.round(v)}</text>`).join('')}
+      <path class="pg-line" d="${pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join('')}"/>
+      ${pts.map(p => `<g><title>${fmtMD(p.t)} ${round(p.v, 1)}${u}（${setText(p.s, r.ex.unit)}）${p.actual ? `・実際に挙げた1RM ${round(p.actual, 1)}${u}` : ''}</title>${p.actual && Math.abs(p.actual - p.v) < .05 ? '' : `<circle class="pg-pt${p.rough ? ' rough' : ''}" cx="${X(p.t)}" cy="${Y(p.v)}" r="4.5"/>`}${p.actual ? `<path class="pg-act" d="M${X(p.t)},${Y(p.actual) - 6.5}l6.5,6.5l-6.5,6.5l-6.5,-6.5z"/>` : ''}<text class="pg-lab" x="${X(p.t)}" y="${Y(p.v) - 8}" text-anchor="middle">${round(p.v, 1)}</text><text class="pg-ax" x="${X(p.t)}" y="${Hh - 4}" text-anchor="middle">${fmtMD(p.t)}</text></g>`).join('')}
+    </svg><table class="vh"><caption>${esc(r.ex.name)}</caption>${pts.map(p => `<tr><td>${fmtMD(p.t)}</td><td>${round(p.v, 1)}${u}</td><td>${esc(setText(p.s, r.ex.unit))}</td></tr>`).join('')}</table>`;
+  }
+
+  // 展開したときの追加情報：回数ごとの自己ベスト・補正・順位
+  function growExtra(r) {
+    const P = S.params, prs = E.repPRs(r.list, r.ex, P), u = r.ex.unit === 'bw' ? '（加重）' : '';
+    const fv = FV[r.ex.id], e1 = r.pr.comp ? E.currentE1(r.pr, r.ex, P) : 0, rk = fv && e1 > 0 && P.sex ? rankGet(rankKey(fv, e1)) : null;
+    return `${r.pr.corr && Math.abs(r.pr.corr - 1) >= .005 ? `<p class="small">実際の1RMとの比較から、6〜10回のセットからの推定を${r.pr.corr < 1 ? `${round((1 - r.pr.corr) * 100, 1)}%下げて` : `${round((r.pr.corr - 1) * 100, 1)}%上げて`}補正しています</p>` : ''}
+      ${prs.length ? `<table class="prt"><caption class="small">回数ごとの自己ベスト${u}</caption><tr>${prs.map(o => `<th>${o.n}回</th>`).join('')}</tr><tr>${prs.map(o => `<td class="num">${round(o.w, 1)}</td>`).join('')}</tr></table>` : ''}
+      ${fv && e1 > 0 ? `<p class="small">${rk ? `いまの推定1RM ${round(e1, 1)}kg：${esc(rankTxt(rk))}` : P.sex ? '順位を取得中…' : ''}${SL[r.ex.id] ? `　<a href="https://strengthlevel.com/strength-standards/${SL[r.ex.id]}/kg" target="_blank" rel="noopener" data-sl-copy="${round(e1, 1)}">Strength Levelで見る</a>` : ''}</p>` : ''}`;
+  }
+  // 強さの順位（対応しているバーベル種目）
+  function rankRows(rows) {
+    const P = S.params, list = rows.filter(r => FV[r.ex.id] && r.pr.comp).map(r => ({ r, slug: FV[r.ex.id], e1: E.currentE1(r.pr, r.ex, P) })).filter(o => o.e1 > 0);
+    if (!list.length) return '';
+    list.forEach(o => { o.k = rankKey(o.slug, o.e1); });
+    if (!P.sex) return `<div class="rank"><h3>強さの順位</h3><p class="small">性別を選ぶと、同じ体重（${P.bodyWeight}kg）の人の中での順位が出ます</p><div class="chips"><button class="chip" type="button" data-sex="male">男性</button><button class="chip" type="button" data-sex="female">女性</button></div></div>`;
+    setTimeout(() => rankFetch(list), 0);
+    return `<div class="rank"><h3>強さの順位<span class="small">体重${P.bodyWeight}kg・${P.sex === 'male' ? '男性' : '女性'}${P.age ? `・${P.age}歳` : ''}</span></h3>
+      ${list.map(o => { const rk = rankGet(o.k); return `<div class="rkrow"><span class="gn">${esc(o.r.ex.name)}<span class="small">推定1RM ${round(o.e1, 1)}kg</span></span><span class="rkv">${rk ? esc(rankTxt(rk)) : S.rankErr ? '<span class="small">取得できませんでした</span>' : '<span class="small">取得中…</span>'}</span>${SL[o.r.ex.id] ? `<a class="small" href="https://strengthlevel.com/strength-standards/${SL[o.r.ex.id]}/kg" target="_blank" rel="noopener" data-sl-copy="${round(o.e1, 1)}">Strength Level</a>` : '<span></span>'}</div>`; }).join('')}
+      <p class="small">ジム利用者＝自己申告の記録、大会選手＝パワーリフティング大会の公式記録との比較です。推定1RM・体重・性別${P.age ? '・年齢' : ''}だけを送って取得しています。<a href="https://fitnessvolt.com/strength-standards/strength-data/" target="_blank" rel="noopener">Powered by FitnessVolt</a>（CC BY 4.0）</p></div>`;
+  }
+
+  /* ---------- AIに判定してもらう（いまの状態を文章にしてコピー） ---------- */
+  function setsCompact(e, ex) {
+    const groups = [];
+    for (const s of e.sets || []) { if (!(+s.r > 0)) continue; const w = ex.unit === 'kg' ? `${s.w}kg` : ex.unit === 'bw' ? (+s.w ? `自重+${s.w}kg` : '自重') : `${s.w ? s.w + 'kg・' : ''}`; const g = groups[groups.length - 1]; if (g && g.w === w) g.r.push(s.r + (ex.unit === 'sec' ? '秒' : '')); else groups.push({ w, r: [s.r + (ex.unit === 'sec' ? '秒' : '')] }); }
+    const rpe = (e.sets || []).map(s => +s.rpe).filter(v => v > 0);
+    return groups.map(g => `${g.w}×${g.r.join(',')}`).join('、') + (rpe.length ? `（RPE ${Math.min(...rpe)}${Math.max(...rpe) !== Math.min(...rpe) ? '〜' + Math.max(...rpe) : ''}）` : '');
+  }
+  function aiText(q) {
+    const d = D(), P = S.params, T = Date.now(), st = E.stateAt(d.imp, T, P);
+    const ms = E.MUSCLES.map(m => ({ m, p: st.pct[m.id] })).sort((a, b) => b.p - a.p);
+    const tired = ms.filter(o => o.p >= 5).map(o => `${o.m.name} ${Math.round(o.p)}%`);
+    const conds = d.real.filter(e => e.type === 'cond' && T - e.t < 7 * 864e5).sort((a, b) => b.t - a.t);
+    const condLine = e => { const xs = []; if (typeof e.sleep === 'number') xs.push(`睡眠${e.sleep}時間`); const en = E.ENERGY_LEVELS.find(x => x.v === e.energy); if (en) xs.push(`コンディション${en.name}`); const so = Object.entries(e.sore || {}).filter(([, v]) => v > 0).map(([m, v]) => `${mName(m)}${E.SORE_LEVELS[v].name}`); if (so.length) xs.push(`筋肉痛：${so.join('・')}`); return `- ${fmtDay(e.t)} ${xs.join('、')}`; };
+    const lifts = d.real.filter(e => e.type === 'lift' && d.exm[e.ex] && T - e.t < 14 * 864e5);
+    const days = [...new Set(lifts.map(e => dayKey(e.t)))].sort().reverse();
+    const sess = days.map(k => { const arr = dayLifts(k, d); const g = [...new Set(arr.map(e => gymName(e.gym)).filter(Boolean))]; return `### ${fmtDay(arr[0].t)}${g.length ? ' ' + g.join('・') : ''}（${[...new Set(arr.map(e => d.exm[e.ex].cat))].join('・')}）\n` + arr.map((e, i) => `${i + 1}. ${d.exm[e.ex].name}${e.brand ? `［${e.brand}］` : ''}［${E.STRUCT_NAME[E.structureOf(e, d.exm[e.ex])]}］：${setsCompact(e, d.exm[e.ex])}${(e.sets || []).some(s => s.tags && s.tags.length) ? `（タグ：${(e.sets || []).map((s, j) => s.tags && s.tags.length ? `${j + 1}セット目 ${s.tags.map(x => E.TAG_NAME[x]).join('・')}` : '').filter(Boolean).join('、')}）` : ''}${e.note ? `　メモ：${e.note.replace(/\n/g, ' / ')}` : ''}`).join('\n'); });
+    const gr = growthRows(d).filter(r => r.n > 1).map(r => `- ${r.ex.name}：${r.pts.map(p => `${fmtMD(p.t)} ${round(p.v, 1)}`).join(' → ')}${r.ex.unit === 'sec' ? '秒' : 'kg'}（${pctTxt(r.chg)}）`);
+    const lastCat = E.CATS.map(c => { const e = d.real.filter(x => x.type === 'lift' && d.exm[x.ex] && d.exm[x.ex].cat === c).sort((a, b) => b.t - a.t)[0]; return `${c} ${e ? agoTxt(e.t) : '記録なし'}`; });
+    const rd = d.exList.map(ex => ({ ex, r: E.readiness(ex, st, P) }));
+    const bb = rd.filter(o => o.ex.eq === 'bb' || o.ex.cat === '脚・お尻').sort((a, b) => b.r.score - a.r.score);
+    const lvl = l => rd.filter(o => o.r.level === l && (o.ex.eq === 'bb' || o.ex.eq === 'db')).sort((a, b) => b.r.score - a.r.score).slice(0, 8).map(o => o.ex.name).join('、') || 'なし';
+    const n = dayNutrition(dayKey(T), false);
+    return [
+      'あなたは筋トレのコーチです。以下は私の記録アプリ（リカバリーマップ）が出した、いまの体の状態です。これをもとに、今日（これから）のトレーニングについて判定と提案をしてください。',
+      '- 疲労は簡易モデルによる推定で、実際の体感とずれることがあります。睡眠・筋肉痛・メモも合わせて判断してください。',
+      '- 痛みや違和感のメモがある部位・種目は無理に勧めず、代わりの方法や注意点を示してください。',
+      '',
+      `## 基本情報\n${fmtDay(T)} ${fmtTime(T)} 時点／体重 ${P.bodyWeight}kg`,
+      `## 全身の疲労（推定）\n${Math.round(st.sysPct)}%`,
+      `## 部位ごとの疲労（推定。0%＝回復、100%＝限界）\n${tired.length ? tired.join('、') : 'すべて5%未満'}${tired.length && tired.length < ms.length ? '（ほかは5%未満）' : ''}`,
+      `## 部位ごとの最後のトレーニング\n${lastCat.join('、')}`,
+      `## 続いている痛み・違和感\n${(() => { const ps = E.painState(d.real, T).active; return ps.length ? ps.map(a => `- ${E.PAIN_NAME[a.at]}（${E.PAIN_LV[a.lv]}）${fmtDay(a.t)}${a.ex && d.exm[a.ex] ? ` ${d.exm[a.ex].name}で` : ''}`).join('\n') : 'なし'; })()}`,
+      `## 直近7日の体調\n${conds.length ? conds.map(condLine).join('\n') : '記録なし'}`,
+      `## 今日の食事\n${n.saved.length ? `${Math.round(n.tot.kcal)}kcal・たんぱく質${Math.round(n.tot.p)}g（${n.score}点）` : '記録なし'}`,
+      `## 直近14日のトレーニング（種目の番号は実施した順）\n${sess.join('\n') || '記録なし'}`,
+      `## 推定1RMの推移（2回以上の種目）\n${gr.join('\n') || 'まだありません'}`,
+      `## アプリの判定（バーベル・ダンベル種目）\n- Excellent（記録更新を狙える）：${lvl('top')}\n- Good（いつもの重量でOK）：${lvl('ok')}\n- Fair（重量かセットを減らす）：${lvl('low')}\n- Poor（今日は休ませる）：${lvl('ng')}`,
+      `## 相談したいこと\n${(q || '').trim() || '今日トレーニングするなら、どの部位・種目がよいですか。候補ごとに「いける／控えめに／休む」の判定と理由、重量・回数・セット数の目安を教えてください。'}`,
+    ].join('\n');
+  }
+  function openAiSheet() {
+    openSheet(`<div class="hd"><h2 id="sheetTitle">AIに判定してもらう</h2><button class="x" data-close aria-label="閉じる">×</button></div>
+      <label class="field"><span>相談したいこと（空欄なら「今日のおすすめ」を聞きます）</span><textarea id="aiQ" rows="2" placeholder="例：今日は胸をやりたい。ベンチは何kgで何セット？">${esc(S.aiQ || '')}</textarea></label>
+      <label class="field"><span>AIに渡す内容</span><textarea id="aiOut" rows="10" readonly>${esc(aiText(S.aiQ))}</textarea></label>
+      <div class="btnrow"><button class="btn primary" type="button" id="aiCopy">コピー</button><a class="btn" id="aiOpen" href="https://claude.ai/new" target="_blank" rel="noopener">Claudeを開く</a></div>
+      <p class="small">コピーしてClaudeに貼り付けると、いまの状態をふまえて判定してもらえます</p>`, body => {
+      $('#aiQ', body).addEventListener('input', e => { S.aiQ = e.target.value; $('#aiOut', body).value = aiText(S.aiQ); });
+      $('#aiCopy', body).onclick = async () => {
+        const t = $('#aiOut', body).value;
+        try { await navigator.clipboard.writeText(t); toast('コピーしました。Claudeに貼り付けてください'); }
+        catch (e) { const ta = $('#aiOut', body); ta.removeAttribute('readonly'); ta.select(); document.execCommand('copy'); ta.setAttribute('readonly', ''); toast('コピーしました'); }
+      };
+    });
+  }
 
   /* ---------- 履歴 ---------- */
   // 直近7日：部位ごとのセット数（ウォームアップを除く）、日ごとの店舗・部位・時間、部位ごとの前回
@@ -2530,7 +3653,7 @@ const Figs = (() => {
       ${keys.length ? `<div class="wdays">${keys.map(k => { const o = days[k]; return `<div class="wday"><span>${fmtDay(o.t)}</span><span>${esc([...o.cats].join('・'))}<span class="small">${esc([...o.gyms].join('・') || '店舗なし')}・${o.ex}種目・${o.sets}セット</span></span><span class="num">${o.dur ? Math.round(o.dur / 60) + '分' : ''}</span></div>`; }).join('')}</div>` : '<p class="small">この7日間の筋トレ記録はありません</p>'}`;
   }
   function renderHistory() {
-    renderWeek();
+    renderWeek(); renderGrowth();
     const d = D(), list = d.entries;
     $('#histSub').textContent = !S.loaded ? '読み込み中…' : d.sample ? 'サンプルデータです。記録を保存すると置き換わります。' : `全${list.length}件`;
     const days = {};
@@ -2613,6 +3736,43 @@ const Figs = (() => {
       <div class="btnrow" style="align-items:center"><button class="btn" id="addEx" type="button">＋ 種目を追加</button>
         <label class="inline">器具<select id="coefEq">${[['', 'すべて'], ...E.EQUIP].map(([k, n]) => `<option value="${k}"${S.coefEq === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>
       <div class="card scroll" style="padding:10px" id="coefTable">${coefTableHtml()}</div>
+
+      <h2>今日のおすすめ・通知</h2>
+      <div class="card">
+        <label class="inline"><input type="checkbox" id="plPopup"${P.plan.popup ? ' checked' : ''}> アプリを開いたときに「今日のおすすめ」を出す</label>
+        <div class="grid2"><label class="field"><span>平日のいつもの開始時刻</span><input type="time" id="plWd" value="${esc(P.plan.wd)}"><span class="small" style="font-weight:400">空欄なら記録から推定（いま ${usualStart(false)}）</span></label>
+        <label class="field"><span>休日のいつもの開始時刻</span><input type="time" id="plWe" value="${esc(P.plan.we)}"><span class="small" style="font-weight:400">空欄なら記録から推定（いま ${usualStart(true)}）</span></label></div>
+        <div class="grid2"><label class="field"><span>休みにする全身の疲れ（%）</span><input type="number" id="plRest" min="20" max="80" step="5" value="${P.restSys}"></label>
+        <label class="field"><span>メニューを見送るメイン種目の準備度</span><input type="number" id="plMin" min="30" max="85" step="5" value="${P.planMin}"></label></div>
+        <h3>メニュー</h3>
+        <ul class="small mlist">${menuList().map(m => `<li><b>${esc(m.id)}</b> ${esc(m.name)}：${esc(m.items.map(it => [it.ex, it.with].filter(Boolean).map(id => (d.exm[id] || {}).name || '（削除された種目）').join('⇄')).join('、'))}</li>`).join('')}</ul>
+        <div class="btnrow"><button class="btn" id="menuEdit" type="button">メニューを編集</button><button class="btn" id="todayOpen" type="button">今日のおすすめを見る</button></div>
+      </div>
+
+      <h2>Googleカレンダーに通知を出す</h2>
+      <div class="card">
+        <p class="small">専用のカレンダー「トレーニング（リカバリーマップ）」を作り、今日から7日分の「休み」「メニュー」を書き込みます。Googleカレンダーの通知でお知らせします。ほかの予定には触りません。記録を保存したときと、アプリを開いたときに書き直します（接続は1時間ほどで切れるので、そのときは「更新」を押してください）。</p>
+        <label class="field"><span>OAuthクライアントID</span><input type="text" id="gcalClient" value="${esc(P.gcalClient)}" placeholder="xxxx.apps.googleusercontent.com" autocomplete="off" spellcheck="false"></label>
+        <div class="grid2"><label class="field"><span>通知（開始の何分前）</span><select id="plRemind">${[0, 30, 60, 90, 120, 180].map(v => `<option value="${v}"${P.plan.remind === v ? ' selected' : ''}>${v ? `${v}分前` : '通知しない'}</option>`).join('')}</select></label>
+        <label class="inline" style="align-self:end"><input type="checkbox" id="plBusy"${P.plan.busy ? ' checked' : ''}> 予定が入っている日は休みにする（空き時間だけを読み取ります）</label></div>
+        <div class="btnrow"><button class="btn primary" id="gcalSync" type="button">接続して更新</button><button class="btn" id="gcalRedirect" type="button">ページ移動で接続</button><button class="btn" id="gcalOff" type="button">接続を解除</button></div>
+        <p class="small" id="gcalStat">${esc(gStatus())}</p>
+        <p class="small">「接続して更新」でGoogleの画面が開かない・戻ってこないときは「ページ移動で接続」を使ってください。</p>
+        <details><summary>クライアントIDの作り方（最初の1回だけ・無料）</summary><ol class="small steps">
+          <li>パソコンで <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud コンソール</a> を開き、新しいプロジェクトを作る（名前は例：recovery-map）</li>
+          <li>「APIとサービス」→「ライブラリ」で「Google Calendar API」を検索して「有効にする」</li>
+          <li>「OAuth 同意画面」（Google Auth Platform）でアプリ名とメールアドレスを入れ、対象は「外部」。「対象」の「テストユーザー」に自分のGmailを追加</li>
+          <li>「データアクセス」でスコープに <code>calendar.app.created</code>（予定のある日を休みにする場合は <code>calendar.events.freebusy</code> も）を追加</li>
+          <li>「認証情報」→「認証情報を作成」→「OAuth クライアント ID」→ 種類は「ウェブ アプリケーション」</li>
+          <li>「承認済みの JavaScript 生成元」に <code>${esc(location.origin)}</code>、「承認済みのリダイレクト URI」に <code>${esc(appUrl())}</code> を追加して作成</li>
+          <li>表示された「クライアント ID」（…apps.googleusercontent.com）をコピーして上の欄に貼り付け、「接続して更新」</li>
+          <li>「このアプリは Google で確認されていません」と出たら、自分で作ったアプリなので「続行」で進めて大丈夫です</li></ol></details>
+      </div>
+
+      <h2>強さの順位</h2>
+      <div class="card"><div class="grid2"><label class="field"><span>性別</span><select id="sexSel"><option value=""${!P.sex ? ' selected' : ''}>未設定</option><option value="male"${P.sex === 'male' ? ' selected' : ''}>男性</option><option value="female"${P.sex === 'female' ? ' selected' : ''}>女性</option></select></label>
+        <label class="field"><span>年齢（任意）</span><input type="number" id="ageIn" inputmode="numeric" min="0" max="100" value="${P.age || ''}"></label></div>
+        <p class="small">体重は「全体の設定」の体重を使います。履歴の「記録の伸び」に、同じ体重・性別の人の中での順位が出ます。</p></div>
 
       <h2>データ</h2>
       <div class="card">
@@ -2845,8 +4005,15 @@ ${JSON.stringify(recent)}
     const hx = e.target.closest('[data-hl-ex]');
     if (hx) { const ex = D().exm[hx.dataset.hlEx], r = E.readiness(ex, E.stateAt(D().imp, Date.now() + S.offsetH * H, S.params), S.params); S.hl = r.impacts.filter(o => o.f >= 1).slice(0, 3).map(o => o.m); S.hlName = ex.name; S.sel = null; closeSheet(); if (S.view !== 'today') { location.hash = '#today'; } else renderToday(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     const lg = e.target.closest('[data-log-ex]');
-    if (lg) { closeSheet(); detachCont(); S.log = newLog('lift'); location.hash = '#log'; pickExercise(lg.dataset.logEx); renderLogStatic(); }
+    if (lg) { closeSheet(); detachCont(); S.log = newLog('lift'); location.hash = '#log'; pickExercise(lg.dataset.logEx); renderLogStatic(); return; }
+    const sm = e.target.closest('[data-start-menu]'); if (sm) return startMenu(sm.dataset.startMenu);
+    if (e.target.closest('[data-rest-today]')) { todaySet({ choice: 'rest' }); closeSheet(); toast('今日は休みにしました'); gcalAuto(); return; }
+    if (e.target.closest('[data-other-menu]')) return openTodaySheet(true);
+    if (e.target.closest('[data-go-care]')) { closeSheet(); detachCont(); S.log = newLog('care'); if (location.hash !== '#log') location.hash = '#log'; else renderLogStatic(); return; }
+    if (e.target.closest('[data-gcal-sync]')) { gSync(true); return; }
+    if (e.target.closest('[data-goto-settings]')) { closeSheet(); location.hash = '#model'; setTimeout(() => { const g = $('#gcalClient'); if (g) g.scrollIntoView({ block: 'center' }); }, 100); }
   });
+  $('#todayBtn').addEventListener('click', () => openTodaySheet());
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
 
   // 記録
@@ -2872,6 +4039,11 @@ ${JSON.stringify(recent)}
     $('#logTime').value = toInput(d.getTime()); timeChanged();
   });
   $('#exInfo').addEventListener('click', e => {
+    if (e.target.closest('[data-rec-fill]')) {
+      const L = S.log, blank = !L.sets.length || L.sets.every(x => x.r === '' || x.r == null);
+      const go = () => { useRec(S.curRec); renderSets(); renderLiftOpts(); renderExInfo(); renderProg(); };
+      return blank ? go() : toast('入力済みのセットがあります', '置き換える', go);
+    }
     const b = e.target.closest('[data-copy]'); if (!b) return;
     const last = D().byId[b.dataset.copy]; if (!last) return;
     S.log.sets = (last.sets || []).map(s => ({ w: s.w, r: '', rpe: '', rest: '', ph: s.r })); renderSets(); renderProg();
@@ -2896,7 +4068,53 @@ ${JSON.stringify(recent)}
   $('#setRows').addEventListener('click', e => {
     const st = e.target.closest('[data-rest-start]'); if (st) { restStart(+st.dataset.restStart); return; }
     if (e.target.closest('[data-rest-stop]')) { restStop(); return; }
-    const ed = e.target.closest('[data-rest-edit]'); if (ed) { S.restEdit = +ed.dataset.restEdit; renderSets(); }
+    const ed = e.target.closest('[data-rest-edit]'); if (ed) { S.restEdit = +ed.dataset.restEdit; renderSets(); return; }
+    const te = e.target.closest('[data-tag-edit]'); if (te) { const i = +te.dataset.tagEdit; S.tagEdit = S.tagEdit === i ? null : i; renderSets(); return; }
+    const tg = e.target.closest('[data-tag]');
+    if (tg) { const st = S.log.sets[+tg.dataset.ti]; if (!st) return; const k = tg.dataset.tag, cur = st.tags || []; st.tags = cur.includes(k) ? cur.filter(x => x !== k) : cur.concat(k); renderSets(); renderProg(); }
+  });
+  // 組み方：押すとその組み方のセットに切り替わる（重量は自分で入れる）。もう一度押すと解除して元のセットに戻す
+  $('#progChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-prog]'); if (!b) return;
+    const k = b.dataset.prog, L = S.log, cur = L.ss ? 'ss' : L.prog || '';
+    const blank = !L.sets.length || L.sets.every(x => x.r === '' || x.r == null);
+    const redraw = () => { renderSets(); renderLiftOpts(); renderExInfo(); renderProg(); };
+    if (k === cur || !k) {
+      L.prog = ''; L.ss = false; L.base = null;
+      if (cur !== 'ss' && blank && L.preSets) { L.sets = L.preSets; L.preSets = null; } // スーパーセットの解除ではセットはそのまま
+      return redraw();
+    }
+    if (k === 'ss') { L.ss = true; L.prog = ''; L.base = null; return redraw(); }
+    const apply = () => {
+      const typed = cur ? null : L.sets.map(x => x.w).find(w => w !== '' && w != null && +w > 0); // 組み方を選ぶ前に入れていた重量は引き継ぐ
+      L.base = { w: typed != null ? typed : '', pct: S.params.backoff, n: null };
+      buildStruct(k, false); redraw();
+      const pm = $('#pmW'); if (pm && !L.base.w) pm.focus();
+    };
+    if (blank) apply(); else { toast('入力済みのセットがあります', '置き換える', apply); }
+  });
+  // 組み方の重量（1か所で入力）
+  $('#progPanel').addEventListener('input', e => {
+    if (e.target.id !== 'pmW') return;
+    const L = S.log; if (!L.base) return;
+    L.base.w = e.target.value; applyBase(); renderSets(); renderProg();
+    const bw = $('#pmBw'); if (bw) bw.textContent = backoffTxt();
+  });
+  $('#progPanel').addEventListener('click', e => {
+    const L = S.log; if (!L.base) return;
+    const u = e.target.closest('[data-pm-use]'), pc = e.target.closest('[data-pm-pct]'), n = e.target.closest('[data-pm-n]');
+    if (u) { L.base.w = u.dataset.pmUse; applyBase(); }
+    else if (pc) { L.base.pct = +pc.dataset.pmPct; S.params.backoff = L.base.pct; saveParams(); applyBase(); }
+    else if (n) { L.base.n = +n.dataset.pmN; buildStruct(L.prog, true); }
+    else return;
+    renderSets(); renderProgPanel(); renderProg();
+  });
+  $('#gripChips').addEventListener('click', e => { const b = e.target.closest('[data-grip]'); if (b) { S.log.grip = b.dataset.grip; renderLiftOpts(); } });
+  $('#painChips').addEventListener('click', e => { const b = e.target.closest('[data-pain]'); if (b) { cyclePain(b.dataset.pain, false); renderPainChips('#painChips', false); } });
+  $('#condPainChips').addEventListener('click', e => { const b = e.target.closest('[data-pain]'); if (b) { cyclePain(b.dataset.pain, true); renderPainChips('#condPainChips', true); } });
+  $('#planCard').addEventListener('click', e => {
+    const b = e.target.closest('[data-plan-ex]'); if (b) return pickPlanned(b.dataset.planEx);
+    if (e.target.closest('[data-plan-close]')) { todaySet({ choice: '' }); renderPlanCard(); }
   });
   $('#setRows').addEventListener('focusout', e => { if (e.target.classList.contains('rin')) { S.restEdit = null; setTimeout(renderSets, 0); } });
   $('#setRows').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('rin')) e.target.blur(); });
@@ -2929,13 +4147,23 @@ ${JSON.stringify(recent)}
   $('#gymRow').addEventListener('click', e => {
     const g = e.target.closest('[data-gym]'); if (g) return setGym(g.dataset.gym);
     if (e.target.closest('[data-gym-add]')) return openGymSheet();
-    if (e.target.closest('[data-gym-detect]')) detectGym(false);
+    if (e.target.closest('[data-gym-detect]')) return detectGym(false);
+    const gc = e.target.closest('[data-gym-cand]');
+    if (gc) { const g = { id: 'g' + uid(), name: `エニタイム ${gc.dataset.gymCand}` }; S.params.gyms = (S.params.gyms || []).concat(g); saveParams(); renderGymRow(); gymFromNotes(g).then(n => toast(`${g.name}を登録し、メモに店舗名がある日の記録${n}件に設定しました。ジムで「📍」から位置も登録できます`)); }
   });
   $('#brand').addEventListener('input', e => { S.log.brand = e.target.value; renderExInfo(); });
   $('#mealList').addEventListener('click', foodClick);
   $('#mealKind').addEventListener('click', e => { const b = e.target.closest('[data-mk]'); if (b) { S.mpick.k = b.dataset.mk; S.mpick.at = ''; renderMeal(); } });
   $('#mealShop').addEventListener('click', e => { const b = e.target.closest('[data-ms]'); if (b) { S.mpick.at = b.dataset.ms; renderMeal(); } });
   $('#mealList').addEventListener('click', e => { if (e.target.closest('[data-my-add]')) openMySheet(); });
+  $('#growCard').addEventListener('click', e => {
+    const sx = e.target.closest('[data-sex]'); if (sx) { S.params.sex = sx.dataset.sex; saveParams(); return; }
+    const sl = e.target.closest('[data-sl-copy]'); if (sl) { try { navigator.clipboard.writeText(sl.dataset.slCopy); toast(`推定1RM ${sl.dataset.slCopy}kg をコピーしました`); } catch (err) { /* noop */ } return; }
+    const f = S.grow, a = e.target.closest('[data-gcat]'), b = e.target.closest('[data-gsort]'), g = e.target.closest('[data-grow]');
+    if (a) f.cat = a.dataset.gcat; else if (b) f.sort = b.dataset.gsort; else if (g) f.open = f.open === g.dataset.grow ? '' : g.dataset.grow; else return;
+    renderGrowth();
+  });
+  $('#aiBtn').addEventListener('click', openAiSheet);
   $('#txRow').addEventListener('click', e => { if (e.target.closest('[data-tx-open]')) openTxSheet(false); });
   function openMySheet() {
     const my = S.params.customFoods || [];
@@ -3004,6 +4232,16 @@ ${JSON.stringify(recent)}
   mb.addEventListener('change', e => {
     const t = e.target;
     if (t.id === 'coefEq') { S.coefEq = t.value; $('#coefTable').innerHTML = coefTableHtml(); return; }
+    const pl = S.params.plan;
+    if (t.id === 'plPopup') { pl.popup = t.checked; saveParams(); return; }
+    if (t.id === 'plBusy') { pl.busy = t.checked; gSet({ tok: '', exp: 0 }); saveParams(); return; } // 読み取る範囲が変わるので接続し直す
+    if (t.id === 'plWd' || t.id === 'plWe') { pl[t.id === 'plWd' ? 'wd' : 'we'] = /^\d{2}:\d{2}$/.test(t.value) ? t.value : ''; saveParams(); return; }
+    if (t.id === 'plRemind') { pl.remind = +t.value; saveParams(); return; }
+    if (t.id === 'plRest') { S.params.restSys = E.clamp(numOr(t.value, 40), 20, 80); saveParams(); return; }
+    if (t.id === 'plMin') { S.params.planMin = E.clamp(numOr(t.value, 50), 30, 85); saveParams(); return; }
+    if (t.id === 'gcalClient') { const v = t.value.trim(); if (v !== S.params.gcalClient) { S.params.gcalClient = v; S.params.gcalCal = ''; gSet({ tok: '', exp: 0 }); saveParams(); } return; }
+    if (t.id === 'sexSel') { S.params.sex = t.value; saveParams(); return; }
+    if (t.id === 'ageIn') { S.params.age = E.clamp(Math.round(numOr(t.value, 0)), 0, 100); saveParams(); return; }
     if (t.dataset.hl) {
       const v = +t.value;
       if (Math.abs(v - 1) < 1e-9) delete S.params.hlMult[t.dataset.hl]; else S.params.hlMult[t.dataset.hl] = v;
@@ -3032,6 +4270,11 @@ ${JSON.stringify(recent)}
       aEl.href = url; aEl.download = `recovery-map-backup-${dayKey(Date.now())}.json`; document.body.appendChild(aEl); aEl.click(); aEl.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
     }
     else if (t.id === 'copyBackup') copyText(backupText(), 'バックアップをコピーしました');
+    else if (t.id === 'menuEdit') openMenuSheet();
+    else if (t.id === 'todayOpen') openTodaySheet();
+    else if (t.id === 'gcalSync') { const v = $('#gcalClient').value.trim(); if (v !== S.params.gcalClient) { S.params.gcalClient = v; S.params.gcalCal = ''; saveParams(); } gSync(true); }
+    else if (t.id === 'gcalRedirect') { const v = $('#gcalClient').value.trim(); if (v !== S.params.gcalClient) { S.params.gcalClient = v; S.params.gcalCal = ''; saveParams(); } gConnect(true); }
+    else if (t.id === 'gcalOff') { gSet({ tok: '', exp: 0 }); toast('接続を解除しました（カレンダーの予定は残ります）'); renderModel(); }
     else if (t.id === 'restoreBtn') restore($('#restoreText').value);
     else if (t.id === 'resetParams') { const prev = clone(S.params); S.params = E.mergeParams({ customExercises: prev.customExercises, gyms: prev.gyms, customFoods: prev.customFoods }); saveParams(); toast('パラメータを初期値に戻しました（追加した種目は残しています）', '元に戻す', () => { S.params = E.mergeParams(prev); saveParams(); }); }
   });
