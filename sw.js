@@ -1,10 +1,11 @@
 // オフラインでも開けるようにするための仕組み（自動生成）
-const CACHE = 'rm-f3b55ea0d1';
+const CACHE = 'rm-0489d5ced6';
+const VER = '2026.12.29-2311';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png', './icons/icon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('rm-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
-  const req = e.request; if (req.method !== 'GET') return;
+  const req = e.request; if (req.method !== 'GET' || req.cache === 'no-store') return; // no-store＝新しい版があるかの確認
   const url = new URL(req.url);
   // 画面本体：ネット優先（更新をすぐ反映）、つながらなければ保存しておいたもの
   if (req.mode === 'navigate') {

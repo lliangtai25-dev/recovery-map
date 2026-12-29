@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="リカバリー">
 <script>window.RM_PWA = true;</script>
+<script>window.RM_VER = '2026.12.29-2311';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -517,6 +518,21 @@ label.inline{display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0
 .chip.tab small{font-size:11px;color:var(--muted);white-space:nowrap}
 .chip.tab[aria-pressed=true] small{color:inherit;opacity:.75}
 .chip.add{border-style:dashed;color:var(--go)}
+.bname{display:grid;gap:3px}.verb{border:0;background:none;padding:4px 8px 4px 0;margin:-2px 0 -4px;text-align:left;font:500 11px/1 var(--ft);color:var(--muted);letter-spacing:.02em}.verb.new{color:var(--mid);font-weight:700}
+.spseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel2);border-radius:12px;padding:4px;margin-bottom:10px}
+.spseg:last-child{margin-bottom:0}
+.spseg button{min-height:40px;border:0;border-radius:9px;background:none;font-weight:700;font-size:14px;color:var(--muted)}.spseg button[aria-pressed=true]{background:var(--go);color:#05292b}
+#p-lift.split>*:not(#exTabs):not(#splitBox){display:none!important}
+#splitBox:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}
+.spc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;min-width:0}.spc.on{border-color:var(--go)}
+.spc select{width:100%;min-width:0;min-height:44px;font-weight:700;padding:0 4px;text-overflow:ellipsis}
+.spprev{margin:8px 0 0;line-height:1.45;overflow-wrap:anywhere}
+.sprow{display:grid;grid-template-columns:14px minmax(0,1fr) minmax(0,.8fr) 24px;gap:4px;align-items:center;margin-top:8px}
+.sprow input{width:100%;min-width:0;height:44px;padding:0 4px;text-align:center;font-size:17px}
+.sprow .idx{color:var(--dim);font:700 13px var(--fd)}.sprow .del{width:24px;height:44px;border:0;background:none;color:var(--dim);font-size:18px;padding:0}
+.sphd{font-size:12px;color:var(--muted);text-align:center;margin-bottom:-6px}
+.sprest{grid-column:2/-1;margin-top:-2px}.sprest .small{margin:0}.sprest .rbtn{min-height:36px}
+.spadd{width:100%;margin-top:10px}.spmeta{display:grid;gap:2px;margin:10px 0 4px;font-size:13px}.spmeta .num{font:800 20px var(--fd)}
 .autonote{align-self:center;font-size:13px;color:var(--dim)}
 .autonote.ok{color:var(--go)}
 .timeline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:6px 0 10px;font-size:15px}
@@ -546,7 +562,7 @@ label.inline{display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0
 <rect x="74" y="139" width="13" height="32" rx="6.5" fill="#4fc1c6"/>
 <rect x="93" y="139" width="13" height="32" rx="6.5" fill="#4fc1c6"/>
 </g></g></svg>
-    リカバリーマップ
+    <span class="bname">リカバリーマップ<button type="button" class="verb" id="verBtn" aria-label="バージョンを確認"></button></span>
   </div>
   <nav class="tabs" aria-label="画面の切り替え">
     <a href="#today" data-view="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M6 9.5h12M12 9.5v5.5M9 21l3-6 3 6M6 9.5l-1.5 5M18 9.5l1.5 5"/></svg>今日</a>
@@ -625,6 +641,7 @@ label.inline{display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0
 
       <div id="p-lift">
         <div class="extabs" id="exTabs" hidden></div>
+        <div id="splitBox" hidden></div>
         <div id="planCard"></div>
         <div id="gymRow" class="field"></div>
         <div class="field"><span>種目</span>
@@ -701,7 +718,7 @@ label.inline{display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0
     </div>
     <aside class="logside">
       <div class="sess" id="sess" hidden aria-live="off"></div>
-      <div id="progSlotD"><section class="card prog" id="prog" aria-label="推定1RMの推移"></section></div>
+      <div id="progSlotD"><section class="card prog" id="prog" aria-label="推定maxの推移"></section></div>
     </aside>
     </div>
   </section>
@@ -1358,22 +1375,19 @@ const Engine = (() => {
       .filter(o => Math.abs(o.pct) >= .5).sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct));
   }
 
-  // その日のベストセットの指標（推定1RMなど）
-  // 推定1RM。1回はその重量、2〜10回は Epley と Brzycki の平均、11回以上は Epley（10回で両式は一致）。15回で頭打ち
-  function e1rm(w, r) {
-    if (!(w > 0) || !(r > 0)) return 0;
-    if (r <= 1) return w;
-    r = Math.min(r, 15);
-    const ep = w * (1 + r / 30);
-    return r <= 10 ? (ep + w * 36 / (37 - r)) / 2 : ep;
-  }
-  // その記録のベストセット { v, s }。kg種目＝推定1RM、自重＝体重込みの推定1RM、秒種目＝秒数（加重で補正）
+  // その日のベストセットの指標（推定maxなど）
+  // 推定max（1RM）。FWJのRM換算表の式に統一：重量×回数÷係数＋重量。1回はその重量そのもの
+  // 係数：名前に「スクワット」「デッドリフト」が入る種目＝33.3、それ以外（プレス・サイドレイズなど）はベンチと同じ40
+  const RM_SQDL = /スクワット|デッドリフト/;
+  const rmK = ex => ex && RM_SQDL.test(ex.name || '') ? 33.3 : 40;
+  const e1rm = (w, r, ex) => !(w > 0) || !(r > 0) ? 0 : r <= 1 ? w : w * r / rmK(ex) + w;
+  // その記録のベストセット { v, s }。kg種目＝推定max、自重＝体重込みの推定max、秒種目＝秒数（加重で補正）
   function bestSet(e, ex, params) {
     let best = null;
     for (const s of e.sets || []) {
       const w = +s.w || 0, r = +s.r || 0;
       if (r <= 0) continue;
-      const v = ex.unit === 'sec' ? r * (1 + Math.max(0, w) / 40) : e1rm(ex.unit === 'bw' ? params.bodyWeight + w : w, r);
+      const v = ex.unit === 'sec' ? r * (1 + Math.max(0, w) / 40) : e1rm(ex.unit === 'bw' ? params.bodyWeight + w : w, r, ex);
       if (v > 0 && (!best || v > best.v)) best = { v, s };
     }
     return best;
@@ -1490,10 +1504,10 @@ const Engine = (() => {
   // 複合種目か（主に効く部位が2つ以上・全身係数0.45以上）。単関節は換算せず「同じ回数帯の重量」で比べる
   const MINOR = new Set(['forearms', 'abs', 'obliques', 'rotator', 'hip_flexors']);
   const isCompound = ex => ex.unit !== 'sec' && (ex.sys || 0) >= .45 && Object.entries(ex.c).filter(([m, c]) => c >= .5 && !MINOR.has(m)).length >= 2;
-  // 推定1RMは実際にできた回数だけで計算する（RPEは気分が入るので使わない）
+  // 推定maxは実際にできた回数だけで計算する（RPEは気分が入るので使わない）
   const effReps = s => +s.r || 0;
   const validSet = s => +s.r > 0 && !hasTag(s, 'assist') && !hasTag(s, 'shallow');
-  const fRep = r => e1rm(1, r); // 1回あたりの重量に対する推定1RMの倍率
+  const fRep = (r, ex) => e1rm(1, r, ex); // 1回あたりの重量に対する推定maxの倍率
   const totalW = (s, ex, params) => (ex.unit === 'bw' ? params.bodyWeight : 0) + (+s.w || 0);
   // その種目の「いつもの回数」（単関節の比較に使う）
   function usualReps(entries, ex) {
@@ -1501,46 +1515,19 @@ const Engine = (() => {
     if (!rs.length) return 10;
     rs.sort((a, b) => a - b); return clamp(Math.round(rs[Math.floor(rs.length / 2)]), 4, 15);
   }
-  // 1回の記録の指標。複合＝推定1RM（10回以内・できた回数で計算・補助/浅いは除外）、単関節＝C回で扱える重量。
-  // その日いちばん重いセットが1回なら、それを実際の1RM（actual）とする
-  function liftMetric(e, ex, params, o = {}) {
+  // 1回の記録の指標＝推定max（全種目おなじ考え方。できた回数で計算・補助/浅いは除外）。いちばん大きくなるセットを使う
+  // その日いちばん重いセットが1回なら、それを実際に挙げたmax（actual）とする。13回以上は換算表の範囲外なので rough
+  function liftMetric(e, ex, params) {
     if (ex.unit === 'sec') { const b = bestSet(e, ex, params); return b ? { v: b.v, s: b.s, kind: 'sec' } : null; }
-    let best = null, actual = null, any = null;
+    let best = null, actual = null;
     const vs = (e.sets || []).filter(validSet), top = Math.max(0, ...vs.map(s => +s.w || 0));
-    for (const s of e.sets || []) {
-      if (!validSet(s)) continue;
-      const re = effReps(s), w = totalW(s, ex, params); if (!(w > 0)) continue;
-      if (o.band) {
-        if (Math.abs(re - o.band) > 5) continue;
-        const v = e1rm(w, re) / fRep(o.band); // 自重種目は体重込み
-        if (!best || v > best.v) best = { v, s };
-        continue;
-      }
-      const raw = e1rm(w, re);
-      if (!any || raw > any.v) any = { v: raw, s };
-      if (re > 10) continue;
-      const v = raw * (re >= 6 && o.corr ? o.corr : 1);
-      if (!best || v > best.v) best = { v, s };
-      if (+s.r === 1 && (+s.w || 0) >= top && top > 0 && (!actual || raw > actual)) actual = raw; // いちばん重いセットが1回＝実際に挙げた1RM
+    for (const s of vs) {
+      const w = totalW(s, ex, params); if (!(w > 0)) continue;
+      const v = e1rm(w, effReps(s), ex);
+      if (!best || v > best.v) best = { v, s, rough: effReps(s) > 12 };
+      if (+s.r === 1 && (+s.w || 0) >= top && top > 0 && (!actual || v > actual)) actual = v;
     }
-    if (o.band) return best ? { ...best, kind: 'band', C: o.band } : null;
-    if (!best && any) best = { ...any, rough: true };
     return best ? { ...best, kind: 'e1rm', actual } : null;
-  }
-  // 実際の1RM（◆）と、その前3週間の6〜10回からの推定を比べて、自分専用の補正係数を作る
-  function personalCorr(list, ex, params) {
-    const rs = [];
-    for (const e of list) {
-      const m = liftMetric(e, ex, params); if (!m || !m.actual) continue;
-      let est = 0;
-      for (const p of list) {
-        if (p.t >= dayStartOf(e.t) || p.t < e.t - 21 * 24 * H) continue;
-        for (const s of p.sets || []) { if (!validSet(s)) continue; const re = effReps(s), w = totalW(s, ex, params); if (re >= 6 && re <= 10 && w >= m.actual * .7) est = Math.max(est, e1rm(w, re)); } // ウォームアップは除く
-      }
-      if (est > 0 && m.actual >= est * .9 && m.actual <= est * 1.1) rs.push(m.actual / est); // かけ離れた組み合わせ（限界でない1回など）は使わない
-    }
-    if (!rs.length) return null;
-    return clamp(rs.reduce((a, b) => a + b, 0) / rs.length, .9, 1.05);
   }
   // 種目の推移（日ごとの最大）。{t, v, s, id, actual, kind, C}
   // o.tired: 同じ日に連続でやった記録のID（Set）。その日の最初／連続で別々の点にする
@@ -1548,10 +1535,10 @@ const Engine = (() => {
     const list = entries.filter(e => e && e.type === 'lift' && e.ex === ex.id).sort((a, b) => a.t - b.t);
     const isT = e => !!(o.tired && o.tired.has(e.id));
     const comp = isCompound(ex) || ex.unit === 'sec';
-    const C = comp ? null : usualReps(list, ex), corr = comp && ex.unit !== 'sec' ? personalCorr(list, ex, params) : null;
+    const C = comp ? null : usualReps(list, ex);
     const by = {};
     for (const e of list) {
-      const m = liftMetric(e, ex, params, comp ? { corr } : { band: C }); if (!m) continue;
+      const m = liftMetric(e, ex, params); if (!m) continue;
       const k = dayStartOf(e.t) + (isT(e) ? 'T' : 'F');
       if (!by[k]) by[k] = { t: e.t, v: m.v, s: m.s, id: e.id, kind: m.kind, C: m.C, actual: m.actual || null, rough: !!m.rough, tired: isT(e) };
       else { const o = by[k]; if (m.v > o.v) Object.assign(o, { t: e.t, v: m.v, s: m.s, id: e.id, rough: !!m.rough }); if (m.actual && m.actual > (o.actual || 0)) o.actual = m.actual; }
@@ -1559,7 +1546,7 @@ const Engine = (() => {
     const pts = Object.values(by).sort((a, b) => a.t - b.t);
     for (const p of pts) if (p.actual && p.actual > p.v) p.v = p.actual; // 実測がいちばん確か
     const fresh = pts.filter(p => !p.tired), tired = pts.filter(p => p.tired);
-    return { pts, fresh, tired, comp, C, corr };
+    return { pts, fresh, tired, comp, C };
   }
   // 回数ごとの自己ベスト（換算なし）
   function repPRs(entries, ex, params) {
@@ -1609,8 +1596,8 @@ const Engine = (() => {
   // 重量の刻み（ダンベル2kg、そのほか2.5kg）
   const wStep = ex => ex.eq === 'db' ? 2 : 2.5;
   const roundW = (w, ex) => { const st = wStep(ex); return Math.max(0, Math.round(w / st) * st); };
-  // 推定1RM e1 から「r回・RPE rpe」の重量
-  const wFor = (e1, r, rpe, ex, params) => roundW(e1 / fRep(r + (10 - rpe)) - (ex.unit === 'bw' ? params.bodyWeight : 0), ex);
+  // 推定max e1 から「r回・RPE rpe」の重量
+  const wFor = (e1, r, rpe, ex, params) => roundW(e1 / fRep(r + (10 - rpe), ex) - (ex.unit === 'bw' ? params.bodyWeight : 0), ex);
   // 5×5の次の重量：5回×5セットをそろえたら、最後のセットが7回以上で+2刻み、5〜6回で+1刻み。届かなければ同じ、2回続けて届かなければ−10%
   function next5x5(hist, ex) {
     if (!hist.length) return null;
@@ -1627,11 +1614,10 @@ const Engine = (() => {
     if (b && !b.ok && b.W === a.W) { const w = Math.floor(a.W * .9 / st) * st; return { w, from: a.W, lastR: a.lastR, why: `${a.W}kg で2回続けて5回×5セットに届かなかったので10%下げる` }; }
     return { w: a.W, from: a.W, lastR: a.lastR, why: `前回 ${a.W}kg は5回×5セットに届かなかったので同じ重量` };
   }
-  // いまの推定1RM（直近2回の大きいほう）。単関節は「C回の重量」を推定1RMに戻す
+  // いまの推定max（直近2回の大きいほう）
   function currentE1(prog, ex, params) {
     const ps = prog.pts.slice(-2); if (!ps.length) return 0;
-    const v = Math.max(...ps.map(p => p.v));
-    return prog.comp ? v : v * fRep(prog.C);
+    return Math.max(...ps.map(p => p.v));
   }
   const fmtW = (w, ex) => ex.unit === 'bw' ? (w > 0 ? `+${w}kg` : '自重') : `${w}kg`;
   const md = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}`; };
@@ -1787,7 +1773,7 @@ const Engine = (() => {
     H, MUSCLES, MUSCLE, EXERCISES, EQUIP, EQ_NAME, CATS, ACTIVITIES, ACTIVITY, INTENSITY, SORE_LEVELS, ENERGY_LEVELS, DEFAULT_PARAMS,
     FOODS, FOOD, MENUS, ALL_FOODS, allFoods, setCustomFoods, SV_KEYS, SV_NAME, CARES, CARE, careEffect, mealTotals, addTotals, emptyTotals, nutritionTargets, mealScore, proteinTarget, dayStartOf,
     mergeParams, exercises, exerciseMap, halfLife, effort, buildImpulses, stateAt, decay, readiness, etaHours,
-    muscleEta, levelOf, e1rm, bestSet, progress, setsToFill, contributions, sessionMetric, calibration, pearson, clamp,
+    muscleEta, levelOf, e1rm, rmK, bestSet, progress, setsToFill, contributions, sessionMetric, calibration, pearson, clamp,
     SET_TAGS, TAG_NAME, hasTag, GRIPS, GRIP_NAME, PAIN_AT, PAIN_NAME, PAIN_LV, PAIN_MUSCLES, usesJoint, painState,
     isCompound, mainMuscle, effReps, liftMetric, progressX, repPRs, trendOf, STRUCT_NAME, structureOf, next5x5, currentE1, recommendSets, rowText, fmtW, wStep, roundW,
     DEFAULT_MENUS, menusOf, menuExIds, inferMenu, lastDoneByMenu, chooseDay, planWeek, topTired,
@@ -2116,6 +2102,7 @@ const Figs = (() => {
     const e = S.days[day].entries.find(x => x.id === id);
     S.days[day].entries = S.days[day].entries.filter(x => x.id !== id);
     if (!S.days[day].entries.length) delete S.days[day];
+    if (SP.on && SP.L[1 - SP.i].editing === id) { SP.L[1 - SP.i] = newLog('lift'); if (S.view === 'log') renderSplit(); }
     if (S.log.editing === id) { clearTimeout(autoT); autoT = null; S.log = newLog(S.log.kind); draftSave(); if (S.view === 'log') renderLogStatic(); }
     changed();
     await Store.writeDay(day);
@@ -2286,6 +2273,8 @@ const Figs = (() => {
       if (R.entry) {
         const e = D().byId[R.entry];
         if (e && e.sets && e.sets[R.i]) { const ne = clone(e); ne.sets[R.i].rest = sec; putEntry(ne).catch(() => {}); toast(`休憩 ${mmss(sec)} を記録しました`); }
+      } else if (SP.on && S.log.ex !== R.ex && SP.L[1 - SP.i].ex === R.ex) { // もう片方の種目の休憩
+        const j = SP.i, st = SP.L[1 - j].sets[R.i]; if (st) { st.rest = sec; spUse(1 - j); autoSave(); spUse(j); }
       } else if (S.log.ex === R.ex && liveLog() && S.log.sets[R.i]) { S.log.sets[R.i].rest = sec; queueAuto(); }
     }
     renderSets(); renderSess();
@@ -2569,7 +2558,7 @@ const Figs = (() => {
     if (L.kind === 'cond') return L.sleep !== '' || !!L.energy || Object.keys(L.sore).length > 0 || Object.keys(L.pain || {}).length > 0;
     return false;
   }
-  function draftSave() { try { if (logHasData(S.log)) localStorage.setItem(DKEY, JSON.stringify({ at: Date.now(), log: S.log })); else localStorage.removeItem(DKEY); } catch (e) { /* noop */ } }
+  function draftSave() { try { if (logHasData(S.log) || SP.on) localStorage.setItem(DKEY, JSON.stringify({ at: Date.now(), log: S.log, ...(SP.on ? { sp: { i: SP.i, o: SP.L[1 - SP.i] } } : {}) })); else localStorage.removeItem(DKEY); } catch (e) { /* noop */ } }
   let draftTimer = null;
   const queueDraft = () => { clearTimeout(draftTimer); draftTimer = setTimeout(draftSave, 250); };
   function draftLoad() {
@@ -2578,6 +2567,7 @@ const Figs = (() => {
       if (!o || !o.log || Date.now() - o.at > 24 * 36e5) return false;
       if (o.log.kind === 'lift' && o.log.cont && Date.now() - o.at > CONT_H * 36e5) return false; // 自動保存済みの入力は、時間がたったら戻さない
       S.log = { ...newLog(o.log.kind), ...o.log };
+      if (o.sp && o.sp.o && o.log.kind === 'lift' && Date.now() - o.at < CONT_H * 36e5) { SP.on = true; SP.i = o.sp.i ? 1 : 0; SP.L[SP.i] = S.log; SP.L[1 - SP.i] = { ...newLog('lift'), ...o.sp.o }; return true; }
       return logHasData(S.log);
     } catch (e) { return false; }
   }
@@ -2678,6 +2668,7 @@ const Figs = (() => {
       ${rec && rec.rows.length ? `<div class="rec"><div class="rh"><b>おすすめの組み方</b><span>${esc(rec.label)}</span></div><p class="rr">${esc(rec.rows.map(x => E.rowText(x, ex)).join(' → '))}</p><p class="small">${esc(rec.why.join('・'))}</p>${rec.alt ? `<p class="small recalt">${esc(rec.alt)}</p>` : ''}<button class="chip" type="button" data-rec-fill>おすすめの組み方と重量を使う</button></div>` : ''}`
   }
   function renderSets() {
+    if (SP.on) return renderSplit();
     const ex = D().exm[S.log.ex], u = ex ? ex.unit : 'kg';
     const eq = ex ? ex.eq : '';
     $('#wHead').textContent = u === 'bw' ? '加重kg' : eq === 'db' ? 'kg（片手）' : eq === 'bb' ? 'kg（バー込）' : eq === 'mc' || eq === 'cb' ? 'kg（目盛り）' : 'kg';
@@ -2986,6 +2977,7 @@ const Figs = (() => {
   }
   function pickExercise(id, fresh) {
     flushAuto();
+    if (SP.on && id && SP.L[1 - SP.i].ex === id) { spUse(1 - SP.i); renderLogStatic(); return; }
     // 保存済みの記録を直しているとき：セットはそのままで種目だけ変える（過去の記録を分けた種目に移す用）
     if (S.log.editing && !S.log.cont && id) { S.log.ex = id; S.log.base = null; renderLogStatic(); return; }
     if (S.log.cont) { if (id === S.log.ex) return; const g = S.log.gym; detachCont(); S.log = newLog('lift'); S.log.gym = g || ''; }
@@ -3058,12 +3050,17 @@ const Figs = (() => {
   }
   function renderTabs() {
     const el = $('#exTabs'), L = S.log, list = liveList(), d = D();
+    const seg = `<div class="spseg" role="group" aria-label="記録のしかた"><button type="button" data-sp="0" aria-pressed="${!SP.on}">1種目ずつ</button><button type="button" data-sp="1" aria-pressed="${SP.on}">2つ並べる</button></div>`;
+    if (SP.on) {
+      const ids = SP.L.map((x, j) => (j === SP.i ? S.log : x).editing), rest = (list || []).filter(e => !ids.includes(e.id));
+      el.hidden = false; el.innerHTML = `${seg}${rest.length ? `<div class="chips">${rest.map(e => `<button class="chip tab" type="button" data-tab="${e.id}">${esc(d.exm[e.ex] ? d.exm[e.ex].name : e.ex)}<small>${e.sets.length}セット</small></button>`).join('')}</div>` : ''}`; return;
+    }
     if (!list || (!list.length && !L.ex)) { el.hidden = true; el.innerHTML = ''; return; }
     const cur = L.cont ? L.editing : null;
     const chip = e => `<button class="chip tab" type="button" data-tab="${e.id}" aria-pressed="${e.id === cur}">${esc(d.exm[e.ex] ? d.exm[e.ex].name : e.ex)}<small>${e.sets.length}セット</small></button>`;
     const pend = L.ex && !L.cont && d.exm[L.ex] ? `<button class="chip tab" type="button" aria-pressed="true" data-tab-cur>${esc(d.exm[L.ex].name)}<small>これから</small></button>` : '';
     el.hidden = false;
-    el.innerHTML = `<div class="tabhd"><b>今日の種目</b><span class="small">タップで切り替え（交互にやるときもそのまま行き来できます）</span></div><div class="chips">${list.map(chip).join('')}${pend}<button class="chip add" type="button" data-tab-add>＋ 種目を追加</button></div>`;
+    el.innerHTML = `${seg}<div class="tabhd"><b>今日の種目</b><span class="small">タップで切り替え</span></div><div class="chips">${list.map(chip).join('')}${pend}<button class="chip add" type="button" data-tab-add>＋ 種目を追加</button></div>`;
   }
   // 画面の上下（保存ボタン・日時・自動保存の表示・今日の種目）だけ描き直す。入力中の欄には触らない
   function renderLogMeta() {
@@ -3079,15 +3076,88 @@ const Figs = (() => {
     const lock = L.kind === 'lift' && L.cont && !L.showTime;
     $('#timeBox').hidden = lock; $('#timeLine').hidden = !lock;
     if (lock) $('#timeLine').innerHTML = `<span>開始 ${fmtMD(logTime())} ${fmtTime(logTime())}</span><button class="linkbtn" type="button" data-time-edit>時刻を直す</button>`;
+    if (SP.on) { $('#timeBox').hidden = true; $('#timeLine').hidden = true; $('#editBtns').hidden = true; sb.hidden = !SP.L.some((x, j) => (j === SP.i ? L : x).ex); sb.textContent = '2種目とも終える'; spMetaAll(); renderTabs(); return; }
     const an = $('#autoNote'), en = L.editing && D().byId[L.editing];
     an.hidden = !auto || !L.ex;
     an.textContent = !en ? '回数を入れると自動で保存されます' : `✓ 自動保存済み（${en.sets.length}セット${L.savedAt ? ' ・' + fmtTime(L.savedAt) : ''}）`;
     an.classList.toggle('ok', !!en);
     renderTabs();
   }
+  /* ---------- 2つ並べて記録：左右それぞれが1つの種目の入力（log）を持つ。触ったほうが S.log（＝今の入力）になる ---------- */
+  const SP = { on: false, i: 0, L: [null, null] };
+  const useLog = L => { S.log = L; $('#logTime').value = L.time || toInput(Date.now()); };
+  function spUse(j) {
+    if (!SP.on || j === SP.i) return;
+    flushAuto(); SP.L[SP.i] = S.log; SP.i = j; useLog(SP.L[j]);
+    $$('#splitBox .spc').forEach((c, k) => c.classList.toggle('on', k === j));
+    renderProg();
+  }
+  function spOpen() {
+    flushAuto();
+    const list = (liveList() || []).slice().reverse();
+    if (!S.log.ex && list[0]) continueEntry(list[0]);
+    const A = S.log, en = list.find(e => e.ex !== A.ex);
+    if (en) continueEntry(en); else { S.log = newLog('lift'); S.log.gym = A.gym || ''; }
+    Object.assign(SP, { on: true, i: 0, L: [A, S.log] }); useLog(A);
+    draftSave(); renderLogStatic();
+  }
+  // 並べるのをやめる（いま触っているほうを残す。もう片方は保存済みの記録に戻る）
+  function spEnd() {
+    if (!SP.on) return;
+    flushAuto(); SP.L[SP.i] = S.log; SP.on = false;
+    const cur = S.log; S.log = SP.L[1 - SP.i]; detachCont(); useLog(cur); SP.L = [null, null];
+    $('#p-lift').classList.remove('split'); $('#splitBox').hidden = true; $('#splitBox').innerHTML = '';
+  }
+  const lackW = L => { const ex = D().exm[L.ex]; return !!ex && ex.unit === 'kg' && L.sets.some(s => numOr(s.r, 0) > 0 && !(numOr(s.w, 0) > 0)); };
+  function spPick(j, id) {
+    spUse(j);
+    if (!id) return renderSplit();
+    if (SP.L[1 - j].ex === id) { toast('もう片方で選んでいる種目です'); return renderSplit(); }
+    pickExercise(id);
+  }
+  function spOptions(cur) {
+    const d = D(), rec = Object.entries(d.lastBy).sort((a, b) => b[1] - a[1]).map(([id]) => d.exm[id]).filter(Boolean).slice(0, 15);
+    const o = e => `<option value="${esc(e.id)}">${esc(exLabel(e))}</option>`, c = d.exm[cur];
+    return `${c ? `<option value="${esc(c.id)}" selected>${esc(c.name)}</option>` : '<option value="" selected>種目を選ぶ</option>'}${rec.length ? `<optgroup label="最近やった種目">${rec.map(o).join('')}</optgroup>` : ''}${E.CATS.map(k => `<optgroup label="${esc(k)}">${d.exList.filter(e => e.cat === k).map(o).join('')}</optgroup>`).join('')}`;
+  }
+  function spMeta(L) { // max と保存の状態
+    const d = D(), ex = d.exm[L.ex]; if (!ex) return '';
+    const m = E.liftMetric({ sets: L.sets.map(s => ({ w: numOr(s.w, 0), r: numOr(s.r, 0), ...(s.tags ? { tags: s.tags } : {}) })) }, ex, S.params), en = L.cont && d.byId[L.editing];
+    return `${m && m.v > 0 && ex.unit === 'kg' ? `<span>max <b class="num">${round(m.v, 1).toFixed(1)}</b>kg</span>` : ''}<span class="autonote${en ? ' ok' : ''}">${lackW(L) ? '重量を入れると保存' : en ? `✓ 保存済み ${en.sets.length}セット` : '回数を入れると保存'}</span>`;
+  }
+  function renderSplit() {
+    const box = $('#splitBox'); SP.L[SP.i] = S.log;
+    $('#p-lift').classList.add('split'); box.hidden = false;
+    const d = D();
+    box.innerHTML = SP.L.map((L, j) => {
+      const ex = d.exm[L.ex], u = ex ? ex.unit : 'kg';
+      const last = ex && d.real.filter(e => e.type === 'lift' && e.ex === ex.id && e.id !== L.editing).sort((a, b) => b.t - a.t)[0];
+      const blank = L.sets.every(s => !(numOr(s.r, 0) > 0));
+      return `<section class="spc${j === SP.i ? ' on' : ''}" data-col="${j}" aria-label="${j ? '右' : '左'}の種目">
+        <select data-sp-ex aria-label="${j ? '右' : '左'}の種目を選ぶ">${spOptions(L.ex)}</select>
+        ${!ex ? '<p class="small">上の欄から種目を選んでください</p>' : `
+        ${last ? `<p class="small spprev">前回 ${fmtMD(last.t)}<br>${esc((last.sets || []).slice(0, 6).map(x => setText({ w: x.w, r: x.r }, u)).join('、'))}</p>${blank ? '<button class="linkbtn" type="button" data-sp-copy>前回と同じ重量にする</button>' : ''}` : ''}
+        <div class="sprow sphd" aria-hidden="true"><span></span><span>${u === 'bw' ? '加重kg' : 'kg'}</span><span>${u === 'sec' ? '秒' : '回'}</span><span></span></div>
+        ${L.sets.map((s, i) => `<div class="sprow" data-i="${i}"><span class="idx">${i + 1}</span><input type="number" inputmode="decimal" step="0.5" min="0" data-f="w" value="${esc(s.w)}" aria-label="${i + 1}セット目の重量"><input type="number" inputmode="numeric" step="1" min="0" data-f="r" value="${esc(s.r)}" placeholder="${esc(s.ph ?? '')}" aria-label="${i + 1}セット目の${u === 'sec' ? '秒数' : '回数'}"><button class="del" type="button" data-del="${i}" aria-label="${i + 1}セット目を削除">×</button><div class="sprest">${spRest(L, s, i)}</div></div>`).join('')}
+        <button class="btn spadd" type="button" data-sp-add>＋ セット</button>
+        <div class="spmeta">${spMeta(L)}</div>
+        <button class="linkbtn" type="button" data-sp-detail>メモ・RPE・組み方</button>`}</section>`;
+    }).join('');
+  }
+  function spRest(L, s, i) {
+    const R = TM.rest;
+    if (R && !R.entry && R.ex === L.ex && R.i === i) return `<button class="rbtn run${restSec() >= TM.target ? ' ready' : ''}" type="button" data-rest-stop aria-label="休憩を確定"><span class="num" data-restrun>${mmss(restSec())}</span><span aria-hidden="true">■</span></button>`;
+    return +s.rest > 0 ? `<span class="small">休憩 ${mmss(+s.rest)}</span>` : numOr(s.r, 0) > 0 || i === 0 ? `<button class="rbtn" type="button" data-rest-start="${i}">▶ 休憩</button>` : '';
+  }
+  function spMetaAll() { $$('#splitBox .spc').forEach((c, j) => { const el = c.querySelector('.spmeta'), L = j === SP.i ? S.log : SP.L[j]; if (el) { const h = spMeta(L); if (el.innerHTML !== h) el.innerHTML = h; } }); }
   // この種目を終える／＋種目を追加：保存して、次の種目を選べる状態にする
   function nextLift(fromBtn) {
     flushAuto();
+    if (SP.on) {
+      if (SP.L.some((L, j) => lackW(j === SP.i ? S.log : L))) return toast('重量が空のセットがあります。重量を入れてください');
+      spEnd(); detachCont(); const g = S.log.gym; S.log = newLog('lift'); S.log.gym = g || '';
+      $('#logTime').value = toInput(Date.now()); gcalAuto(); draftSave(); renderLogStatic(); toast('2種目を保存しました', '今日を見る', () => { location.hash = '#today'; }); return;
+    }
     let L = S.log;
     const ex = D().exm[L.ex];
     if (fromBtn && ex) {
@@ -3156,7 +3226,7 @@ const Figs = (() => {
     if (kind === 'lift' || kind === 'cond') gcalAuto();
   }
   function startEdit(id) {
-    flushAuto(); detachCont();
+    spEnd(); flushAuto(); detachCont();
     const e = D().byId[id];
     if (!e) return;
     const L = newLog(e.type);
@@ -3351,7 +3421,7 @@ const Figs = (() => {
   }
   function startMenu(id) {
     todaySet({ choice: 'menu', menu: id, warned: {} });
-    closeSheet(); detachCont(); S.log = newLog('lift');
+    closeSheet(); spEnd(); detachCont(); S.log = newLog('lift');
     if (location.hash !== '#log') location.hash = '#log'; else renderLogStatic();
     toast(`メニュー${id}で記録します。上のリストから種目を選んでください`);
     gcalAuto();
@@ -3558,7 +3628,7 @@ const Figs = (() => {
     return [r.gym != null ? `ジム利用者の${topPct(r.gym)}` : '', r.ver != null ? `大会選手の${topPct(r.ver)}` : ''].filter(Boolean).join('／') + (r.tier ? `（${r.tier}）` : '');
   }
 
-  /* ---------- 推定1RMの推移 ---------- */
+  /* ---------- 推定maxの推移 ---------- */
   const mqDesk = matchMedia('(min-width:900px)');
   function placeProg() { const p = $('#prog'), slot = $(mqDesk.matches ? '#progSlotD' : '#progSlotM'); if (p.parentNode !== slot) slot.appendChild(p); }
   if (mqDesk.addEventListener) mqDesk.addEventListener('change', () => { placeProg(); renderProg(); });
@@ -3601,7 +3671,7 @@ const Figs = (() => {
   // 選んだ点の表示：日付・条件／値と前回との差／セットの中身
   function pickHtml({ when, tag, tired, v, u, f, prev, sets, actual }) {
     const dv = prev == null ? null : v - prev, z = dv != null && Math.abs(dv) < .05;
-    return `<span class="pk1"><b>${when}</b>${tag ? `<span class="cond${tired ? ' t' : ''}">${tag}</span>` : ''}</span><span class="pk2"><b class="num">${f(v)}</b>${u}${dv == null ? '' : `<span class="small">${z ? '前回と同じ' : `前回より ${dv > 0 ? '+' : '−'}${f(Math.abs(dv))}${u}`}</span>`}</span><span class="pk3">${esc(sets)}${actual ? `<br>◆ 実際に挙げた1RM ${f(actual)}${u}` : ''}</span>`;
+    return `<span class="pk1"><b>${when}</b>${tag ? `<span class="cond${tired ? ' t' : ''}">${tag}</span>` : ''}</span><span class="pk2"><b class="num">${f(v)}</b>${u}${dv == null ? '' : `<span class="small">${z ? '前回と同じ' : `前回より ${dv > 0 ? '+' : '−'}${f(Math.abs(dv))}${u}`}</span>`}</span><span class="pk3">${esc(sets)}${actual ? `<br>◆ 実際に挙げたmax ${f(actual)}${u}` : ''}</span>`;
   }
   let PG = null;
   function renderProg() {
@@ -3615,9 +3685,9 @@ const Figs = (() => {
     const curT = curTired(ex);
     const same = curT ? px.tired : px.fresh, other = curT ? px.fresh : px.tired;
     const pts = same.length ? same : other, useOther = !same.length && other.length > 0;
-    const cbm = !liveLog() ? null : E.liftMetric({ sets: S.log.sets.map(s => ({ w: numOr(s.w, 0), r: numOr(s.r, 0), rpe: s.rpe === '' ? null : +s.rpe, ...(s.tags ? { tags: s.tags } : {}) })) }, ex, P, sec || px.comp ? { corr: px.corr } : { band: px.C });
+    const cbm = !liveLog() ? null : E.liftMetric({ sets: S.log.sets.map(s => ({ w: numOr(s.w, 0), r: numOr(s.r, 0), rpe: s.rpe === '' ? null : +s.rpe, ...(s.tags ? { tags: s.tags } : {}) })) }, ex, P);
     const cb = cbm ? { v: cbm.actual && cbm.actual > cbm.v ? cbm.actual : cbm.v, s: cbm.s } : null;
-    const title = (sec ? '最長記録' : !px.comp ? `${px.C}回で扱える重量（換算）${ex.unit === 'bw' ? '・体重込み' : ''}` : ex.unit === 'bw' ? '推定1RM（体重込み）' : '推定1RM') + `<span class="cond${(useOther ? !curT : curT) ? ' t' : ''}">${(useOther ? !curT : curT) ? '連続でやった記録' : 'その日の最初にやった記録'}</span>`;
+    const title = (sec ? '最長記録' : ex.unit === 'bw' ? '推定max（体重込み）' : '推定max') + `<span class="cond${(useOther ? !curT : curT) ? ' t' : ''}">${(useOther ? !curT : curT) ? '連続でやった記録' : 'その日の最初にやった記録'}</span>`;
     const condNote = useOther ? `<p class="small">今回は${curT ? `連続（${esc(seqAt(logTime(), ex).join('・'))}のあと）` : 'その日の最初'}です。同じ条件の記録がまだないので、別の条件の記録を表示しています</p>` : other.length ? `<p class="small">${curT ? 'その日の最初にやった' : '連続でやった'}記録（${other.length}回）は別に集計しています</p>` : '';
     if (!pts.length) { el.innerHTML = `<h3>${title}</h3>${cb ? `<p class="pgbig"><b class="num">${f1(cb.v)}</b>${u}<span class="small">今回</span></p>` : ''}<p class="small">記録すると推移が出ます</p>`; PG = null; return; }
     const last = pts[pts.length - 1], prev = pts[pts.length - 2], pr = pts.reduce((m, p) => p.v > m.v ? p : m, pts[0]);
@@ -3654,7 +3724,7 @@ const Figs = (() => {
     const xt = all.length === 1 ? [all[0]] : [all[0], all[Math.floor((all.length - 1) / 2)], all[all.length - 1]].filter((p, i, arr) => arr.findIndex(q => q.t === p.t) === i);
     const line = pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join('');
     const lp = pts[pts.length - 1];
-    box.innerHTML = `<svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(PG.u === '秒' ? '最長記録' : '推定1RM')}の推移。${pts.length}回、最新 ${f1(lp.v)}${u}、最高 ${f1(pr.v)}${u}">
+    box.innerHTML = `<svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(PG.u === '秒' ? '最長記録' : '推定max')}の推移。${pts.length}回、最新 ${f1(lp.v)}${u}、最高 ${f1(pr.v)}${u}">
       ${ticks.map(v => `<line class="pg-grid" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="pg-ax" x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${lab(v)}</text>`).join('')}
       ${xt.map(p => `<text class="pg-ax" x="${Math.min(W - m.r, Math.max(m.l, X(p.t)))}" y="${Hh - 6}" text-anchor="${p === all[0] && all.length > 1 ? 'start' : p === all[all.length - 1] && all.length > 1 ? 'end' : 'middle'}">${p.cur ? '今回' : fmtMD(p.t)}</text>`).join('')}
       ${now ? `<path class="pg-now" d="M${X(lp.t)},${Y(lp.v)}L${X(now.t)},${Y(now.v)}"/>` : ''}
@@ -3689,7 +3759,7 @@ const Figs = (() => {
     return out.join(' → ');
   }
 
-  /* ---------- 記録の伸び（推定1RM）・気づき ---------- */
+  /* ---------- 記録の伸び（推定max）・気づき ---------- */
   const UPC = '#4fc1c6', DNC = '#f0846a';
   function growthRows(d) {
     const P = S.params, by = {};
@@ -3703,7 +3773,7 @@ const Figs = (() => {
       return { ex, pr, pts, tpts, tiredOnly, first, last, prev, list: by[id], n: pts.length, tr: E.trendOf(pts), chg: pts.length > 1 && first.v > 0 ? (last.v / first.v - 1) * 100 : null, recent: prev && prev.v > 0 ? (last.v / prev.v - 1) * 100 : null };
     }).filter(Boolean);
   }
-  const unitOf = r => r.ex.unit === 'sec' ? '秒' : r.pr.comp ? 'kg' : `kg（${r.pr.C}回換算）`;
+  const unitOf = r => r.ex.unit === 'sec' ? '秒' : 'kg';
   const pctTxt = v => `${v > 0 ? '+' : v < 0 ? '−' : '±'}${round(Math.abs(v), 1).toFixed(1)}%`;
   function divBar(v, mx) {
     const w = Math.min(50, Math.abs(v) / mx * 50);
@@ -3725,7 +3795,7 @@ const Figs = (() => {
     list = f.sort === 'chg' ? list.sort((a, b) => b.chg - a.chg) : list.sort((a, b) => CO[a.ex.cat] - CO[b.ex.cat] || b.chg - a.chg);
     const one = rows.filter(r => r.n === 1 && fil(r));
     const TRN = { up: '伸びている', flat: '横ばい', down: '下がり気味', keep: '', new: '' };
-    const row = r => `<button class="grow" type="button" data-grow="${esc(r.ex.id)}" aria-expanded="${f.open === r.ex.id}"><span class="gn">${esc(r.ex.name)}${r.pts.some(p => p.actual) ? '<span class="actmk" title="実際の1RMあり">◆</span>' : ''}<span class="small">${r.tiredOnly ? '連続でやった記録・' : ''}${r.n}回・${round(r.first.v, 1)}→${round(r.last.v, 1)}${unitOf(r)}・最終 ${agoTxt(r.last.t)}${TRN[r.tr.k] ? `・${TRN[r.tr.k]}` : ''}${r.tpts.length ? `・連続${r.tpts.length}回は別` : ''}</span></span>${divBar(r.chg, mx)}<span class="gv">${pctTxt(r.chg)}</span></button>${f.open === r.ex.id ? `<div class="gchart" id="gChart">${miniChart(r)}${growExtra(r)}</div>` : ''}`;
+    const row = r => `<button class="grow" type="button" data-grow="${esc(r.ex.id)}" aria-expanded="${f.open === r.ex.id}"><span class="gn">${esc(r.ex.name)}${r.pts.some(p => p.actual) ? '<span class="actmk" title="実際のmaxあり">◆</span>' : ''}<span class="small">${r.tiredOnly ? '連続でやった記録・' : ''}${r.n}回・${round(r.first.v, 1)}→${round(r.last.v, 1)}${unitOf(r)}・最終 ${agoTxt(r.last.t)}${TRN[r.tr.k] ? `・${TRN[r.tr.k]}` : ''}${r.tpts.length ? `・連続${r.tpts.length}回は別` : ''}</span></span>${divBar(r.chg, mx)}<span class="gv">${pctTxt(r.chg)}</span></button>${f.open === r.ex.id ? `<div class="gchart" id="gChart">${miniChart(r)}${growExtra(r)}</div>` : ''}`;
     let body = '';
     if (f.sort === 'cat') { let cur = ''; for (const r of list) { if (r.ex.cat !== cur) { cur = r.ex.cat; body += `<div class="ggrp">${esc(cur)}</div>`; } body += row(r); } }
     else body = list.map(row).join('');
@@ -3743,7 +3813,7 @@ const Figs = (() => {
       ${filtRow('並び', 'gsort', f.sort, [['cat', '部位順'], ['chg', '伸びた順']])}
       <div class="glist">${body || '<p class="small">この部位で2回以上記録した種目はまだありません</p>'}</div>
       ${one.length ? `<details class="small" style="margin-top:8px"><summary>1回だけの種目 ${one.length}（次回から比較）</summary>${esc(one.map(r => r.ex.name).join('、'))}</details>` : ''}
-      <p class="small">複合種目は推定1RM（10回以内のセットを、実際にできた回数で換算。RPEは使いません）、単関節種目は「いつもの回数」で扱える重量で比べています。補助あり・浅いのセットは除外。◆は実際に挙げた1RM（その日いちばん重いセットが1回）。同じ日に、メインの筋肉を使う種目のあとに連続でやった記録（ベンチのあとのインクラインなど）は「連続」として別に集計し、その日の最初にやった記録とは比べません。前の日の疲れは条件に入れていません。種目をタップすると推移が出ます</p>
+      <p class="small">すべての種目を推定maxで比べています。計算は<a href="https://fwj.jp/magazine/rm/" target="_blank" rel="noopener">FWJのRM換算表</a>の式です。スクワット・デッドリフト系は 重量×回数÷33.3＋重量、それ以外は 重量×回数÷40＋重量、1回はその重量そのもの。実際にできた回数だけで計算し、RPEは使いません。補助あり・浅いのセットは除外。白抜きの点は13回以上のセットからの計算（換算表の範囲外なので目安）。◆は実際に挙げたmax（その日いちばん重いセットが1回）。同じ日に、メインの筋肉を使う種目のあとに連続でやった記録（ベンチのあとのインクラインなど）は「連続」として別に集計し、その日の最初にやった記録とは比べません。前の日の疲れは条件に入れていません。種目をタップすると推移が出ます</p>
       ${gap.length || pain.length || grip.length >= 2 ? '<h3 style="margin-top:14px">気づき</h3>' : ''}<ul class="notice">
       ${gap.map(o => `<li>${esc(o.c)}：最後は${agoTxt(o.e.t)}（${esc(d.exm[o.e.ex].name)}）</li>`).join('')}
       ${pain.map(a => `<li class="warnli">${esc(E.PAIN_NAME[a.at])}に痛み（${esc(E.PAIN_LV[a.lv])}）${fmtMD(a.t)}${a.ex && d.exm[a.ex] ? ` ${esc(d.exm[a.ex].name)}` : ''}。治ったら体調の記録で「治った」にしてください</li>`).join('')}
@@ -3751,7 +3821,7 @@ const Figs = (() => {
       </ul>`;
     const gc = $('#gChart'); if (gc && MG) bindPick(gc, MG.key, MG.pts, true);
   }
-  // 折れ線（推定1RM）。数値の表示は bindPick
+  // 折れ線（推定max）。数値の表示は bindPick
   let MG = null;
   function miniChart(r) {
     const pts = r.pts, tp = r.tpts || [], all = pts.concat(tp), W = 300, Hh = 120, m = { l: 36, r: 12, t: 14, b: 20 };
@@ -3768,7 +3838,7 @@ const Figs = (() => {
     const labs = best === lst || Math.abs(X(best.t) - X(lst.t)) < 34 ? [best] : [best, lst];
     const ds = [...all].sort((a, b) => a.t - b.t), mid = ds.find(p => Math.abs(X(p.t) - (m.l + W - m.r) / 2) < 50);
     const xt = [...new Set([ds[0], mid, ds[ds.length - 1]].filter(Boolean))];
-    return `${pickBox('grow')}<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(r.ex.name)}の推定1RMの推移">
+    return `${pickBox('grow')}<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(r.ex.name)}の推定maxの推移">
       ${[lo, hi].map(v => `<line class="pg-grid" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="pg-ax" x="${m.l - 5}" y="${Y(v) + 4}" text-anchor="end">${Math.round(v)}</text>`).join('')}
       ${tp.length ? `<path class="pg-line tl" d="${tp.map((p, i) => `${i ? 'L' : 'M'}${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join('')}"/>${tp.map(p => `<circle class="pg-pt tp" cx="${X(p.t)}" cy="${Y(p.v)}" r="4"/>`).join('')}` : ''}
       <path class="pg-line" d="${pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join('')}"/>
@@ -3783,9 +3853,9 @@ const Figs = (() => {
   function growExtra(r) {
     const P = S.params, prs = E.repPRs(r.list, r.ex, P), u = r.ex.unit === 'bw' ? '（加重）' : '';
     const fv = FV[r.ex.id], e1 = r.pr.comp ? E.currentE1(r.pr, r.ex, P) : 0, rk = fv && e1 > 0 && P.sex ? rankGet(rankKey(fv, e1)) : null;
-    return `${r.pr.corr && Math.abs(r.pr.corr - 1) >= .005 ? `<p class="small">実際の1RMとの比較から、6〜10回のセットからの推定を${r.pr.corr < 1 ? `${round((1 - r.pr.corr) * 100, 1)}%下げて` : `${round((r.pr.corr - 1) * 100, 1)}%上げて`}補正しています</p>` : ''}
+    return `${r.ex.unit === 'sec' ? '' : `<p class="small">max＝重量×回数÷${E.rmK(r.ex)}＋重量（${E.rmK(r.ex) === 40 ? 'ベンチプレス' : 'スクワット・デッドリフト'}の換算式）</p>`}
       ${prs.length ? `<table class="prt"><caption class="small">回数ごとの自己ベスト${u}</caption><tr>${prs.map(o => `<th>${o.n}回</th>`).join('')}</tr><tr>${prs.map(o => `<td class="num">${round(o.w, 1)}</td>`).join('')}</tr></table>` : ''}
-      ${fv && e1 > 0 ? `<p class="small">${rk ? `いまの推定1RM ${round(e1, 1)}kg：${esc(rankTxt(rk))}` : P.sex ? '順位を取得中…' : ''}${SL[r.ex.id] ? `　<a href="https://strengthlevel.com/strength-standards/${SL[r.ex.id]}/kg" target="_blank" rel="noopener" data-sl-copy="${round(e1, 1)}">Strength Levelで見る</a>` : ''}</p>` : ''}`;
+      ${fv && e1 > 0 ? `<p class="small">${rk ? `いまの推定max ${round(e1, 1)}kg：${esc(rankTxt(rk))}` : P.sex ? '順位を取得中…' : ''}${SL[r.ex.id] ? `　<a href="https://strengthlevel.com/strength-standards/${SL[r.ex.id]}/kg" target="_blank" rel="noopener" data-sl-copy="${round(e1, 1)}">Strength Levelで見る</a>` : ''}</p>` : ''}`;
   }
   // 強さの順位（対応しているバーベル種目）
   function rankRows(rows) {
@@ -3795,8 +3865,8 @@ const Figs = (() => {
     if (!P.sex) return `<div class="rank"><h3>強さの順位</h3><p class="small">性別を選ぶと、同じ体重（${P.bodyWeight}kg）の人の中での順位が出ます</p><div class="chips"><button class="chip" type="button" data-sex="male">男性</button><button class="chip" type="button" data-sex="female">女性</button></div></div>`;
     setTimeout(() => rankFetch(list), 0);
     return `<div class="rank"><h3>強さの順位<span class="small">体重${P.bodyWeight}kg・${P.sex === 'male' ? '男性' : '女性'}${P.age ? `・${P.age}歳` : ''}</span></h3>
-      ${list.map(o => { const rk = rankGet(o.k); return `<div class="rkrow"><span class="gn">${esc(o.r.ex.name)}<span class="small">推定1RM ${round(o.e1, 1)}kg</span></span><span class="rkv">${rk ? esc(rankTxt(rk)) : S.rankErr ? '<span class="small">取得できませんでした</span>' : '<span class="small">取得中…</span>'}</span>${SL[o.r.ex.id] ? `<a class="small" href="https://strengthlevel.com/strength-standards/${SL[o.r.ex.id]}/kg" target="_blank" rel="noopener" data-sl-copy="${round(o.e1, 1)}">Strength Level</a>` : '<span></span>'}</div>`; }).join('')}
-      <p class="small">ジム利用者＝自己申告の記録、大会選手＝パワーリフティング大会の公式記録との比較です。推定1RM・体重・性別${P.age ? '・年齢' : ''}だけを送って取得しています。<a href="https://fitnessvolt.com/strength-standards/strength-data/" target="_blank" rel="noopener">Powered by FitnessVolt</a>（CC BY 4.0）</p></div>`;
+      ${list.map(o => { const rk = rankGet(o.k); return `<div class="rkrow"><span class="gn">${esc(o.r.ex.name)}<span class="small">推定max ${round(o.e1, 1)}kg</span></span><span class="rkv">${rk ? esc(rankTxt(rk)) : S.rankErr ? '<span class="small">取得できませんでした</span>' : '<span class="small">取得中…</span>'}</span>${SL[o.r.ex.id] ? `<a class="small" href="https://strengthlevel.com/strength-standards/${SL[o.r.ex.id]}/kg" target="_blank" rel="noopener" data-sl-copy="${round(o.e1, 1)}">Strength Level</a>` : '<span></span>'}</div>`; }).join('')}
+      <p class="small">ジム利用者＝自己申告の記録、大会選手＝パワーリフティング大会の公式記録との比較です。推定max・体重・性別${P.age ? '・年齢' : ''}だけを送って取得しています。<a href="https://fitnessvolt.com/strength-standards/strength-data/" target="_blank" rel="noopener">Powered by FitnessVolt</a>（CC BY 4.0）</p></div>`;
   }
 
   /* ---------- AIに判定してもらう（いまの状態を文章にしてコピー） ---------- */
@@ -3834,7 +3904,7 @@ const Figs = (() => {
       `## 直近7日の体調\n${conds.length ? conds.map(condLine).join('\n') : '記録なし'}`,
       `## 今日の食事\n${n.saved.length ? `${Math.round(n.tot.kcal)}kcal・たんぱく質${Math.round(n.tot.p)}g（${n.score}点）` : '記録なし'}`,
       `## 直近14日のトレーニング（種目の番号は実施した順）\n${sess.join('\n') || '記録なし'}`,
-      `## 推定1RMの推移（2回以上の種目）\n${gr.join('\n') || 'まだありません'}`,
+      `## 推定maxの推移（2回以上の種目）\n${gr.join('\n') || 'まだありません'}`,
       `## アプリの判定（バーベル・ダンベル種目）\n- Excellent（記録更新を狙える）：${lvl('top')}\n- Good（いつもの重量でOK）：${lvl('ok')}\n- Fair（重量かセットを減らす）：${lvl('low')}\n- Poor（今日は休ませる）：${lvl('ng')}`,
       `## 相談したいこと\n${(q || '').trim() || '今日トレーニングするなら、どの部位・種目がよいですか。候補ごとに「いける／控えめに／休む」の判定と理由、重量・回数・セット数の目安を教えてください。'}`,
     ].join('\n');
@@ -3943,7 +4013,7 @@ const Figs = (() => {
     const sv = k => k === 'capSets' ? round(P.cap / P.setBase, 1) : P[k];
     $('#modelBody').innerHTML = `
       <h2>予測は当たっているか</h2>
-      <p class="small">横軸が実施直前の準備度（予測）、縦軸がその日のベストセットの推定1RMと過去${P.refDays}日の自己ベストとの比（実績）です。予測が当たっているほど右上がりに並びます。同じ種目を2回以上記録すると点が増えます。${d.sample ? '（いまはサンプルデータです）' : ''}</p>
+      <p class="small">横軸が実施直前の準備度（予測）、縦軸がその日のベストセットの推定maxと過去${P.refDays}日の自己ベストとの比（実績）です。予測が当たっているほど右上がりに並びます。同じ種目を2回以上記録すると点が増えます。${d.sample ? '（いまはサンプルデータです）' : ''}</p>
       <div class="card">
         <div style="display:flex;gap:6px 20px;flex-wrap:wrap;align-items:baseline"><span><span class="num" style="font-size:28px;font-weight:800">${calData.length}</span> 件</span><span>相関 <span class="num" style="font-size:28px;font-weight:800">${r == null ? '—' : r.toFixed(2)}</span></span><span class="small">${fitText(r, calData.length)}</span></div>
         <div id="calBox">${calData.length ? pickBox('cal') : ''}<div class="fig" id="calFig"><svg id="calSvg" role="img" aria-label="予測した準備度と実績の散布図"></svg></div></div>
@@ -4088,7 +4158,7 @@ coefOverride は種目IDごとに、変更する部位だけを書けば既存�
 - ケア（type:"care"）は items（入浴・サウナ・水風呂・マッサージ・ストレッチ・昼寝）。その時点の残存疲労を数%減らす（× careGain）
 - 準備度 = 100 −（関与度で重み付けした最大の部位疲労 ＋ spill × その他の合計）− sysWeight × 全身疲労% × 種目の全身係数
 - 判定（4段階）: thrTop以上＝◎最高のパフォーマンスを狙える、thrOk以上＝○少し落ちるが問題なく実施、thrLow以上＝△パフォーマンス低下、それ未満＝×今日はNG
-- 実績比 = その日のベストセットの推定1RM（1回はその重量、2〜10回はEpleyとBrzyckiの平均、11回以上はEpley。自重種目は体重込み）÷ 過去refDays日の同種目の最高値
+- 実績比 = その日のベストセットの推定max（FWJのRM換算式：スクワット・デッドリフト系は重量×回数÷33.3＋重量、それ以外は重量×回数÷40＋重量、1回はその重量。自重種目は体重込み）÷ 過去refDays日の同種目の最高値
 
 ## 現在のパラメータ
 \`\`\`json
@@ -4233,11 +4303,11 @@ ${JSON.stringify(recent)}
     const hx = e.target.closest('[data-hl-ex]');
     if (hx) { const ex = D().exm[hx.dataset.hlEx], r = E.readiness(ex, E.stateAt(D().imp, Date.now() + S.offsetH * H, S.params), S.params); S.hl = r.impacts.filter(o => o.f >= 1).slice(0, 3).map(o => o.m); S.hlName = ex.name; S.sel = null; closeSheet(); if (S.view !== 'today') { location.hash = '#today'; } else renderToday(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     const lg = e.target.closest('[data-log-ex]');
-    if (lg) { closeSheet(); detachCont(); S.log = newLog('lift'); location.hash = '#log'; pickExercise(lg.dataset.logEx); renderLogStatic(); return; }
+    if (lg) { closeSheet(); spEnd(); detachCont(); S.log = newLog('lift'); location.hash = '#log'; pickExercise(lg.dataset.logEx); renderLogStatic(); return; }
     const sm = e.target.closest('[data-start-menu]'); if (sm) return startMenu(sm.dataset.startMenu);
     if (e.target.closest('[data-rest-today]')) { todaySet({ choice: 'rest' }); closeSheet(); toast('今日は休みにしました'); gcalAuto(); return; }
     if (e.target.closest('[data-other-menu]')) return openTodaySheet(true);
-    if (e.target.closest('[data-go-care]')) { closeSheet(); detachCont(); S.log = newLog('care'); if (location.hash !== '#log') location.hash = '#log'; else renderLogStatic(); return; }
+    if (e.target.closest('[data-go-care]')) { closeSheet(); spEnd(); detachCont(); S.log = newLog('care'); if (location.hash !== '#log') location.hash = '#log'; else renderLogStatic(); return; }
     if (e.target.closest('[data-gcal-sync]')) { gSync(true); return; }
     if (e.target.closest('[data-goto-settings]')) { closeSheet(); location.hash = '#model'; setTimeout(() => { const g = $('#gcalClient'); if (g) g.scrollIntoView({ block: 'center' }); }, 100); }
   });
@@ -4248,7 +4318,7 @@ ${JSON.stringify(recent)}
   $$('.seg button').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.kind;
     if (S.log.kind === k) return;
-    flushAuto();
+    spEnd(); flushAuto();
     if (S.log.editing) { detachCont(); S.log = newLog(k); $('#logTime').value = toInput(Date.now()); } // 編集中・続きの入力からは新しい入力に切り替える
     else S.log.kind = k;
     condLoad(); renderLogStatic();
@@ -4281,7 +4351,30 @@ ${JSON.stringify(recent)}
   const setInput = e => { const row = e.target.closest('.setrow'); if (row && e.target.dataset.f) { const s = S.log.sets[+row.dataset.i]; s[e.target.dataset.f] = e.target.value; if (e.target.dataset.f === 'w' || e.target.dataset.f === 'r') renderProg(); } };
   $('#setRows').addEventListener('input', setInput);
   $('#setRows').addEventListener('change', setInput);
-  $('#setRows').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { const k = +b.dataset.del; S.log.sets.splice(k, 1); const R = TM.rest; if (R && !R.entry) { if (R.i === k) TM.rest = null; else if (R.i > k) R.i--; tSave(); renderSess(); } renderSets(); renderProg(); } });
+  function delSet(k) { S.log.sets.splice(k, 1); const R = TM.rest; if (R && !R.entry && R.ex === S.log.ex) { if (R.i === k) TM.rest = null; else if (R.i > k) R.i--; tSave(); renderSess(); } renderSets(); renderProg(); }
+  $('#setRows').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) delSet(+b.dataset.del); });
+  // 2つ並べた画面：触った列を「今の入力」にしてから処理する
+  const spBox = $('#splitBox'), spCol = e => { const c = e.target.closest('[data-col]'); return c ? +c.dataset.col : -1; };
+  ['focusin', 'pointerdown'].forEach(ev => spBox.addEventListener(ev, e => { const j = spCol(e); if (j >= 0) spUse(j); }));
+  spBox.addEventListener('input', e => {
+    const row = e.target.closest('[data-i]'), f = e.target.dataset.f; if (!row || !f) return;
+    spUse(spCol(e)); const st = S.log.sets[+row.dataset.i]; if (!st) return;
+    st[f] = e.target.value; spMetaAll(); renderProg();
+  });
+  spBox.addEventListener('change', e => { if (e.target.matches('[data-sp-ex]')) spPick(spCol(e), e.target.value); });
+  spBox.addEventListener('click', e => {
+    const j = spCol(e); if (j < 0) return; spUse(j);
+    const q = k => e.target.closest(k), L = S.log; let b;
+    if ((b = q('[data-del]'))) return delSet(+b.dataset.del);
+    if ((b = q('[data-rest-start]'))) return restStart(+b.dataset.restStart);
+    if (q('[data-rest-stop]')) return restStop();
+    if (q('[data-sp-add]')) {
+      const last = L.sets[L.sets.length - 1]; L.sets.push(last ? { w: last.w, r: '', rpe: '', rest: '', ph: last.r || last.ph } : { w: '', r: '', rpe: '', rest: '' }); renderSets();
+      const ins = $$(`#splitBox .spc[data-col="${j}"] input[data-f=r]`); if (ins.length) ins[ins.length - 1].focus(); return;
+    }
+    if (q('[data-sp-copy]')) { const last = D().real.filter(x => x.type === 'lift' && x.ex === L.ex && x.id !== L.editing).sort((a, c) => c.t - a.t)[0]; if (last) { L.sets = (last.sets || []).map(x => ({ w: x.w, r: '', rpe: '', rest: '', ph: x.r })); renderSets(); } return; }
+    if (q('[data-sp-detail]')) { if (lackW(SP.L[1 - SP.i])) return toast('重量が空のセットがあります。重量を入れてください'); spEnd(); draftSave(); renderLogStatic(); $('#setsWrap').scrollIntoView({ block: 'start' }); }
+  });
   $('#addSet').addEventListener('click', () => {
     const last = S.log.sets[S.log.sets.length - 1];
     S.log.sets.push(last ? { w: last.w, r: last.r, rpe: last.rpe, rest: '' } : { w: '', r: '', rpe: '', rest: '' }); renderSets();
@@ -4367,6 +4460,8 @@ ${JSON.stringify(recent)}
   $('#saveBtn').addEventListener('click', () => (autoOn() ? nextLift(true) : save()));
   $('#exTabs').addEventListener('click', e => {
     if (e.target.closest('[data-tab-add]')) return nextLift(false);
+    const sg = e.target.closest('[data-sp]');
+    if (sg) { const on = sg.dataset.sp === '1'; if (on === SP.on) return; if (on) return spOpen(); if (lackW(SP.L[1 - SP.i])) return toast('重量が空のセットがあります。重量を入れてください'); spEnd(); draftSave(); renderLogStatic(); return; }
     const b = e.target.closest('[data-tab]'); if (!b) return;
     const id = b.dataset.tab, en = D().byId[id];
     if (!en || (S.log.cont && S.log.editing === id)) return;
@@ -4396,7 +4491,7 @@ ${JSON.stringify(recent)}
   $('#mealList').addEventListener('click', e => { if (e.target.closest('[data-my-add]')) openMySheet(); });
   $('#growCard').addEventListener('click', e => {
     const sx = e.target.closest('[data-sex]'); if (sx) { S.params.sex = sx.dataset.sex; saveParams(); return; }
-    const sl = e.target.closest('[data-sl-copy]'); if (sl) { try { navigator.clipboard.writeText(sl.dataset.slCopy); toast(`推定1RM ${sl.dataset.slCopy}kg をコピーしました`); } catch (err) { /* noop */ } return; }
+    const sl = e.target.closest('[data-sl-copy]'); if (sl) { try { navigator.clipboard.writeText(sl.dataset.slCopy); toast(`推定max ${sl.dataset.slCopy}kg をコピーしました`); } catch (err) { /* noop */ } return; }
     const f = S.grow, a = e.target.closest('[data-gcat]'), b = e.target.closest('[data-gsort]'), g = e.target.closest('[data-grow]');
     if (a) f.cat = a.dataset.gcat; else if (b) f.sort = b.dataset.gsort; else if (g) f.open = f.open === g.dataset.grow ? '' : g.dataset.grow; else return;
     renderGrowth();
@@ -4516,6 +4611,32 @@ ${JSON.stringify(recent)}
     else if (t.id === 'restoreBtn') restore($('#restoreText').value);
     else if (t.id === 'resetParams') { const prev = clone(S.params); S.params = E.mergeParams({ customExercises: prev.customExercises, gyms: prev.gyms, customFoods: prev.customFoods }); saveParams(); toast('パラメータを初期値に戻しました（追加した種目は残しています）', '元に戻す', () => { S.params = E.mergeParams(prev); saveParams(); }); }
   });
+
+  /* ---------- バージョン：いま開いている版を表示し、サーバーに新しい版があれば知らせる ---------- */
+  const VER = window.RM_VER || '', VKEY = 'recovery-ver-v1';
+  let newVer = '';
+  const verDraw = () => { const b = $('#verBtn'); b.textContent = newVer ? '新しい版があります ›' : `ver ${VER}`; b.classList.toggle('new', !!newVer); };
+  async function verCheck() { // 'ok' 最新／'new' 新しい版あり／'' 確認できない
+    try {
+      const r = await fetch('./sw.js?c=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return '';
+      const m = (await r.text()).match(/const VER = '([^']+)'/); if (!m) return '';
+      newVer = m[1] > VER ? m[1] : ''; verDraw(); return newVer ? 'new' : 'ok';
+    } catch (e) { return ''; }
+  }
+  async function verUpdate() {
+    flushAuto(); draftSave();
+    try { const g = await navigator.serviceWorker.getRegistration(); if (g) await g.update(); } catch (e) { /* noop */ }
+    location.reload();
+  }
+  $('#verBtn').addEventListener('click', async () => {
+    const k = await verCheck();
+    if (k === 'new') toast(`新しい版（${newVer}）があります。いまは ${VER}`, '更新する', verUpdate);
+    else toast(k === 'ok' ? `最新の版です（ver ${VER}）` : `ver ${VER}（最新かどうかは確認できませんでした）`);
+  });
+  verDraw();
+  try { const pv = localStorage.getItem(VKEY); if (pv !== VER) { localStorage.setItem(VKEY, VER); setTimeout(() => toast(`更新されました（ver ${VER}）`), 1200); } } catch (e) { /* noop */ }
+  setTimeout(verCheck, 3000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') verCheck(); });
 
   window.addEventListener('hashchange', route);
   setInterval(() => { if (S.view === 'today' && document.visibilityState === 'visible') renderToday(); }, 60000);
